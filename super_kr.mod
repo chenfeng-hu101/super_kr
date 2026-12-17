@@ -10,4 +10,4 @@ dependencies={
 	"Kaiserreich(CN.Ver)"
 	"krai"
 }
-path="mod/super_kr"
+path="D:/SteamLibrary/steamapps/workshop/content/394360/super_kr"
