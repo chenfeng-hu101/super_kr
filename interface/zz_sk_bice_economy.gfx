@@ -1,0 +1,166 @@
+# Super KR - sprites for the refinery resource views (ported from BICE "ki").
+# Only names with no vanilla or Kaiserreich definition live here; everything else
+# resolves from the base game / Kaiserreich and is deliberately not duplicated.
+spriteTypes = {
+
+	### BICE construction-line slot frame (6 frames)
+	spriteType = {
+		name = "GFX_cic_slot"
+		textureFile = "gfx/interface/construction_lines/zz_ki_bice_cic_slot.dds"
+		noOfFrames = 6
+	}
+
+	### selected construction line highlight
+	spriteType = {
+		name = "GFX_construction_line_selected"
+		textureFile = "gfx/interface/construction_lines/zz_ki_bice_construction_line_selected.dds"
+		transparencecheck = yes
+	}
+
+	spriteType = {
+		name = "GFX_conversion_bg"
+		texturefile = "gfx/interface/scripted_gui/zz_ki_bice_conversion_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_conversion_icon"
+		texturefile = "gfx/interface/zz_ki_bice_conversion_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_conversion_input_line"
+		texturefile = "gfx/interface/scripted_gui/zz_ki_bice_conversion_input_line.dds"
+	}
+
+	spriteType = {
+		name = "GFX_conversion_output_line"
+		texturefile = "gfx/interface/scripted_gui/zz_ki_bice_conversion_output_line.dds"
+	}
+
+	spriteType = {
+		name = "GFX_min_export_icon"
+		texturefile = "gfx/interface/min_export_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_min_ore_export_icon"
+		texturefile = "gfx/interface/min_ore_export_icon.dds"
+	}
+
+	frameAnimatedSpriteType = {
+		name = "GFX_prod_line_glow_land"
+		texturefile = "gfx/interface/production_lines/zz_ki_bice_prod_line_glow_land.dds"
+		noOfFrames = 2
+		animation_rate_fps = 1
+		looping = yes
+		play_on_show = yes
+		pause_on_loop = 0.0
+		alwaystransparent = yes
+		effectFile = "gfx/FX/buttonstate_blendframes.lua"
+	}
+
+	spriteType = {
+		name = "GFX_recipe_bg"
+		texturefile = "gfx/interface/scripted_gui/zz_ki_bice_recipe_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_refinery_icon"
+		textureFile = "gfx/interface/construction_lines/zz_ki_bice_refinery_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_steel_conversion_bg"
+		texturefile = "gfx/interface/scripted_gui/zz_ki_bice_steel_conversion_bg.dds"
+	}
+
+	spriteType = {
+		name = "GFX_tab_large_trade"
+		textureFile = "gfx/interface/diplomacy_view/zz_ki_bice_tab_large_trade.dds"
+		noOfFrames = 2
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_tiled_black_sharp_bg"
+		size= { x=96 y=96 }
+		textureFile = "gfx/interface/tiles/tiled_black_sharp_bg.dds"
+		borderSize = { x=2 y=2 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+
+	spriteType = {
+		name = "GFX_trade_resource_overlay"
+		texturefile = "gfx/interface/trade_resource_overlay.dds"
+		transparencecheck = yes
+	}
+
+	spriteType = {
+		name = "GFX_transparent_172_35"
+		texturefile = "gfx/interface/tiles/zz_ki_bice_transparent_172_35.dds"
+	}
+
+	spriteType = {
+		name = "GFX_transparent_11_10"
+		texturefile = "gfx/interface/tiles/transparent_11_10.dds"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_transparent_button"
+		size = { x = 60 y = 23 }
+		textureFile = "gfx/interface/tiles/transparent_40_18.dds"
+		borderSize = { x = 10 y = 10 }
+		tilingCenter = yes
+	}
+
+	### production-line art the BICE layout needs but Kaiserreich does not ship
+	spriteType = {
+		name = "GFX_equipment_item_large_emboss"
+		textureFile = "gfx/interface/production_lines/equipment_item_large_emboss.dds"
+	}
+
+	spriteType = {
+		name = "GFX_prod_land_equipment_item_large_railway"
+		textureFile = "gfx/interface/production_lines/prod_land_equipment_item_large_railway.dds"
+	}
+
+	corneredTileSpriteType = {
+		name = "GFX_tiled_window2_1b_border_w_close"
+		size = { x = 192 y = 192 }
+		textureFile = "gfx/interface/tiles/tiled_window2_1b_border_w_close.dds"
+		borderSize = { x = 64 y = 64 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+
+	### production-tab header and assembly-line icons from the BICE layout
+	spriteType = {
+		name = "GFX_tank_factory_icon"
+		textureFile = "gfx/interface/tank_assembly_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_air_factory_icon"
+		textureFile = "gfx/interface/air_assembly_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_capital_shipyard_icon"
+		textureFile = "gfx/interface/captial_shipyard_icon.dds"
+	}
+
+	spriteType = {
+		name = "GFX_header_bg_444"
+		textureFile = "gfx/interface/headers/header_bg_444.dds"
+	}
+
+	spriteType = {
+		name = "GFX_header_prod_bg"
+		textureFile = "gfx/interface/headers/header_bg_750.dds"
+	}
+
+	spriteType = {
+		name = "GFX_transparent_60_23"
+		texturefile = "gfx/interface/tiles/zz_ki_bice_transparent_60_23.dds"
+	}
+}

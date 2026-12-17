@@ -1,0 +1,29 @@
+state = {
+	id = 334
+	name = "STATE_334"
+	manpower = 5000
+	state_category = wasteland
+	resources = {
+		bauxite = 360
+	}
+
+	impassable = yes
+	impassable_ignored_links = {
+		333 #North Borneo
+		828 #Sabah
+	}
+	# Control tied to 1016 South Borneo
+
+	history = {
+		owner = DEI
+		add_core_of = DEI
+		add_core_of = INS
+		buildings = {
+			infrastructure = 1
+		}
+	}
+
+	provinces = {
+		2047 2170 2222 5226 7424
+	}
+}

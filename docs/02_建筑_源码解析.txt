@@ -1,0 +1,455 @@
+# BI 建筑定义、上限与槽位：源码摘录与解析
+# 本文件为阅读用解析脚本，不是可直接加载的 HOI4 脚本。
+# 下列片段保留源码关键语句，但省略外围作用域与无关分支；请勿直接覆盖源文件。
+# 源码路径均相对于 BICE 模组根目录（1851181613）。
+
+# 一、整个建筑系统只有一个文件，共 1239 行，末尾还带 spawn_points
+# 来源：common/buildings/00_buildings.txt:1-11
+
+buildings = {
+	# show_on_map:
+	#    if provincial = yes, then show_on_map = X is amount per each province
+	#    if provincial = no, then show_on_map = X is amount per state
+	## IMPORTANT!!! -> If you change building costs, also change them common/script_constants/building_constants.txt
+	## EVEN MORE IMPORTANT!!! If you change properties of buildings, make sure to update their tooltip!
+	# NOT ALL BUILDINGS HAVE A DYNAMICALLY CREATED TOOLTIP!!!
+...
+}
+
+spawn_points = { ... }	# 1200-1238
+
+# 解析：作者在文件头写了两条硬约束：
+#   1) 改 base_cost 必须同步 building_constants.txt 的 building.cost 段（AI 建造、搬迁、转换都用常量表那张价目）；
+#   2) 改建筑属性（产出、修正）必须同步 tooltip 本地化，否则玩家看到的是旧说明。
+# 第二行特别注明"不是所有建筑都有动态 tooltip"——意思是别指望引擎自动生成，
+# 冶炼/电力相关建筑的说明文本是脚本本地化拼出来的（见 03 号文档）。
+
+# 二、level_cap 的六种写法，决定"这建筑能建多少、和谁抢位置"
+# 来源：common/buildings/00_buildings.txt:23-26、119-121、249-252、972-978、1091-1095
+
+	level_cap = {
+		state_max = 30            # 每州上限（最常见）
+	}
+	level_cap = {
+		state_max = 30
+		shares_slots = yes        # 与同州其他建筑共享建筑槽
+	}
+	level_cap = {
+		state_max = 15
+		group_by = air_base       # 与 air_base 共用同一个上限计数
+	}
+	level_cap = {
+		province_max = 10         # 每省上限（省份级建筑）
+	}
+	level_cap = {
+		shares_slots = yes
+		state_max = 5
+		exclusive_with = mega_gun_emplacement   # 与它互斥
+	}
+
+# 解析：六种写法在 BICE 里的实际用法：
+#   state_max           —— 州上限，绝大多数经济建筑用这个；
+#   province_max        —— 省份上限，补给节点/港口/要塞/铁路用这个；
+#   shares_slots = yes  —— 该建筑占用"建筑槽"，多个建筑抢同一批槽位（BICE 的核心改动）；
+#   group_by = X        —— 与建筑 X 共用一个上限池，用来做"假建筑"（radar_station_fake 与真雷达共享 5 级上限）；
+#   exclusive_with = X  —— 二选一，火箭发射场与大炮阵地互斥；
+#   只有 shares_slots 而没有 state_max —— 无上限（fuel_silo 就是这样，528-628 行）。
+# 原版 KR 的建筑基本不用 shares_slots，所以这是移植时最容易踩空的一处：
+# 只抄数值不抄 shares_slots，建筑的可用槽位会按原版规则算，炼厂会被槽位卡死。
+
+# 三、矿业与油田：不可建造的"资源状态载体"
+# 来源：common/buildings/00_buildings.txt:13-82
+
+	iron_mine = {
+		show_on_map = 0
+		base_cost = 6000
+		icon_frame = 30
+		value = 1
+		damage_factor = 0
+		state_damage_modifier = { iron_damaged }
+		repair_speed_factor = 0.2
+		is_buildable = no
+		level_cap = { state_max = 1 }
+	}
+	coal_mine = { ... state_damage_modifier = { coal_damaged } ... }
+	bauxite_mine = { ... state_damage_modifier = { bauxite_damaged } ... }
+	oil_refinery = { ... state_damage_modifier = { oil_damaged } ... }
+	operation_oil_refinery = { ... state_damage_modifier = { operation_oil_damaged } ... }
+
+# 解析：五个都是 is_buildable = no、state_max = 1、damage_factor = 0（等级不会被炸掉多少），
+# 唯一作用是挂 state_damage_modifier：被炸时给该州一个"矿损"修正，配合 update_state_mechanics 统计。
+# 真实的铁/煤/铝土/油产量在州 history 的 resources 数值里，不在这些建筑上。
+# 因此给国家增矿的正确手段是 add_resource，而不是给州塞 iron_mine。
+
+# 四、假建筑：把上限转嫁给真建筑，避免两套计数打架
+# 来源：common/buildings/00_buildings.txt:84-109
+
+	radar_station_fake = {
+		show_on_map = 0
+		base_cost = 1
+		value = 0
+		damage_factor = -1
+		is_buildable = no
+		level_cap = { state_max = 5  group_by = radar_station }
+	}
+	air_base_fake = {
+		...
+		level_cap = { state_max = 15  group_by = air_base }
+	}
+
+# 解析：damage_factor = -1 表示"永远不损坏"。假建筑用 group_by 让真建筑的上限跟着它走，
+# 常见于"用效果直接把等级写成 N、但不占建筑槽也不进建造列表"的场景。
+# 移植时可以整段丢掉，除非你也用到了 group_by 这套玩法。
+
+# 五、隐藏产出建筑：二次资源真正的落地点
+# 来源：common/buildings/00_buildings.txt:110-204
+
+	aluminium_max_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		local_resources_aluminium = 0
+		damage_factor = -1
+		is_buildable = no
+		level_cap = { state_max = 30 }
+	}
+	aluminium_rest_output = { ... local_resources_aluminium = 0 ... level_cap = { state_max = 1 } }
+	steel_max_output = { ... local_resources_steel = 0 ... level_cap = { state_max = 30 } }
+	steel_rest_output = { ... local_resources_steel = 0 ... level_cap = { state_max = 1 } }
+	rubber_max_output = { ... local_resources_rubber = 0 ... level_cap = { state_max = 30 } }
+	rubber_rest_output = { ... local_resources_rubber = 0 ... level_cap = { state_max = 1 } }
+
+	fuel_max_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		damage_factor = -1
+		is_buildable = no
+		country_modifiers = {
+			modifiers = {
+				fuel_gain_from_states = 2.5
+			}
+		}
+		level_cap = { state_max = 30 }
+	}
+
+# 解析：钢/铝/橡胶各有一对隐藏建筑：
+#   *_max_output：local_resources_XX = 0，等级 1-30，承载产出的"整数部分"；
+#   *_rest_output：同样 local_resources_XX = 0，等级 0/1，承载"小数部分"（不足一整级的那点产能）。
+# 两者初始资源产出都是 0，真正数值由脚本用 modify_building_resources 在运行时改（见 03 号文档第五节）。
+# 燃料没有 rest 层，只有一个 fuel_max_output，靠 country_modifiers 的 fuel_gain_from_states = 2.5 直接算进燃料收益。
+# 这三对建筑是整个冶炼系统能"凭空"给国家资源的关键——引擎只允许建筑产出资源，不允许国家直接+资源。
+# 注意：它们的 local_resources_XX 必须显式写 0，否则 modify_building_resources 没地方改。
+
+# 六、经济建筑与槽位：shares_slots 是 BICE 经济模型的地基
+# 来源：common/buildings/00_buildings.txt:299-341
+
+	industrial_complex = {
+		show_on_map = 6
+		base_cost = 8000
+		base_cost_conversion = 4800
+		general_production = 1
+		icon_frame = 8
+		value = 12
+		infrastructure_construction_effect = yes
+		level_cap = {
+			shares_slots = yes
+			state_max = 40
+		}
+	}
+	arms_factory = { ... base_cost = 8000  base_cost_conversion = 4800  military_production = 1  value = 9  state_max = 40 ... }
+	dockyard = { ... base_cost = 24000  naval_production = 1  value = 6  state_max = 20  only_costal = yes ... }
+
+# 解析：三个主力建筑都开了 shares_slots，且 state_max 大幅放宽（40/40/20）。
+# 意义是：槽位不再由 state_category 硬限，"民用/军工/船坞"挤在同一个池子里，玩家自己选结构。
+# base_cost_conversion 是"把已有建筑换成这类"的成本，比新建便宜（4800 对 8000），
+# 所以拆建循环是有利可图的——数值上必须与 building_constants.txt:46-49 的 conversion 段一致。
+
+# 七、炼厂四件套、农场、电厂、水电
+# 来源：common/buildings/00_buildings.txt:513-596（炼厂/农场/电厂）
+
+	steel_refinery = {
+		show_on_map = 0
+		base_cost = 4400
+		icon_frame = 14
+		refinery = yes
+		value = 6
+		infrastructure_construction_effect = yes
+		level_cap = { shares_slots = yes  state_max = 30 }
+	}
+	aluminium_refinery = { ... base_cost = 4400  icon_frame = 15  value = 6  state_max = 25 ... }
+	synthetic_refinery = { ... base_cost = 25000  icon_frame = 11  value = 6  state_max = 4 ... }
+	synthetic_rubber_refinery = { ... base_cost = 27000  icon_frame = 13  value = 6  state_max = 4 ... }
+
+	farm = {
+		show_on_map = 0
+		base_cost = 9000
+		icon_frame = 23
+		refinery = yes
+		show_modifier = yes
+		value = 0
+		infrastructure_construction_effect = yes
+		local_resources_food = 15
+		state_modifiers = {
+			local_food_use = -0.15
+		}
+		level_cap = { shares_slots = yes  state_max = 10 }  # 注释说"科技把上限设为 1，效果可以突破到 10"
+	}
+
+	power_plant = {
+		show_on_map = 0
+		base_cost = 8000
+		icon_frame = 21
+		value = 4
+		infrastructure_construction_effect = yes
+		level_cap = { shares_slots = yes  state_max = 30 }
+	}
+
+# 解析：四座炼厂的关键字段是 refinery = yes——引擎不认这个属性，它只是给脚本用的标记？
+# 不是：refinery 是原版属性，用于合成炼厂的油产出逻辑；在此处它让 BICE 能沿用原版炼厂的一些界面与提示。
+# 真正决定"炼厂能产什么"的是 03 号文档里的四个 update_*_conversion 函数，建筑只是产能单位（value = 6 是建筑价值，不参与公式）。
+# farm 的 local_resources_food = 15 是每级直接给 15 点粮食资源，同时用 state_modifiers 把本州粮食消耗降 15%；
+# 注意 farm 的 state_max 注释写 "set to 1 via tech"——上限单靠科技只能到 1，超过要靠效果硬写。
+
+# 来源：common/buildings/00_buildings.txt:1119-1134（水电）
+
+	hydro_power = {
+		show_on_map = 0
+		base_cost = 7000
+		icon_frame = 22
+		value = 6
+		infrastructure_construction_effect = no
+		is_buildable = no
+		repair_speed_factor = 0.2
+		state_damage_modifier = { dam_blown_modifier }
+		damage_factor = 0
+		level_cap = { shares_slots = yes  state_max = 20 }
+	}
+
+# 解析：水电不可建造（is_buildable = no），只能在州 history 里预置；它提供固定的电力上限，
+# 与 KR 自带的 dam / dam_mountain / cataract_dam_mountain 是两套东西——KR 的水坝给的是资源与修正，不是电力。
+# 移植时若不做电力系统，这个建筑可以整个不要；要做电力就必须在开局给有水文条件的州写等级，
+# 否则水电永远是 0，电力只能烧煤和烧燃料。
+
+# 八、储存类：fuel_silo 与 storage / food_storage 的关系容易被误读
+# 来源：common/buildings/00_buildings.txt:610-655
+
+	fuel_silo = {
+		show_on_map = 1
+		base_cost = 14400
+		icon_frame = 12
+		value = 5
+		damage_factor = 0.5
+		infrastructure_construction_effect = yes
+		fuel_silo = yes
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				max_fuel_building = 75.0 #k
+			}
+		}
+		level_cap = { shares_slots = yes }
+	}
+	storage = {
+		show_on_map = 0
+		base_cost = 10000
+		icon_frame = 25
+		fuel_silo = yes
+		value = 1
+		infrastructure_construction_effect = yes
+		level_cap = { shares_slots = yes  state_max = 1 }
+	}
+	food_storage = {
+		show_on_map = 0
+		base_cost = 10000
+		icon_frame = 49
+		fuel_silo = yes
+		value = 1
+		infrastructure_construction_effect = yes
+		level_cap = { shares_slots = yes  state_max = 4 }
+	}
+
+# 解析：storage 与 food_storage 都写了 fuel_silo = yes，但这不等于"燃料仓库"——
+# 这个标记让引擎把它们算进燃料上限体系（原版只有 fuel_silo 有这个标记）。
+# BICE 借它把"资源储存"建筑塞进原有的燃料上限 UI，代价是这三类建筑在建港/建仓时会互相影响燃料上限。
+# fuel_silo 的 level_cap 只有 shares_slots，没有 state_max，等于每州无上限，只能靠槽位约束。
+
+# 九、槽位骨架与占位建筑：pl4 / pl5 / p155 / pl6 / p156 / pl11 / dummy*
+# 来源：common/buildings/00_buildings.txt:429-511、656-721
+
+	shared_slot = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		damage_factor = 0.001
+		level_cap = { shares_slots = yes  state_max = 1 }
+	}
+	concentric_cirle = {
+		show_on_map = 0
+		base_cost = 999999
+		base_cost_conversion = 999999
+		icon_frame = 30
+		value = 1
+		general_production = 1
+		damage_factor = 0.001
+		level_cap = { shares_slots = yes  state_max = 1 }
+	}
+	pl4 = { ... damage_factor = 0.001 ... level_cap = { shares_slots = yes  state_max = 1 } }
+	pl5 = { ... }  p155 = { ... }  p156 = { ... }  pl6 = { ... }  pl11 = { ... }
+	security_branch = { ... }
+	dummy = { base_cost = 90000  base_cost_conversion = 100000  military_production = 0  level_cap = { shares_slots = yes  state_max = 20 } }
+	dummy_1 = { ... state_max = 20 }
+	dummy_3 = { ... state_max = 1 }   # 注释：Equipment Factories
+
+# 解析：这一批都是"占槽/占位"用的空建筑，damage_factor = 0.001 让它几乎不会被炸坏，
+# base_cost 给到 1 或 999999 让玩家既建不起也建不动。它们的作用是：
+#   1) 给脚本一个可以 set_building_level 的对象，用来"消耗"或"预留"建筑槽；
+#   2) 让 AI 的建造策略能通过 concentric_cirle 识别"这是工业中心"（见 common/ai_strategy/_ai_CONSTRUCTION_strategies.txt:10）。
+# 结论：这套东西只有在完整移植 BICE 的槽位与 AI 策略时才有意义；简化版可以直接不要，
+# 但一旦你要抄 BICE 的建筑数值又不带 shares_slots，槽位会按原版算，40 级民工厂这种上限永远达不到。
+
+# 十、招募站与警察局：给州修正，不给资源
+# 来源：common/buildings/00_buildings.txt:781-815
+
+	recruitment_building = {
+		show_on_map = 0
+		base_cost = 6400
+		icon_frame = 43
+		disabled_in_dmz = yes
+		value = 0
+		infrastructure_construction_effect = no
+		level_cap = { shares_slots = yes  state_max = 1 }
+		show_modifier = yes
+		state_modifiers = {
+			local_manpower = 0.1
+			local_non_core_manpower = 0.03
+		}
+	}
+	police_station = {
+		show_on_map = 0
+		base_cost = 7600
+		icon_frame = 40
+		value = 0
+		infrastructure_construction_effect = no
+		level_cap = { shares_slots = yes  state_max = 1 }
+		show_modifier = yes
+		state_modifiers = {
+			resistance_growth = -0.1
+			required_garrison_factor = -0.05
+		}
+	}
+
+# 解析：两者都是"州修正载体"，没有 local_resources_*，与资源/冶炼无关。
+# 属于"建筑"这一块但不属于经济系统，移植与否单独决定；它们不增加任何槽位占用的复杂度。
+
+# 十一、成本常量表：AI 用的是这张表，不是建筑文件里的 base_cost
+# 来源：common/script_constants/building_constants.txt:2-49
+
+building = {
+	schema = { any_key = yes  data = { { any_key = yes  data = int } } }
+	cost = {
+		infrastructure = 4000
+		air_base = 600
+		radar_station = 3000
+		industrial_complex = 8000
+		arms_factory = 8000
+		dockyard = 24000
+		shipyard = 12500
+		subyard = 7500
+		artillery_assembly = 5000
+		engine_assembly = 7500
+		tank_assembly = 10000
+		air_assembly = 10000
+		steel_refinery = 4400
+		aluminium_refinery = 4400
+		synthetic_refinery = 25000
+		synthetic_rubber_refinery = 27000
+		farm = 9000
+		power_plant = 8000
+		fuel_silo = 14400
+		storage = 10000
+		food_storage = 10000
+	}
+	per_level = { infrastructure = 1000  air_base = 300  radar_station = 3000 }
+	conversion = { industrial_complex = 4800  arms_factory = 4800 }
+}
+
+# 解析：这张表与 00_buildings.txt 的 base_cost 是两份副本，BICE 的 AI 建造/搬迁/转换脚本读的是常量表。
+# 两边不同步的后果：玩家点建造看到的钱与 AI 实际花的不一样，且 industry_evacuation 等效果按常量表算。
+# 另外 building_constants.txt:94-115 的 industry_evacuation 段列出"每种建筑搬迁一次值多少"，
+# 里面出现 steel_refinery = 3、aluminium_refinery = 3、power_plant = 6——说明这三个建筑在产业搬迁系统里被当成整厂搬运的单位。
+
+# 十二、科技解锁：只有炼厂靠 enable_building 逐级放开
+# 来源：common/technologies/civillian.txt:4522-4528、4646-4652、4754-4759、4947-4953、5009-5014
+
+	synth_oil_experiments = {
+		enable_building = {
+			building = synthetic_refinery
+			level = 2
+		}
+		...
+	}
+	rubber_processing = {
+		enable_building = {
+			building = synthetic_rubber_refinery
+			level = 2
+		}
+	}
+
+# 解析：enable_building 的 level 是"解锁到第几级"，不是"解锁该建筑"。
+# 合成炼厂线：synth_oil_experiments 开到 2 级，后续科技（4646、4754）分别开到 4 级、6 级；
+# 合成橡胶线：rubber_processing 开到 2 级，后续（5009）开到 4 级。
+# 注意 BICE 的 steel_refinery / aluminium_refinery / power_plant 没有任何 tech 门禁，
+# 而 farm 在 civillian.txt:668 有一处 enable_building level = 1。
+# 因此"炼厂要科技才能建"这句话只对合成炼厂成立，钢铝炼厂开局就能建——
+# 这也是 BICE 经济开局就能转起来的原因，移植时别擅自加门禁。
+
+# 十三、spawn_points：省份级建筑的特殊落位规则
+# 来源：common/buildings/00_buildings.txt:1200-1238
+
+spawn_points = {
+	nuclear_reactor_spawn = { type = state  max = 1 }
+	special_project_facility_spawn = { type = province  max = 1 }
+	rocket_site_spawn = { type = state  max = 1 }
+	naval_base_spawn = { type = province  max = 1  only_costal = yes }
+	fort_spawn = { type = province  max = 1 }
+}
+
+# 解析：这些只影响"特殊工程设施/反应堆在哪个具体省份落成"，与经济无关。
+# 但 naval_base_spawn 的 only_costal = yes 与 naval_base 的 spawn_point 一起决定了原版港口逻辑，
+# 移植时若直接整文件覆盖 KR，会把这些 spawn 规则一起搬过去，需要确认 KR 是否有额外 spawn（KR 有 dam_spawn、locks_spawn）。
+
+# 十四、移植到 Kaiserreich：哪些要抄、哪些要躲
+# KR 的 common/buildings 有两个文件：00_buildings.txt（约 760 行，原版 + KR 自己的一批）
+# 与 01_landmark_buildings.txt（地标，纯装饰）。KR 的 00_buildings.txt 里没有：
+#   iron_mine / coal_mine / bauxite_mine / oil_refinery / operation_oil_refinery
+#   radar_station_fake / air_base_fake / research_centre
+#   steel_max_output 等 7 个隐藏产出建筑
+#   steel_refinery / aluminium_refinery / synthetic_rubber_refinery
+#   artillery_assembly / engine_assembly / tank_assembly / air_assembly / shipyard / subyard
+#   shared_slot / concentric_cirle / pl4 / pl5 / p155 / p156 / pl6 / pl11 / security_branch / dummy*
+#   farm / power_plant / storage / food_storage / recruitment_building / police_station / shipyard_capital_building
+# KR 有而 BICE 没有的：energy_infrastructure、industrial_infrastructure、dam、dam_mountain、
+#   cataract_dam_mountain、canal_kiel、canal_panama、以及各类 *_spawn。
+#
+# 冲突清单（同名但数值不同，谁覆盖谁由文件名排序决定）：
+#   infrastructure（BICE 4000/1000 对 KR 原版值）、air_base、anti_air_building、radar_station、
+#   dockyard、synthetic_refinery、fuel_silo、naval_facility、industrial_complex、arms_factory。
+#
+# 三种泡法，按"不改变原版 KR"的约束排序：
+#   A. 只加不覆盖（最保守）：新建 zz_sk_buildings.txt，只写 KR 没有的 20 来个 key，
+#      包括三对隐藏产出建筑、三种矿标记、三座炼厂、power_plant、farm、storage/food_storage。
+#      代价：民工厂/军工厂沿用 KR 成本，BICE 的产能平衡对不上，但冶炼链本身能跑通。
+#   B. 选择性覆盖：只覆盖与冶炼直接相关的合成炼厂与燃料仓库（synthetic_refinery、fuel_silo），
+#      其余沿用 KR。代价：KR 的合成炼厂数值被改，属于"动了原版"。
+#   C. 整文件覆盖：把 BICE 的 00_buildings.txt 直接放进 common/buildings/zz_sk_buildings.txt，
+#      KR 的建筑全部被替换。等于修改原版，不建议在"子模组"形态下这么做。
+#
+# 建议：先按 A 落地并跑通冶炼，再逐项评估要不要升级到 B。
+# 无论哪种，都必须同时提供：
+#   - common/script_constants/ 里与建筑相关的常量（至少要 cost 段，否则 AI 建造按 0 成本算）；
+#   - 建筑图标的 sprite（BICE 用 icon_frame 14/15/21/22/23 对应炼厂/电厂/水电/农场的图标条）；
+#   - 本地化键 BUILDING_<KEY> 与 BUILDING_<KEY>_DESC，否则建造列表里显示键名。

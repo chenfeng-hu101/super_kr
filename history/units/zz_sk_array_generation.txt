@@ -1,0 +1,46 @@
+instant_effect = {
+	# Global arrays and constants consumed by zz_sk_bice_resources.txt.
+	# Order is significant: loops use global.storage / _mat / _ore by index.
+	clear_array = global.resources
+	add_to_array = { global.resources = token:oil }
+	add_to_array = { global.resources = token:aluminium }
+	add_to_array = { global.resources = token:rubber }
+	add_to_array = { global.resources = token:tungsten }
+	add_to_array = { global.resources = token:steel }
+	add_to_array = { global.resources = token:chromium }
+	add_to_array = { global.resources = token:bauxite }
+	add_to_array = { global.resources = token:coal }
+	add_to_array = { global.resources = token:iron }
+
+	clear_array = global.storage
+	add_to_array = { global.storage = token:rubber }
+	add_to_array = { global.storage = token:steel }
+	add_to_array = { global.storage = token:aluminium }
+	add_to_array = { global.storage = token:tungsten }
+	add_to_array = { global.storage = token:chromium }
+	add_to_array = { global.storage = token:bauxite }
+	add_to_array = { global.storage = token:coal }
+	add_to_array = { global.storage = token:iron }
+
+	clear_array = global.storage_mat
+	add_to_array = { global.storage_mat = token:rubber }
+	add_to_array = { global.storage_mat = token:tungsten }
+	add_to_array = { global.storage_mat = token:steel }
+	add_to_array = { global.storage_mat = token:aluminium }
+
+	clear_array = global.storage_ore
+	add_to_array = { global.storage_ore = token:iron }
+	add_to_array = { global.storage_ore = token:coal }
+	add_to_array = { global.storage_ore = token:bauxite }
+
+	# resource_cost feeds storage_on_startup -> storage_capacity_mult / _output_mult
+	set_variable = { global.resource_cost@oil = constant:resource_cost.oil }
+	set_variable = { global.resource_cost@aluminium = constant:resource_cost.aluminium }
+	set_variable = { global.resource_cost@rubber = constant:resource_cost.rubber }
+	set_variable = { global.resource_cost@tungsten = constant:resource_cost.tungsten }
+	set_variable = { global.resource_cost@steel = constant:resource_cost.steel }
+	set_variable = { global.resource_cost@chromium = constant:resource_cost.chromium }
+	set_variable = { global.resource_cost@bauxite = constant:resource_cost.bauxite }
+	set_variable = { global.resource_cost@coal = constant:resource_cost.coal }
+	set_variable = { global.resource_cost@iron = constant:resource_cost.iron }
+}

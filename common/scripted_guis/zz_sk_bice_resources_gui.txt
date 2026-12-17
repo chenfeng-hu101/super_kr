@@ -1,0 +1,1778 @@
+# Super KR - refinery assignment page (scripted GUIs).
+# Copied verbatim from ki/common/scripted_guis/BI_resources_scripted_gui.txt
+#   (five of its six windows; BI_storage_tab_window was not ported, it is always-on storage UI
+#   and has no container in zz_sk_bice_economy.gui).
+# Only the [KI-SPY] debug log lines and every grain-resource property were removed.
+# window_name values match the containers in interface/zz_sk_bice_economy.gui.
+scripted_gui = {
+BI_resource_conversion_window = {   
+		context_type = player_context 
+		  
+		window_name = "BI_resource_conversion_container"
+		parent_window_token = trade_tab 
+  
+		dirty = ui_refinery
+		
+		dynamic_lists = {
+			aluminium_conversion_refinery_list = {
+				array = global.refinery_assignments
+				change_scope = yes  
+				entry_container = "aluminium_refinery_entry_container"
+			}
+			steel_conversion_refinery_list = {
+				array = global.refinery_assignments
+				change_scope = yes
+				entry_container = "steel_refinery_entry_container"
+			}
+			rubber_conversion_refinery_list = {
+				array = global.refinery_assignments
+				change_scope = yes
+				entry_container = "rubber_refinery_entry_container"
+			}
+			fuel_conversion_refinery_list = {
+				array = global.refinery_assignments
+				change_scope = yes
+				entry_container = "fuel_refinery_entry_container"
+			}
+		} 
+		
+		properties = {
+			assign_aluminium_refinery = {
+				frame = aluminium_refinery_status
+			}
+			assign_steel_refinery = {
+				frame = steel_refinery_status
+			}
+			assign_rubber_refinery = {
+				frame = rubber_refinery_status
+			}
+			assign_fuel_refinery = {
+				frame = fuel_refinery_status
+			}
+			steel_btn_x5 = {
+				frame = steel_5
+			}
+			steel_btn_x10 = {
+				frame = steel_10
+			}
+			aluminium_btn_x5 = {
+				frame = aluminium_5
+			}
+			aluminium_btn_x10 = {
+				frame = aluminium_10
+			}
+			fuel_btn_x5 = {
+				frame = fuel_5
+			}
+			fuel_btn_x10 = {
+				frame = fuel_10
+			}
+			rubber_btn_x5 = {
+				frame = rubber_5
+			}
+			rubber_btn_x10 = {
+				frame = rubber_10
+			}
+			 
+			steel_alert = {
+				frame = steel_alert
+			}
+			aluminium_alert = {
+				frame = aluminium_alert
+			}
+			
+			chromium_toggle = {
+				frame = chromium_frame
+			}
+			steel_toggle = {
+				frame = steel_frame
+			}
+			aluminium_toggle = {
+				frame = aluminium_frame
+			}
+			fuel_toggle = {
+				frame = fuel_frame
+			}
+			rubber_toggle = {
+				frame = rubber_frame
+			}
+		}
+		
+		effects = {
+		### ALUMINIUM 
+			aluminium_alert_click = {
+				if = {
+					limit = {
+						check_variable = { aluminium_alert = 2 }
+					}
+					clear_variable = aluminium_alert
+				}
+				else = {
+					set_variable = { aluminium_alert = 2 }
+				}
+				
+				country_event = BI_on_action.444
+				country_event = BI_on_action.445
+				add_to_variable = { ui_refinery = 1 }
+			}
+			assign_aluminium_refinery_tooltip_delayed_click = {
+				ui_assign_aluminium_refinery_tooltip_delayed = yes
+			}
+			
+			assign_aluminium_refinery_tooltip_click = {
+				ui_assign_aluminium_refinery_tooltip = yes
+			} 
+			 
+			aluminium_btn_x5_click = {
+				if = {
+					limit = {
+						check_variable = { ui_aluminium_x = 5 }
+					}
+					clear_variable = ui_aluminium_x
+				}
+				else = {
+					set_variable = { ui_aluminium_x = 5 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 } 
+			}
+			aluminium_btn_x10_click = {
+				if = {
+					limit = {
+						check_variable = { ui_aluminium_x = 10 }
+					}
+					clear_variable = ui_aluminium_x
+				}
+				else = {
+					set_variable = { ui_aluminium_x = 10 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 } 
+			}
+			assign_aluminium_refinery_click = {
+				clr_country_flag = refinery_max_aluminium
+				
+				set_temp_variable = { entry = i }  
+				add_to_temp_variable = { entry = 1 }
+				multiply_temp_variable = { entry = ui_aluminium_x?1 }
+				
+				ui_assign_aluminium_refinery = yes
+				
+				#add_to_temp_array = { conversion = token:aluminium } 
+				#update_resource_conversion = yes
+				
+				country_event = BI_on_action.445
+			}
+			aluminium_increase_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					clr_country_flag = refinery_max_aluminium
+					clear_variable = num_refinery_target@aluminium
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@aluminium } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@aluminium > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@aluminium }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@aluminium }
+				}
+				add_to_temp_variable = { entry = 1 }
+				
+				ui_aluminium_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.445
+			}
+			aluminium_increase_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					clr_country_flag = refinery_max_aluminium
+					clear_variable = num_refinery_target@aluminium
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@aluminium } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@aluminium > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@aluminium }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@aluminium }
+				}
+				add_to_temp_variable = { entry = 5 }
+				
+				ui_aluminium_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.445
+			}
+			aluminium_increase_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					clr_country_flag = refinery_max_aluminium
+					clear_variable = num_refinery_target@aluminium
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@aluminium } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@aluminium > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@aluminium }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@aluminium }
+				}
+				add_to_temp_variable = { entry = 10 }
+				
+				ui_aluminium_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.445
+			}
+			aluminium_decrease_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					clr_country_flag = refinery_max_aluminium
+					clear_variable = num_refinery_target@aluminium
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@aluminium } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@aluminium > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@aluminium }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@aluminium }
+				}
+				add_to_temp_variable = { entry = -1 }
+				
+				ui_aluminium_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.445
+			}
+			aluminium_decrease_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					clr_country_flag = refinery_max_aluminium
+					clear_variable = num_refinery_target@aluminium
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@aluminium } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@aluminium > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@aluminium }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@aluminium }
+				}
+				add_to_temp_variable = { entry = -5 }
+				
+				ui_aluminium_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.445
+			}
+			aluminium_decrease_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					clr_country_flag = refinery_max_aluminium
+					clear_variable = num_refinery_target@aluminium
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@aluminium } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@aluminium > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@aluminium }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@aluminium }
+				}
+				add_to_temp_variable = { entry = -10 }
+				
+				ui_aluminium_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.445
+			}
+			 
+		### STEEL 
+			steel_alert_click = {
+				if = {
+					limit = {
+						check_variable = { steel_alert = 2 }
+					}
+					clear_variable = steel_alert
+				}
+				else = {
+					set_variable = { steel_alert = 2 }
+				}
+				
+				country_event = BI_on_action.444
+				country_event = BI_on_action.445
+				add_to_variable = { ui_refinery = 1 }
+			}
+			assign_steel_refinery_tooltip_delayed_click = {
+				ui_assign_steel_refinery_tooltip_delayed = yes
+			}    
+			
+			assign_steel_refinery_tooltip_click = {
+				set_resource_conversion_properties = yes
+				ui_assign_steel_refinery_tooltip = yes
+			} 
+			 
+			input_chromium_text_click = {
+				set_temp_variable = { num_alloy_ref = num_refinery_assigned@steel }
+				
+				set_temp_variable = {
+					target_input = {
+						value = num_refinery_assigned@steel
+						subtract = {
+							value = num_refinery_damaged@steel
+							multiply = {
+								value = 1
+								subtract = modifier@refinery_resilience
+								clamp = { min = 0.5 max = 999999 }
+							}
+						}
+						multiply = chromium_input
+					}
+				}
+		
+				custom_effect_tooltip = "STEEL_INPUT_CHROMIUM_TARGET_TOOLTIP"
+				if = {
+					limit = {
+						check_variable = { chromium_deficit > 0 }
+					}
+					custom_effect_tooltip = "STEEL_INPUT_CHROMIUM_DEFICIT_TOOLTIP"
+				}
+				else_if = {
+					limit = {
+						set_temp_variable = { chromium_surplus = resource_produced@chromium }
+						add_to_temp_variable = { chromium_surplus = resource_imported@chromium }
+						subtract_from_temp_variable = { chromium_surplus = resource_exported@chromium }
+						subtract_from_temp_variable = { chromium_surplus = resource_consumed@chromium }
+						subtract_from_temp_variable = { chromium_surplus = alloy_input_actual }
+						
+						check_variable = { chromium_surplus > 0.5 }
+					}
+					set_temp_variable = { num_possible = chromium_surplus }
+					divide_temp_variable = { num_possible = chromium_input }
+					custom_effect_tooltip = "STEEL_INPUT_CHROMIUM_SURPLUS_TOOLTIP"
+				}
+			}	
+			 
+			steel_btn_x5_click = {
+				if = {
+					limit = {
+						check_variable = { ui_steel_x = 5 }
+					}
+					clear_variable = ui_steel_x
+				}
+				else = {
+					set_variable = { ui_steel_x = 5 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 } 
+			}
+			steel_btn_x10_click = {
+				if = {
+					limit = {
+						check_variable = { ui_steel_x = 10 }
+					}
+					clear_variable = ui_steel_x
+				}
+				else = {
+					set_variable = { ui_steel_x = 10 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 } 
+			}
+			assign_steel_refinery_click = {
+				clr_country_flag = refinery_max_steel
+				
+				set_temp_variable = { entry = i }  
+				add_to_temp_variable = { entry = 1 }
+				multiply_temp_variable = { entry = ui_steel_x?1 }
+				
+				ui_assign_steel_refinery = yes
+				
+				#add_to_temp_array = { conversion = token:steel } 
+				#update_resource_conversion = yes
+				
+				country_event = BI_on_action.444
+			}
+			steel_increase_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					clr_country_flag = refinery_max_steel
+					clear_variable = num_refinery_target@steel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@steel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@steel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@steel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@steel }
+				}
+				add_to_temp_variable = { entry = 1 }
+				
+				ui_steel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.444
+			}
+			steel_increase_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					clr_country_flag = refinery_max_steel
+					clear_variable = num_refinery_target@steel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@steel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@steel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@steel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@steel }
+				}
+				add_to_temp_variable = { entry = 5 }
+				
+				ui_steel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.444
+			}
+			steel_increase_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					clr_country_flag = refinery_max_steel
+					clear_variable = num_refinery_target@steel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@steel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@steel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@steel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@steel }
+				}
+				add_to_temp_variable = { entry = 10 }
+				
+				ui_steel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.444
+			}
+			steel_decrease_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					clr_country_flag = refinery_max_steel
+					clear_variable = num_refinery_target@steel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@steel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@steel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@steel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@steel }
+				}
+				add_to_temp_variable = { entry = -1 }
+				
+				ui_steel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.444 
+			}
+			steel_decrease_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					clr_country_flag = refinery_max_steel
+					clear_variable = num_refinery_target@steel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@steel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@steel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@steel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@steel }
+				}
+				add_to_temp_variable = { entry = -5 }
+				
+				ui_steel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.444 
+			}
+			steel_decrease_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					clr_country_flag = refinery_max_steel
+					clear_variable = num_refinery_target@steel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@steel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@steel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@steel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@steel }
+				}
+				add_to_temp_variable = { entry = -10 }
+				
+				ui_steel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.444 
+			}
+			
+			         
+			### RUBBER    
+			assign_rubber_refinery_tooltip_delayed_click = {
+				ui_assign_rubber_refinery_tooltip_delayed = yes
+			}
+			 
+			assign_rubber_refinery_tooltip_click = {
+				ui_assign_rubber_refinery_tooltip = yes 
+			} 
+			 
+			rubber_btn_x5_click = {
+				if = {
+					limit = {
+						check_variable = { ui_rubber_x = 5 }
+					}
+					clear_variable = ui_rubber_x
+				}
+				else = {
+					set_variable = { ui_rubber_x = 5 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 } 
+			}
+			rubber_btn_x10_click = {
+				if = {
+					limit = {
+						check_variable = { ui_rubber_x = 10 }
+					}
+					clear_variable = ui_rubber_x
+				}
+				else = {
+					set_variable = { ui_rubber_x = 10 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 }
+			}
+			assign_rubber_refinery_click = {
+				clr_country_flag = refinery_max_rubber
+				
+				set_temp_variable = { entry = i }  
+				add_to_temp_variable = { entry = 1 }
+				multiply_temp_variable = { entry = ui_rubber_x?1 }
+				
+				ui_assign_rubber_refinery = yes
+				
+				#add_to_temp_array = { conversion = token:rubber } 
+				#update_resource_conversion = yes
+				
+				country_event = BI_on_action.449
+			}
+			rubber_increase_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					clr_country_flag = refinery_max_rubber
+					clear_variable = num_refinery_target@rubber
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@rubber } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@rubber > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@rubber }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@rubber }
+				}
+				add_to_temp_variable = { entry = 1 }
+				
+				ui_rubber_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.449
+			}
+			rubber_increase_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					clr_country_flag = refinery_max_rubber
+					clear_variable = num_refinery_target@rubber
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@rubber } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@rubber > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@rubber }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@rubber }
+				}
+				add_to_temp_variable = { entry = 5 }
+				
+				ui_rubber_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.449
+			}
+			rubber_increase_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					clr_country_flag = refinery_max_rubber
+					clear_variable = num_refinery_target@rubber
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@rubber } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@rubber > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@rubber }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@rubber }
+				}
+				add_to_temp_variable = { entry = 10 }
+				
+				ui_rubber_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.449
+			}
+			rubber_decrease_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					clr_country_flag = refinery_max_rubber
+					clear_variable = num_refinery_target@rubber
+				}
+
+				set_temp_variable = { entry = num_refinery_assigned@rubber } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@rubber > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@rubber }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@rubber }
+				}
+				add_to_temp_variable = { entry = -1 }
+				
+				ui_rubber_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.449 
+			}
+			rubber_decrease_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					clr_country_flag = refinery_max_rubber
+					clear_variable = num_refinery_target@rubber
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@rubber } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@rubber > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@rubber }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@rubber }
+				}
+				add_to_temp_variable = { entry = -5 }
+				
+				ui_rubber_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.449
+			}
+			rubber_decrease_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					clr_country_flag = refinery_max_rubber
+					clear_variable = num_refinery_target@rubber
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@rubber } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@rubber > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@rubber }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@rubber }
+				}
+				add_to_temp_variable = { entry = -10 }
+				
+				ui_rubber_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.449
+			}
+			   
+			### TOOLTIPS     
+			  
+			 
+		### FUEL 
+			assign_fuel_refinery_tooltip_delayed_click = {
+				ui_assign_fuel_refinery_tooltip_delayed = yes
+			}
+			
+			assign_fuel_refinery_tooltip_click = {
+				ui_assign_fuel_refinery_tooltip = yes
+			} 
+			 
+			fuel_btn_x5_click = {
+				if = {
+					limit = {
+						check_variable = { ui_fuel_x = 5 }
+					}
+					clear_variable = ui_fuel_x
+				}
+				else = {
+					set_variable = { ui_fuel_x = 5 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 } 
+			}
+			fuel_btn_x10_click = {
+				if = {
+					limit = {
+						check_variable = { ui_fuel_x = 10 }
+					}
+					clear_variable = ui_fuel_x
+				}
+				else = {
+					set_variable = { ui_fuel_x = 10 }
+				}
+				
+				add_to_variable = { ui_refinery = 1 } 
+			}
+			assign_fuel_refinery_click = {
+				clr_country_flag = refinery_max_fuel
+				
+				set_temp_variable = { entry = i }  
+				add_to_temp_variable = { entry = 1 }
+				multiply_temp_variable = { entry = ui_fuel_x?1 }
+				
+				ui_assign_fuel_refinery = yes
+				
+				#add_to_temp_array = { conversion = token:fuel } 
+				#update_resource_conversion = yes
+				
+				country_event = BI_on_action.448
+			}
+			fuel_increase_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					clr_country_flag = refinery_max_fuel
+					clear_variable = num_refinery_target@fuel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@fuel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@fuel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@fuel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@fuel }
+				}
+				add_to_temp_variable = { entry = 1 }
+				
+				ui_fuel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.448
+			}
+			fuel_increase_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					clr_country_flag = refinery_max_fuel
+					clear_variable = num_refinery_target@fuel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@fuel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@fuel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@fuel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@fuel }
+				}
+				add_to_temp_variable = { entry = 5 }
+				
+				ui_fuel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.448
+			}
+			fuel_increase_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					clr_country_flag = refinery_max_fuel
+					clear_variable = num_refinery_target@fuel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@fuel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@fuel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@fuel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@fuel }
+				}
+				add_to_temp_variable = { entry = 10 }
+				
+				ui_fuel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.448
+			}
+			fuel_decrease_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					clr_country_flag = refinery_max_fuel
+					clear_variable = num_refinery_target@fuel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@fuel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@fuel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@fuel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@fuel }
+				}
+				add_to_temp_variable = { entry = -1 }
+				
+				ui_fuel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.448
+			}
+			fuel_decrease_shift_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					clr_country_flag = refinery_max_fuel
+					clear_variable = num_refinery_target@fuel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@fuel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@fuel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@fuel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@fuel }
+				}
+				add_to_temp_variable = { entry = -5 }
+				
+				ui_fuel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.448
+			}
+			fuel_decrease_control_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					clr_country_flag = refinery_max_fuel
+					clear_variable = num_refinery_target@fuel
+				}
+				
+				set_temp_variable = { entry = num_refinery_assigned@fuel } 
+				if = {
+					limit = {
+						check_variable = { num_refinery_target@fuel > 0 }
+					}
+					add_to_temp_variable = { entry = num_refinery_target@fuel }
+					subtract_from_temp_variable = { entry = num_refinery_assigned@fuel }
+				}
+				add_to_temp_variable = { entry = -10 }
+				
+				ui_fuel_refinery_adjust_click = yes
+				
+				country_event = BI_on_action.448
+			}
+			
+			chromium_toggle_click = {
+				if = {
+					limit = {
+						has_country_flag = allow_chromium_recipe
+					}
+					clr_country_flag = allow_chromium_recipe
+				}
+				else = { set_country_flag = allow_chromium_recipe }
+				add_to_variable = { ui_refinery = 1 }
+			}
+			steel_toggle_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					clr_country_flag = refinery_max_steel
+					set_variable = { num_refinery_target@steel = num_refinery_assigned@steel }
+				}
+				else = { 
+					set_country_flag = refinery_max_steel
+					set_variable = { num_refinery_target@steel = 10000 } 
+					country_event = BI_on_action.444
+					country_event = BI_on_action.444 #idk why it needs to run twice
+				}
+				add_to_variable = { ui_refinery = 1 }
+			}
+			aluminium_toggle_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					clr_country_flag = refinery_max_aluminium
+					set_variable = { num_refinery_target@aluminium = num_refinery_assigned@aluminium }
+				}
+				else = { 
+					set_country_flag = refinery_max_aluminium
+					set_variable = { num_refinery_target@aluminium = 10000 } 
+					country_event = BI_on_action.445
+					country_event = BI_on_action.445
+				}
+				add_to_variable = { ui_refinery = 1 }
+			}
+			fuel_toggle_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					clr_country_flag = refinery_max_fuel
+					set_variable = { num_refinery_target@fuel = num_refinery_assigned@fuel }
+				}
+				else = { 
+					set_country_flag = refinery_max_fuel
+					set_variable = { num_refinery_target@fuel = 10000 } 
+					country_event = BI_on_action.448
+					country_event = BI_on_action.448
+				}
+				add_to_variable = { ui_refinery = 1 }
+			}
+			rubber_toggle_click = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					clr_country_flag = refinery_max_rubber
+					set_variable = { num_refinery_target@rubber = num_refinery_assigned@rubber }
+				}
+				else = { 
+					set_country_flag = refinery_max_rubber
+					set_variable = { num_refinery_target@rubber = 10000 }
+					country_event = BI_on_action.449 
+					country_event = BI_on_action.449 
+				}
+				add_to_variable = { ui_refinery = 1 }
+			}
+		}  
+		
+		triggers = {
+			assign_alloy_visible = {
+				set_temp_variable = { t = num_refineries_with_alloy }
+				divide_temp_variable = { t = ui_steel_x?1 }
+				
+				set_temp_variable = { maxx = num_active_refinery@steel }
+				divide_temp_variable = { maxx = ui_steel_x?1 }
+				clamp_temp_variable = { var = t max = maxx }
+				check_variable = { t > i }
+			}
+			steel_glow_visible = {
+				check_variable = { num_refinery@steel > num_refinery_assigned@steel }
+			}
+			aluminium_glow_visible = {
+				check_variable = { num_refinery@aluminium > num_refinery_assigned@aluminium }
+			}
+			rubber_glow_visible = {
+				check_variable = { num_refinery@rubber > num_refinery_assigned@rubber }
+			}
+			fuel_glow_visible = {
+				check_variable = { num_refinery@fuel > num_refinery_assigned@fuel }
+			}
+			aluminium_btn_x5_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_aluminium_x = 5 }
+					}
+					set_temp_variable = { aluminium_5 = 2 }
+				}
+				
+				set_temp_variable = { num_refinery_target_num@aluminium = num_refinery_target@aluminium }
+				subtract_from_temp_variable = { num_refinery_target_num@aluminium = num_refinery_assigned@aluminium }
+				clamp_temp_variable = { var = num_refinery_target_num@aluminium min = 0 }
+				
+			}
+			aluminium_btn_x10_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_aluminium_x = 10 }
+					}
+					set_temp_variable = { aluminium_10 = 2 }
+				}
+			}
+			assign_aluminium_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_aluminium_x?1 }
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@aluminium > t_entry }
+						check_variable = { ROOT.num_refinery@aluminium > t_entry }
+						check_variable = { ROOT.num_active_refinery@aluminium > t_entry }
+					}
+					if = {
+						limit = {
+							set_temp_variable = { t = t_entry }
+							add_to_temp_variable = { t = ui_aluminium_x?1 }
+							check_variable = { ROOT.num_active_refinery@aluminium < t }
+						}
+						set_temp_variable = { aluminium_refinery_status = 6 }
+					}
+					else = {
+						set_temp_variable = { aluminium_refinery_status = 2 }
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@aluminium > t_entry }
+						check_variable = { ROOT.num_refinery@aluminium > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@aluminium }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@aluminium }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@aluminium }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { aluminium_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@aluminium > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@aluminium > t_entry }
+					}
+					set_temp_variable = { aluminium_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@aluminium > t_entry }
+					}
+					set_temp_variable = { aluminium_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { aluminium_refinery_status = 1 }
+				}
+				
+			}
+			
+			### STEEL
+			steel_btn_x5_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_steel_x = 5 }
+					}
+					set_temp_variable = { steel_5 = 2 }
+				}
+
+				set_temp_variable = { num_refinery_target_num@steel = num_refinery_target@steel }
+				subtract_from_temp_variable = { num_refinery_target_num@steel = num_refinery_assigned@steel }
+				clamp_temp_variable = { var = num_refinery_target_num@steel min = 0 }
+			}
+			steel_btn_x10_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_steel_x = 10 }
+					}
+					set_temp_variable = { steel_10 = 2 }
+				}
+			}
+			assign_steel_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_steel_x?1 }
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@steel > t_entry }
+						check_variable = { ROOT.num_refinery@steel > t_entry }
+						check_variable = { ROOT.num_active_refinery@steel > t_entry }
+					}
+					if = {
+						limit = {
+							set_temp_variable = { t = t_entry }
+							add_to_temp_variable = { t = ui_steel_x?1 }
+							check_variable = { ROOT.num_active_refinery@steel < t }
+						}
+						set_temp_variable = { steel_refinery_status = 6 }
+					}
+					else = {
+						set_temp_variable = { steel_refinery_status = 2 }
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@steel > t_entry }
+						check_variable = { ROOT.num_refinery@steel > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@steel }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@steel }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@steel }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { steel_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@steel > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@steel > t_entry }
+					}
+					set_temp_variable = { steel_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@steel > t_entry }
+					}
+					set_temp_variable = { steel_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { steel_refinery_status = 1 }
+				}
+				
+			}
+			
+			rubber_btn_x5_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_rubber_x = 5 }
+					}
+					set_temp_variable = { rubber_5 = 2 }
+				}
+				
+				set_temp_variable = { num_refinery_target_num@rubber = num_refinery_target@rubber }
+				subtract_from_temp_variable = { num_refinery_target_num@rubber = num_refinery_assigned@rubber }
+				clamp_temp_variable = { var = num_refinery_target_num@rubber min = 0 }
+				
+			}
+			rubber_btn_x10_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_rubber_x = 10 }
+					}
+					set_temp_variable = { rubber_10 = 2 }
+				}
+			}
+			assign_rubber_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_rubber_x?1 }
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@rubber > t_entry }
+						check_variable = { ROOT.num_refinery@rubber > t_entry }
+						check_variable = { ROOT.num_active_refinery@rubber > t_entry }
+					}
+					if = {
+						limit = {
+							set_temp_variable = { t = t_entry }
+							add_to_temp_variable = { t = ui_rubber_x?1 }
+							check_variable = { ROOT.num_active_refinery@rubber < t }
+						}
+						set_temp_variable = { rubber_refinery_status = 6 }
+					}
+					else = {
+						set_temp_variable = { rubber_refinery_status = 2 }
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@rubber > t_entry }
+						check_variable = { ROOT.num_refinery@rubber > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@rubber }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@rubber }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@rubber }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { rubber_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@rubber > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@rubber > t_entry }
+					}
+					set_temp_variable = { rubber_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@rubber > t_entry }
+					}
+					set_temp_variable = { rubber_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { rubber_refinery_status = 1 }
+				}
+				
+			}
+			
+			### FUEL
+			
+			fuel_btn_x5_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_fuel_x = 5 }
+					}
+					set_temp_variable = { fuel_5 = 2 }
+				}
+				
+				set_temp_variable = { num_refinery_target_num@fuel = num_refinery_target@fuel }
+				subtract_from_temp_variable = { num_refinery_target_num@fuel = num_refinery_assigned@fuel }
+				clamp_temp_variable = { var = num_refinery_target_num@fuel min = 0 }
+				
+			}
+			fuel_btn_x10_click_enabled = {
+				if = {
+					limit = {
+						check_variable = { ui_fuel_x = 10 }
+					}
+					set_temp_variable = { fuel_10 = 2 }
+				}
+			}
+			assign_fuel_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_fuel_x?1 }
+				
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@fuel > t_entry }
+						check_variable = { ROOT.num_refinery@fuel > t_entry }
+						check_variable = { ROOT.num_active_refinery@fuel > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 2 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@fuel > t_entry }
+						check_variable = { ROOT.num_refinery@fuel > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@fuel }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@fuel }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@fuel }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@fuel > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@fuel > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@fuel > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { fuel_refinery_status = 1 }
+				}
+				
+			}
+			chromium_toggle_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = allow_chromium_recipe
+					}
+					set_temp_variable = { chromium_frame = 2 }
+				}
+				else = { set_temp_variable = { chromium_frame = 1 } }
+			}
+			
+			steel_toggle_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_steel
+					}
+					set_temp_variable = { steel_frame = 2 }
+				}
+				else = { set_temp_variable = { steel_frame = 1 } }
+			}
+			aluminium_toggle_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_aluminium
+					}
+					set_temp_variable = { aluminium_frame = 2 }
+				}
+				else = { set_temp_variable = { aluminium_frame = 1 } }
+			}
+			fuel_toggle_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_fuel
+					}
+					set_temp_variable = { fuel_frame = 2 }
+				}
+				else = { set_temp_variable = { fuel_frame = 1 } }
+			}
+			rubber_toggle_click_enabled = {
+				if = {
+					limit = {
+						has_country_flag = refinery_max_rubber
+					}
+					set_temp_variable = { rubber_frame = 2 }
+				}
+				else = { set_temp_variable = { rubber_frame = 1 } }
+			}
+		}
+	}
+BI_resource_conversion_ui_only_window = {   
+		context_type = player_context 
+		
+		window_name = "BI_resource_conversion_ui_only_container"
+		parent_scripted_gui = BI_resource_conversion_window 
+		
+		#visible = { always = no }
+  
+		dynamic_lists = {
+			aluminium_conversion_refinery_list = {
+				array = global.aluminium_assigned_refineries
+				change_scope = yes  
+				entry_container = "aluminium_refinery_fake_entry_container"
+			}
+			steel_conversion_refinery_list = {
+				array = global.steel_assigned_refineries
+				change_scope = yes
+				entry_container = "steel_refinery_fake_entry_container"
+			}
+			rubber_conversion_refinery_list = {
+				array = global.rubber_assigned_refineries
+				change_scope = yes
+				entry_container = "rubber_refinery_fake_entry_container"
+			}
+			fuel_conversion_refinery_list = {
+				array = global.fuel_assigned_refineries
+				change_scope = yes
+				entry_container = "fuel_refinery_fake_entry_container"
+			}
+		} 
+		
+		properties = {
+			assign_aluminium_refinery = {
+				frame = aluminium_refinery_status
+			}
+			assign_steel_refinery = {
+				frame = steel_refinery_status
+			}
+			assign_rubber_refinery = {
+				frame = rubber_refinery_status
+			}
+			assign_fuel_refinery = {
+				frame = fuel_refinery_status
+			}
+		}
+		
+		effects = { 
+			input_iron_text_click = {
+				set_temp_variable = { target_input = num_refinery_assigned@steel }
+						
+				set_temp_variable = { damaged = num_refinery_damaged@steel }
+				set_temp_variable = { resilience = 1 }
+				subtract_from_temp_variable = { resilience = modifier@refinery_resilience }
+				clamp_temp_variable = { var = resilience min = 0.5 }
+				multiply_temp_variable = { damaged = resilience }
+				subtract_from_temp_variable = { target_input = damaged }
+				
+				multiply_temp_variable = { target_input = iron_input }
+			
+				custom_effect_tooltip = "STEEL_INPUT_IRON_TARGET_TOOLTIP"
+				   
+				if = {
+					limit = { 
+						check_variable = { iron_deficit > 0 }
+					}
+					
+					custom_effect_tooltip = "STEEL_INPUT_IRON_DEFICIT_TOOLTIP"
+					
+				}
+				else_if = {
+					limit = {
+						set_temp_variable = { iron_surplus = resource_produced@iron }
+						add_to_temp_variable = { iron_surplus = resource_imported@iron }
+						add_to_temp_variable = { iron_surplus = export_offset@iron }
+						subtract_from_temp_variable = { iron_surplus = resource_exported@iron }
+						subtract_from_temp_variable = { iron_surplus = conversion_use_@iron }
+						
+						check_variable = { iron_surplus > 0.5 } #atleast 1 unit
+					}
+						
+					set_temp_variable = { num_possible = iron_surplus }
+					divide_temp_variable = { num_possible = iron_input }
+					custom_effect_tooltip = "STEEL_INPUT_IRON_SURPLUS_TOOLTIP"
+				}
+			}
+			input_coal_text_click = {
+				set_temp_variable = { target_input = num_refinery_assigned@steel }
+				
+				set_temp_variable = { damaged = num_refinery_damaged@steel }
+				set_temp_variable = { resilience = 1 }
+				subtract_from_temp_variable = { resilience = modifier@refinery_resilience }
+				clamp_temp_variable = { var = resilience min = 0.5 }
+				multiply_temp_variable = { damaged = resilience }
+				subtract_from_temp_variable = { target_input = damaged }
+				
+				multiply_temp_variable = { target_input = coal_input }
+			
+				custom_effect_tooltip = "STEEL_INPUT_COAL_TARGET_TOOLTIP"
+				if = {
+					limit = {
+						check_variable = { coal_deficit > 0 }
+					}
+					set_temp_variable = { num_inactive = num_refinery_assigned@steel }
+					subtract_from_temp_variable = { num_inactive = num_active_refinery@steel }
+					
+					custom_effect_tooltip = "STEEL_INPUT_COAL_DEFICIT_TOOLTIP"
+					
+				}
+				else_if = {
+					limit = {
+						set_temp_variable = { coal_surplus = resource_produced@coal }
+						add_to_temp_variable = { coal_surplus = resource_imported@coal }
+						add_to_temp_variable = { coal_surplus = export_offset@coal }
+						subtract_from_temp_variable = { coal_surplus = resource_exported@coal }
+						subtract_from_temp_variable = { coal_surplus = conversion_use_@coal }
+							subtract_from_temp_variable = { coal_surplus = conversion_use_aluminium@coal }
+						subtract_from_temp_variable = { coal_surplus = train_use@coal }
+						subtract_from_temp_variable = { coal_surplus = conversion_use_fuel@coal }#this is only so the TT lines up. steel has priority over fuel and can steal its coal
+						
+						check_variable = { coal_surplus > 0.5 } #atleast 1 unit
+					}
+						
+					set_temp_variable = { num_possible = coal_surplus }
+					divide_temp_variable = { num_possible = coal_input }
+					custom_effect_tooltip = "STEEL_INPUT_COAL_SURPLUS_TOOLTIP"
+				}
+			}       
+			
+			
+			bauxite_input_text_click = {
+				set_temp_variable = { target_input = num_refinery_assigned@aluminium }
+				
+				set_temp_variable = { damaged = num_refinery_damaged@aluminium }
+				set_temp_variable = { resilience = 1 }
+				subtract_from_temp_variable = { resilience = modifier@refinery_resilience }
+				clamp_temp_variable = { var = resilience min = 0.5 }
+				multiply_temp_variable = { damaged = resilience }
+				subtract_from_temp_variable = { target_input = damaged }
+				
+				multiply_temp_variable = { target_input = bauxite_input }
+			
+				custom_effect_tooltip = "ALUMINIUM_INPUT_TARGET_TOOLTIP"
+				if = {
+					limit = {
+						check_variable = { deficit > 0 }
+					}
+					set_temp_variable = { num_inactive = num_refinery_assigned@aluminium }
+					subtract_from_temp_variable = { num_inactive = num_active_refinery@aluminium }
+					
+					custom_effect_tooltip = "ALUMINIUM_INPUT_DEFICIT_TOOLTIP"
+				}
+				else_if = {
+					limit = {
+						set_temp_variable = { surplus = resource_produced@bauxite }
+						add_to_temp_variable = { surplus = resource_imported@bauxite }
+						add_to_temp_variable = { surplus = export_offset@bauxite }
+						subtract_from_temp_variable = { surplus = resource_exported@bauxite }
+						subtract_from_temp_variable = { surplus = conversion_use_aluminium@bauxite }
+						
+						check_variable = { surplus > 0.5 }
+					}
+					set_temp_variable = { num_possible = surplus }
+					divide_temp_variable = { num_possible = bauxite_input }
+					custom_effect_tooltip = "ALUMINIUM_INPUT_SURPLUS_TOOLTIP"
+				}
+			}	   
+			
+			
+			fuel_input_text_click = {
+				set_temp_variable = { target_input = num_refinery_assigned@fuel }
+				
+				set_temp_variable = { damaged = num_refinery_damaged@fuel }
+				set_temp_variable = { resilience = 1 }
+				subtract_from_temp_variable = { resilience = modifier@refinery_resilience }
+				clamp_temp_variable = { var = resilience min = 0.5 }
+				multiply_temp_variable = { damaged = resilience }
+				subtract_from_temp_variable = { target_input = damaged }
+				
+				multiply_temp_variable = { target_input = fuel_coal_input }
+			
+				custom_effect_tooltip = "FUEL_INPUT_TARGET_TOOLTIP"
+				if = {
+					limit = {
+						check_variable = { fuel_coal_deficit > 0 }
+				 	}
+					
+					custom_effect_tooltip = "FUEL_INPUT_DEFICIT_TOOLTIP"
+				}
+				else_if = {
+					limit = {
+						set_temp_variable = { coal_fuel_surplus = resource_produced@coal }
+						add_to_temp_variable = { coal_fuel_surplus = resource_imported@coal }
+						add_to_temp_variable = { coal_fuel_surplus = export_offset@coal }
+						subtract_from_temp_variable = { coal_fuel_surplus = resource_exported@coal }
+						subtract_from_temp_variable = { coal_fuel_surplus = conversion_use_@coal }
+						subtract_from_temp_variable = { coal_fuel_surplus = train_use@coal }
+						subtract_from_temp_variable = { coal_fuel_surplus = conversion_use_fuel@coal }
+							subtract_from_temp_variable = { coal_fuel_surplus = conversion_use_aluminium@coal }
+						
+						check_variable = { coal_fuel_surplus > 0.5 } #atleast 1 unit
+					}
+						
+					set_temp_variable = { num_possible = coal_fuel_surplus }
+					divide_temp_variable = { num_possible = fuel_coal_input }
+					custom_effect_tooltip = "FUEL_INPUT_SURPLUS_TOOLTIP"
+				}
+			}	   
+		}
+		
+		triggers = {
+			assign_aluminium_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_aluminium_x?1 }
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@aluminium > t_entry }
+						check_variable = { ROOT.num_refinery@aluminium > t_entry }
+						check_variable = { ROOT.num_active_refinery@aluminium > t_entry }
+					}
+					if = {
+						limit = {
+							set_temp_variable = { t = t_entry }
+							add_to_temp_variable = { t = ui_aluminium_x?1 }
+							check_variable = { ROOT.num_active_refinery@aluminium < t }
+						}
+						set_temp_variable = { aluminium_refinery_status = 6 }
+					}
+					else = {
+						set_temp_variable = { aluminium_refinery_status = 2 }
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@aluminium > t_entry }
+						check_variable = { ROOT.num_refinery@aluminium > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@aluminium }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@aluminium }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@aluminium }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { aluminium_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@aluminium > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@aluminium > t_entry }
+					}
+					set_temp_variable = { aluminium_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@aluminium > t_entry }
+					}
+					set_temp_variable = { aluminium_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { aluminium_refinery_status = 1 }
+				}
+				
+			}
+			
+			assign_steel_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_steel_x?1 }
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@steel > t_entry }
+						check_variable = { ROOT.num_refinery@steel > t_entry }
+						check_variable = { ROOT.num_active_refinery@steel > t_entry }
+					}
+					if = {
+						limit = {
+							set_temp_variable = { t = t_entry }
+							add_to_temp_variable = { t = ui_steel_x?1 }
+							check_variable = { ROOT.num_active_refinery@steel < t }
+						}
+						set_temp_variable = { steel_refinery_status = 6 }
+					}
+					else = {
+						set_temp_variable = { steel_refinery_status = 2 }
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@steel > t_entry }
+						check_variable = { ROOT.num_refinery@steel > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@steel }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@steel }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@steel }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { steel_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@steel > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@steel > t_entry }
+					}
+					set_temp_variable = { steel_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@steel > t_entry }
+					}
+					set_temp_variable = { steel_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { steel_refinery_status = 1 }
+				}
+				
+			}
+			
+			assign_rubber_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_rubber_x?1 }
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@rubber > t_entry }
+						check_variable = { ROOT.num_refinery@rubber > t_entry }
+						check_variable = { ROOT.num_active_refinery@rubber > t_entry }
+					}
+					if = {
+						limit = {
+							set_temp_variable = { t = t_entry }
+							add_to_temp_variable = { t = ui_rubber_x?1 }
+							check_variable = { ROOT.num_active_refinery@rubber < t }
+						}
+						set_temp_variable = { rubber_refinery_status = 6 }
+					}
+					else = {
+						set_temp_variable = { rubber_refinery_status = 2 }
+					}
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@rubber > t_entry }
+						check_variable = { ROOT.num_refinery@rubber > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@rubber }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@rubber }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@rubber }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { rubber_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@rubber > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@rubber > t_entry }
+					}
+					set_temp_variable = { rubber_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@rubber > t_entry }
+					}
+					set_temp_variable = { rubber_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { rubber_refinery_status = 1 }
+				}
+				
+			}
+			
+			assign_fuel_refinery_click_enabled = {
+				set_temp_variable = { t_entry = i }
+				multiply_temp_variable = { t_entry = ui_fuel_x?1 }
+				
+				if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@fuel > t_entry }
+						check_variable = { ROOT.num_refinery@fuel > t_entry }
+						check_variable = { ROOT.num_active_refinery@fuel > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 2 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_assigned@fuel > t_entry }
+						check_variable = { ROOT.num_refinery@fuel > t_entry }
+						
+						set_temp_variable = { t1 = ROOT.num_refinery@fuel }
+						subtract_from_temp_variable = { t1 = ROOT.num_refinery_damaged@fuel }
+						#subtract_from_temp_variable = { t1 = ROOT.num_active_refinery@fuel }
+						
+						check_variable = { t1 > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 5 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery@fuel > t_entry }
+						check_variable = { ROOT.num_refinery_assigned@fuel > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 4 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { ROOT.num_refinery_target@fuel > t_entry }
+					}
+					set_temp_variable = { fuel_refinery_status = 3 }
+				}
+				else = {
+					set_temp_variable = { fuel_refinery_status = 1 }
+				}
+				
+			}
+		}
+	}
+}

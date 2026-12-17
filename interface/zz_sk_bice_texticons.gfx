@@ -1,0 +1,25 @@
+spriteTypes = {
+
+	spriteType = {
+			name = "GFX_refinery"
+			texturefile = "gfx/texticons/refinery_icon.dds"
+		}
+
+	spriteType = {
+			name = "GFX_active_refinery"
+			texturefile = "gfx/texticons/active.dds"
+			legacy_lazy_load = no
+		}
+
+	spriteType = {
+			name = "GFX_inactive_refinery"
+			texturefile = "gfx/texticons/inactive.dds"
+			legacy_lazy_load = no
+		}
+
+	spriteType = {
+			name = "GFX_damaged_refinery"
+			texturefile = "gfx/texticons/damaged.dds"
+			legacy_lazy_load = no
+		}
+}

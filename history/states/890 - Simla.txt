@@ -1,0 +1,31 @@
+state = {
+	id = 890
+	name = "STATE_890"
+	manpower = 3450000
+	state_category = two
+	resources = {
+		iron = 420
+	}
+
+
+	history = {
+		owner = RAJ
+		add_core_of = RAJ
+		add_claim_by = HND
+		add_claim_by = PRF
+
+		add_to_array = { state_victory_points = 12708 }
+
+		victory_points = { 12708 2 } #Simla
+
+		buildings = {
+			infrastructure = 1
+			industrial_complex = 2
+		}
+	}
+
+	provinces = {
+		1129 2076 7106 12708
+	}
+}
+

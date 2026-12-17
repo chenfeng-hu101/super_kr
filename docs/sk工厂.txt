@@ -1,0 +1,269 @@
+黑冰（BICE）AI 建工厂源码解析 + 移植指南
+================================================
+对象：super kr（KR 子模组）
+参考：BICE = E:\WuGuanLin\stata\mod\1851181613
+      ki   = E:\WuGuanLin\stata\mod\ki
+      KR   = E:\WuGuanLin\stata\mod\1521695605
+      vanilla = D:\SteamLibrary\steamapps\common\Hearts of Iron IV
+调研日期：2026-12-14
+
+一句话结论
+------------------------------------------------
+黑冰**没有**用 `ai_strategy = { type = build_building ... }` 来“让 AI 盖某个特定工厂”。
+它的 AI 建造是一整套脚本调度器：
+  on_action 每 N 天触发 ai_update_N
+      -> ai_update_construction_queue
+          -> ai_custom_construction_logic（按国家分派）
+              -> ai_construction_logic/<TAG>（给每个建筑算 ic_ratio）
+          -> 逐个 ai_queue_<building>（算槽位、写队列数组）
+  引擎只负责按 ai_queue 真正下单。
+所以“AI 会不会造钢铁厂/发电厂/炼油厂”，完全由脚本里的 ic_ratio 与 ai_can_build_<building> 决定，
+和 ai_strategy 目录里的 build_building 没有任何关系。
+
+
+一、找对入口：ai_strategy 目录里没有 build_building
+------------------------------------------------
+1) BICE `common/ai_strategy/*.txt`（39 文件 317,630 B）里，
+   `build_building` 只以**注释头**形式出现在 15 个国家的文件第 7 行（CHI、ECU、ENG、FIN、
+   FRA、GRE、HUN、ITA、JAP、kmt_CHI、POL、ROM、SOV、SPR、USA）。
+   `^build_building = {` 的真实块 = 0 个（BICE 与 KR 都是 0）。
+2) 这些文件里实际写的是 `ai_strategy = { type = theatre_distribution_demand_increase /
+   put_unit_buffers / front_unit_request / area_priority ... }`，即**军事与外交**策略。
+3) `common/ai_strategy_plans`（46 文件 149,430 B）写的是国策顺序（ai_national_focuses），
+   影响的是“走哪条国策”，不是“直接盖什么”。
+4) 唯一和建筑直接相关的 ai_strategy 是
+   `common/ai_strategy/_ai_CONSTRUCTION_strategies.txt`（186 B，13 行）：
+       ai_construction = {
+           enable = { num_of_controlled_states > 0 }
+           abort_when_not_enabled = yes
+           ai_strategy = { type = building_target  id = concentric_cirle  value = 1000 }
+       }
+   注意 `concentric_cirle` 是 BICE 的**假建筑**（只给 AI 一个“目标占位”，让 AI 不狂盖别的），
+   它在 00_buildings.txt 里被 # 注释掉了。这一条不是“盖工厂”的逻辑。
+   `building_target` 这个 type 确实存在（vanilla 的 BUL/CHI/ENG/FRA/GER 等文件也在用），
+   但 BICE 只用来指假建筑；真建筑靠 scripted effect 队列。
+
+结论：AI 建造逻辑 100% 在
+      common/scripted_effects/_ai_CONSTRUCTION_scripted_effects.txt（171,228 B / 6,008 行）
+
+
+二、调度链（谁在什么时候跑）
+------------------------------------------------
+on_actions 入口（BICE `common/on_actions/_BI_on_actions.txt`）：
+  :533  ai_update_check = yes          # 决定这个国家用高/中/低/极低频率
+  :1103 ai_update_90  = yes
+  :1128 ai_update_365 = yes
+`ai_update_1 / ai_update_2 / ai_update_3` 是每日轮转，`ai_update_30 / 90 / 365` 是长周期。
+
+分档变量（`__ai_UPDATE_scripted_effects.txt:179-199`）：
+  ai_updates_high    : ai_update_1=1  ai_update_2=1  ai_update_3=1
+  ai_updates_med     : 1 / 2 / 3
+  ai_updates_low     : 2 / 4 / 6
+  ai_updates_very_low: 5 / 10 / 15
+国家被 `set_country_flag = ai_low_update` / `ai_very_low_update` 打标后跳过部分更新。
+
+建造队列刷新点（`__ai_UPDATE_scripted_effects.txt:208-231`，ai_update_2）：
+  ai_update_2 = {
+      ai_pay_xp_debt = yes
+      ai_major_equipment_deficit_bonus = yes
+      if = { limit = { NOT = { ai_low_update } NOT = { ai_very_low_update } }
+          ai_update_construction_queue = yes }       # ← 建造队列在这里刷新
+      if = { limit = { NOT = { ai_very_low_update } }
+          ai_update_advisor_logic = yes }
+      ai_update_resource_conversion = yes            # ← 资源转换（冶炼）也在同一条链
+  }
+
+`ai_update_construction_queue`（`_ai_CONSTRUCTION_scripted_effects.txt:3064`）做四件事：
+  1. ai_custom_construction_logic = yes        # 选国家分支、设 ic_ratio
+  2. num_ic = num_of_civilian_factories_available_for_projects
+     ai_num_ic_assigned = 同上                 # 后续所有 max_queue 的基数
+  3. 清理队列（船厂超 20 级就清、非法槽位清、civilian 队列钳到 1 等）
+  4. 依次调用 ai_queue_* 把“建筑 + 州 + 进度”三条并行数组（ai_queue / ai_queue_location /
+     ai_queue_progress）填上，引擎照着这些数组下单。
+
+关键点：**AI 的建造是“脚本写数组，引擎读数组”**，不是引擎自己算。
+所以移植时只要脚本和数组一起搬，AI 行为就能复现。
+
+
+三、ai_custom_construction_logic：按国家分派
+------------------------------------------------
+`_ai_CONSTRUCTION_scripted_effects.txt:15-43`：
+    ai_custom_construction_logic = {
+        if = { limit = { OR = { has_country_flag = ai_construction_logic
+                                tag = GER  tag = ITA  tag = JAP  tag = ENG  tag = FRA
+                                tag = USA  tag = SOV  tag = CAN  tag = SAF  tag = CHI } }
+            set_country_flag = ai_construction_logic
+            meta_effect = { text = { ai_construction_logic/[X] = yes }  X = "[This.GetTag]" }
+        }
+        else = { ai_construction_logic/generic = yes }
+    }
+`meta_effect` + `[X]` 是黑冰的“动态效果名”技巧：把国家 tag 拼进效果名，
+从而调用 `ai_construction_logic/GER`、`ai_construction_logic/SOV` 这类**每个国家一份**的分支。
+分支定义在 `:2124-2900+`：GER / SOV / USA / ITA / JAP / ENG / FRA / CAN / SAF / CHI（+ generic）。
+
+每个分支只做一件事：给一批 `ic_ratio/<building>` 临时变量赋值。
+以 GER 为例（`:2124-2160`）：
+    set_temp_variable = { MIC_to_CIC_ratio = 1.3 }
+    set_temp_variable = { NIC_to_MIC_ratio = 0.05 }
+    if = { limit = { date < 1937.10.1 } set_temp_variable = { MIC_to_CIC_ratio = 0.1 } }
+    else_if = { limit = { NOT = { has_country_flag = ai_military_build_switch } }
+                set_country_flag = ai_military_build_switch
+                ai_clamp_civilian_queue = yes }
+    set_temp_variable = { ic_ratio/fuel_silo = 0.15 }
+    set_temp_variable = { ic_ratio/radar_station = 0.1 }
+    set_temp_variable = { ic_ratio/infrastructure = 0.1 }
+    set_temp_variable = { ic_ratio/air_assembly = 0.25 }
+    set_temp_variable = { ic_ratio/steel_refinery = 0.15 }
+    set_temp_variable = { ic_ratio/aluminium_refinery = 0.15 }
+    set_temp_variable = { ic_ratio/synthetic_refinery = 0.25 }
+    set_temp_variable = { ic_ratio/synthetic_rubber_refinery = 0.2 }
+    set_temp_variable = { ic_ratio/shipyard = 0 }
+    set_temp_variable = { ic_ratio/subyard = 1 }
+    set_temp_variable = { ic_ratio/storage = 0 }
+    set_temp_variable = { ic_ratio/power_plant = 0.1 }
+    set_temp_variable = { ic_ratio/air_base = 0.05 }
+
+`ic_ratio` 的语义（注释原话）：决定这次更新排几座。
+    max_queue = round( ai_num_ic_assigned * ic_ratio / 24 + 0.5 )
+即“算出这么多 IC 能盖几座（按 24 IC 一座估）”，四舍五入。
+若 result ≤ 0 或该建筑 ai_can_build 不通过，就完全不排。
+
+generic 分支（`:40`）对应不在名单里的国家，ic_ratio 由 `ai_construction_logic/generic` 给一套
+保守值（见 `:2160` 之后的 generic 定义）。
+
+
+四、每个 ai_queue_<building> 的固定套路
+------------------------------------------------
+以钢铁厂 `ai_queue_steel_refinery`（`:4192-4251`）为例，六个步骤（所有建筑同构）：
+
+  1. 门禁：
+       check_variable = { ic_ratio/steel_refinery > 0 }
+       ai_can_build_steel_refinery = yes
+       max_queue = ai_num_ic_assigned * ic_ratio/steel_refinery / 24 + 0.5（round）
+       check_variable = { ai_queued@steel_refinery < max_queue }
+       subtract_from_temp_variable = { max_queue = ai_queued@steel_refinery }
+       set_temp_variable = { queue_limit = max_queue }
+  2. 算候选州：`ai_get_default_slot_scores = yes`（每个州算一个优先级分数，写进
+     `ai_default_slot_scores` 数组；地形、基建、现有等级、前线距离、资源权重都在里面）。
+  3. 遍历候选州：`for_each_scope_loop = { array = ai_default_slot_scores ... }`
+       条件：`free_building_slots = { building = steel_refinery size > 0 include_locked = no }`
+             该州本建筑 `ai_queue_num@steel_refinery = 0`（一个州一回合只排一座）
+  4. 写入队列（三条并行数组，索引都用 `ai_highest_construction_pending_index`）：
+       ROOT.ai_queue[index]          = token:steel_refinery
+       ROOT.ai_queue_infra[index]    = 0
+       ROOT.ai_queue_progress[index] = 0
+       ROOT.ai_queue_location[index] = THIS（州 scope）
+       add_to_variable = { ROOT.ai_queued@steel_refinery = 1 }
+       set_variable    = { ai_queue_num@token:steel_refinery = 1 }
+  5. 计数到 queue_limit 就 `set_temp_variable = { break = 1 }` 退出循环。
+  6. 最终由引擎按 ai_queue 数组顺序真正开工。
+
+同类 effect 清单（行号）：
+  ai_queue_main_factories        :3413   # 民用/军用工厂主逻辑（含 MIC/CIC 比例）
+  ai_queue_power_plant           :4651
+  ai_queue_steel_refinery        :4192
+  ai_queue_aluminium_refinery    :4509
+  ai_queue_synthetic_refinery    :3788
+  ai_queue_synthetic_rubber_refinery :3866
+  ai_queue_infrastructure        :4069
+  ai_queue_shipyard              :3937
+  ai_queue_subyard               :4003
+  ai_queue_air_assembly          :4128
+  ai_queue_fuel_silo             :3647
+  ai_queue_storage               :4575
+  ai_queue_radar_station         :3723
+  ai_queue_air_base              :4710
+  ai_queue_nuclear_reactor       :4897
+  ai_queue_facilities            :4251
+  ai_get_default_slot_scores     :4973 / ai_get_default_slot_score :5013
+  ai_get_resource_slot_scores    :5399 / ai_get_resource_slot_score :5462
+      （后者用 @AI_OIL_WEIGHT=2.5 / @AI_RUBBER_WEIGHT=2 / @AI_TUNGSTEN_WEIGHT=2.5 /
+        @AI_CHROMIUM_WEIGHT=2.5 / @AI_IRON_WEIGHT=0.625 / @AI_COAL_WEIGHT=0.5 /
+        @AI_BAUXITE_WEIGHT=0.625 给州里的资源加权，决定“优先盖哪座矿/精炼厂”）
+  ai_update_rail_way_construction :731 / ai_build_railway :2085  # 铁路单独一套
+  ai_clamp_civilian_queue        :3022  # 把民用工厂队列钳到 1
+  ai_clean_up_construction_queue :3042
+
+
+五、ai_can_build_<building>：AI 的“准入门槛”
+------------------------------------------------
+`common/scripted_triggers/_ai_CONSTRUCTION_scripted_triggers.txt`（9,273 B）：
+  ai_can_build_steel_refinery (:204)
+      num_of_civilian_factories > 40
+      check_variable = { num_refinery@steel = num_active_refinery@steel }   # 现有炼油厂全开
+      check_variable = { resource@steel < 30 }                              # 钢不够才盖
+  ai_can_build_aluminium_refinery (:212)
+      has_country_flag = ai_has_air_production
+      num_of_civilian_factories > 40
+      check_variable = { num_refinery@aluminium = num_active_refinery@aluminium }
+      hole ratio 判断：alu_plane_cap < mic_plane_cap（或 ap_plane_cap）
+  ai_can_build_synthetic_refinery
+      has_tech = synth_oil_experiments
+      OR = { num_of_civilian_factories > 240  building_target@synthetic_refinery > 0 }
+  ai_can_build_synthetic_rubber_refinery
+      has_tech = rubber_processing（+ 类似条件）
+  ai_can_build_power_plant (:303)
+      check_expr = { value = num_power_plant  multiply = { constant:energy.gain.plant
+                     multiply = { modifier@energy_production_factor + 1 } } ... }
+      再叠加 hydro / 基础电，与 energy_cost 比较——**电网吃紧才盖发电厂**
+      （原有那段变量版本被注释，保留 check_expr 版本，等价）
+
+这些触发器大量使用 `num_refinery@steel` / `num_active_refinery@steel` / `num_power_plant` /
+`resource@steel` / `energy_cost` 等**国家变量**。
+它们由资源/冶炼脚本层每日维护（见 04_移植清单_脚本层.txt、08_移植指南_用煤化.txt）。
+→ **AI 建造与冶炼系统是强耦合的**：不移植冶炼，这些触发器里的变量全是 0，AI 会误判。
+
+
+六、移植到 super kr 需要什么（清单）
+------------------------------------------------
+A. 直接需要搬的文件
+   1. common/scripted_effects/_ai_CONSTRUCTION_scripted_effects.txt（171 KB）
+      —— 建议只抽需要的 effect，不要整文件搬：里面雷达/铁路/核反应堆/燃料筒等分支有大量
+         黑冰专属依赖（ai_get_radar_slot_score 等）。
+   2. common/scripted_triggers/_ai_CONSTRUCTION_scripted_triggers.txt（9 KB）
+      —— ai_can_build_* 一组，几乎可以直接用（只依赖国家变量与科技）。
+   3. common/scripted_effects/__ai_UPDATE_scripted_effects.txt 里的
+      ai_update_2 / ai_update_check / ai_updates_* 分档（6.7 KB，可裁剪）
+   4. common/ai_strategy/_ai_CONSTRUCTION_strategies.txt（186 B）
+      —— 只有一条 building_target，指向的假建筑在我们这里被注释了，**可不搬**。
+
+B. super kr 当前缺失的前置（实机盘点）
+   - common/technologies/ 目录为空/不存在 → `has_tech = synth_oil_experiments` 等永假，
+     AI 永远不会盖合成炼油厂。要盖就得从 KR/vanilla 找到对应科技键并移植（或改触发器）。
+   - common/ai_strategy/ 目录 0 文件 → 目前 AI 完全走 vanilla 默认建造，不认 ic_ratio。
+   - 冶炼变量（num_refinery@*、energy_cost、resource@steel）已由脚本层维护 ✔
+   - token 名单：ai_queue 写入用 `token:steel_refinery` / `token:power_plant`，
+     已在 common/synchronized_dynamic_tokens 里登记 ✔（82 个 token）
+
+C. 必须改名的部分
+   - 所有 effect 名加 `zz_sk_` 前缀（避免与 ki/BICE 本体冲突），外部调用点同步改。
+   - `ai_queue_*` 内部对 `building_target@<building>` 的引用要指向我们保留的建筑键。
+   - `concentric_cirle` 假建筑在我们这里被 # 掉，遇 `building_target = concentric_cirle`
+     的分支要删或改指 `infrastructure`。
+
+D. 建议的最小可运行子集（先跑通，再扩）
+   1. ai_update_construction_queue（裁剪版：只调 ai_queue_main_factories /
+      ai_queue_steel_refinery / ai_queue_aluminium_refinery）
+   2. ai_construction_logic/generic（统一一套 ic_ratio，不做按国家分派）
+   3. ai_can_build_steel_refinery / ai_can_build_aluminium_refinery 两个触发器
+   4. on_actions：每 2 天对 AI 调一次 ai_update_construction_queue
+   5. 验证：开 debug，`d_ai_print_constructions`（:5902）打日志，看 AI 是否排了 steel_refinery
+
+E. 坑（实测）
+   - `ai_num_ic_assigned` 取 `num_of_civilian_factories_available_for_projects`，
+     若玩家/大楼占用后为 0，AI 一座都不排——先确认这个数 > 0。
+   - `ai_queue` 三条数组长度必须同步增长，否则引擎读越界（日志会报 array index）。
+   - `for_each_scope_loop` 里用 `ROOT.` 前缀写 country 变量，漏了会写到州作用域。
+   - `temp_variable` 跨 effect 调用不保留，`ai_construction_logic/<TAG>` 里设的 ic_ratio
+     必须在同一次 ai_update_construction_queue 调用内被消费（BICE 正是这么设计的）。
+   - AI 建造只看“有没有空槽位”，不看“有没有原料”。缺铁/缺煤时 AI 照样盖钢铁厂，
+     然后靠冶炼系统的 find_lowest_in_array 打折——所以缺料惩罚要单独搬（lack_of_fuel 同款）。
+
+七、附：和“用煤化”改法的关系
+------------------------------------------------
+见 08_移植指南_用煤化.txt。我们用煤替代燃料后，AI 建厂链不受影响（它不读 fuel），
+但要额外保证：
+  - `fuel_silo` 不在我们的建筑表里（已 # 掉）→ ai_queue_fuel_silo 不要搬；
+  - `synthetic_refinery` 我们保留（icon_frame 11），ic_ratio 可沿用 0.25；
+  - 电力系统已移除，`ai_can_build_power_plant` 与 `ai_queue_power_plant` 都不要搬，
+    否则 AI 会盖一座“没有电网的发电厂”。

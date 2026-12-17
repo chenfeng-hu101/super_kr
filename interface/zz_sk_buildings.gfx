@@ -1,0 +1,26 @@
+spriteTypes = {
+	# BICE strips: 51 building icons (vanilla ships 31), 24 resource icons (vanilla ships 7).
+	spriteType = {
+		name = "GFX_buildings_strip"
+		textureFile = "gfx/interface/buildings/building_icon_strip.dds"
+		noOfFrames = 51
+	}
+	spriteType = {
+		name = "GFX_resources_strip"
+		texturefile = "gfx/interface/resources_strip.dds"
+		noOfFrames = 24
+	}
+	spriteType = {
+		name = "GFX_missing_resources_strip"
+		texturefile = "gfx/interface/missing_resources_strip.dds"
+		noOfFrames = 24
+	}
+	corneredTileSpriteType = {
+		name = "GFX_sk_mil_factory_bg"
+		size = { x = 22 y = 22 }
+		textureFile = "gfx//interface//factory_item_bg.dds"
+		borderSize = { x = 0 y = 0 }
+		tilingCenter = no
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+}

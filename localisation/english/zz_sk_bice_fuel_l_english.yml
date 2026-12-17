@@ -1,0 +1,4 @@
+﻿l_english:
+ LACK_OF_FUEL_DELAYED:0 "We need at least §Y90§! days worth of §YCivilian Fuel Consumption§! in stock (§Y[?fuel_min|0]K§!), otherwise the §YLack of Fuel§! penalty slowly increases based on the severity of the shortage."
+ alert_fuel_deficit:0 "§YLack of Fuel (Civilian)§!"
+ alert_fuel_deficit_desc:0 "\n§YCurrent Penalties from Lack of Fuel:§!"

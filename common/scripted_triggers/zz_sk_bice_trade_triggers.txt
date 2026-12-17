@@ -1,0 +1,420 @@
+# Super KR - trade page scripted triggers ported from ki.
+# display_targeted_trade_cost: fills trade_bonus / trade_bonus_value /
+#   trade_bonus_token temp arrays read by trade_bonus_list in
+#   zz_sk_bice_trade_gui.txt. Copied from
+#   ki/common/scripted_triggers/zz_ki_bice_missing_triggers.txt lines 223-622.
+# is_chinese: copied from ki/common/scripted_triggers/zz_ki_bice_law_triggers.txt
+#   lines 110-122, reduced to the China tags KR actually defines.
+
+display_targeted_trade_cost = {
+
+	if = {
+		limit = {
+			NOT = { has_country_flag = ui_hide_subject_trade }
+		}
+			
+		all_of_scopes = {
+			array = subjects
+		
+			if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:overseas_territory }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_colony }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_dominion }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_integrated_puppet }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_puppet }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_collaboration_government }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_supervised_state }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_wtt_imperial_associate }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_wtt_imperial_protectorate }
+			}
+			else_if = {
+				limit = {
+					always = no
+				}
+				set_temp_variable = { autonomy = token:autonomy_wtt_imperial_subject }
+			}
+			
+			if = {
+				limit = {
+					always = no # [ki] always = no 不在 KR 的 ideologies 表里
+				}
+				
+				if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_reichskommissariat }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_reichsprotectorate }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_satellite }
+				}
+			
+			}
+			if = {
+				limit = {
+					is_chinese = yes
+					OVERLORD = { is_chinese = yes }
+				}
+				if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_major_warlord }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_minor_warlord }
+				}
+				else_if = {
+					limit = {
+						always = no
+					}
+					set_temp_variable = { autonomy = token:autonomy_warlord }
+				}
+			}
+			
+			all_of = { array = trade_bonus
+
+				var:v = {
+					if = { 
+						limit = { 
+							check_variable = {
+								var = PREV.modifier@overlord_trade_cost_factor
+								value = modifier@overlord_trade_cost_factor
+								compare = less_than_or_equals
+							}
+							NOT = { is_in_array = { trade_bonus = PREV } }
+						}
+
+						add_to_temp_array = { array = trade_bonus index = i value = PREV.id }
+						add_to_temp_array = { array = trade_bonus_value index = i value = PREV.modifier@overlord_trade_cost_factor }
+						add_to_temp_array = { array = trade_bonus_token index = i value = autonomy }
+						set_temp_variable = { break = 1 }
+					}
+				}
+			}
+
+			if = { limit = { check_variable = { break = 0 } }
+				
+				add_to_temp_array = { array = trade_bonus value = THIS.id }
+				add_to_temp_array = { array = trade_bonus_value value = modifier@overlord_trade_cost_factor }
+				add_to_temp_array = { array = trade_bonus_token value = autonomy }
+			}
+			else = { set_temp_variable = { break = 0 } }
+		}
+	}
+	
+	if = {
+		limit = {
+			tag = GER
+		}
+		
+		if = {
+			limit = {
+				country_exists = VIC
+				# [ki] VIC 不是 KR 的 tag
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = VIC index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:vichy_payments_germany index = 0 }
+		}
+		
+		if = {
+			limit = {
+				CHI = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = CHI index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:KMT_sino_german_joint_research index = 0 }
+		}
+		if = {
+			limit = {
+				CHI = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = CHI index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.35 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:german_advisors index = 0 }
+		}
+		
+		if = {
+			limit = {
+				always = no  # [ki] SOV 在 KR 不存在
+				always = no  # [ki] SOV 在 KR 不存在
+				BUL = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = BUL index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:BUL_trade_agreement index = 0 }
+		}
+		
+		if = {
+			limit = {
+				SWE = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = SWE index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:german_pressure index = 0 }
+		}
+		
+		if = {
+			limit = {
+				ROM = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = ROM index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = 0.33 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ROM_german_price_hike index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			tag = SOV
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_sov index = 0 }
+		}
+		
+		if = {
+			limit = {
+				SIK = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = SIK index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SIK_soviet_tribute index = 0 }
+		}
+		
+		if = {
+			limit = {
+				GER = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = GER index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:GER_soviet_credit_agreement index = 0 }
+		}
+		if = {
+			limit = {
+				GER = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = GER index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:GER_soviet_border_commercial_agreement index = 0 }
+		}
+		if = {
+			limit = {
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = CHI index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.2 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SOV_sino_soviet_credit_agreement index = 0 }
+		}
+		
+		if = {
+			limit = {
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				always = no  # [ki] PRC 在 KR 不存在
+				JAP = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = JAP index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.2 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:JAP_usa_commercial_treaty index = 0 }
+		}
+		
+	}
+	else_if = {
+		limit = {
+			tag = CHI
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_chi index = 0 }
+		}
+		
+	}
+	else_if = {
+		limit = {
+			tag = ENG
+		}
+		
+		if = {
+			limit = {
+				NOR = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = NOR index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:NOR_british_bonus index = 0 }
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_eng index = 0 }
+		}
+		if = {
+			limit = {
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = ARG index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.1 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ARG_roca_runciman_treaty index = 0 }
+		}
+		else_if = {
+			limit = {
+				always = no
+			}
+			add_to_temp_array = { array = trade_bonus value = ARG index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.15 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ARG_eden_malbran_treaty index = 0 }
+		}		
+		
+	}
+	else_if = {
+		limit = {
+			tag = ARG
+		}
+		if = {
+			limit = {
+				OR = {
+					always = no
+					always = no
+				}
+			}
+			add_to_temp_array = { array = trade_bonus value = ENG index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.15 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:ARG_roca_runciman_treaty index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			tag = JAP
+		}
+		if = {
+			limit = {
+				SIA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = SIA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.4 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SIA_japanese_treaty_sia index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			tag = SIA
+		}
+		if = {
+			limit = {
+				JAP = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = JAP index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.4 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:SIA_japanese_treaty_jap index = 0 }
+		}
+	}
+	else_if = {
+		limit = {
+			OR = { tag = RAJ tag = AST tag = NZL tag = SAF tag = CAN }
+		}
+		
+		if = {
+			limit = {
+				USA = { always = no }
+			}
+			add_to_temp_array = { array = trade_bonus value = USA index = 0 }
+			add_to_temp_array = { array = trade_bonus_value value = -0.5 index = 0 }
+			add_to_temp_array = { array = trade_bonus_token value = token:USA_lend_lease_act_idea_eng index = 0 }
+		}
+		
+	}
+	
+	if = {
+		limit = {
+			has_variable = favour@token:diplo_trade_bonus
+		}
+		add_to_temp_array = { array = trade_bonus value = favour@token:diplo_trade_bonus index = 0 }
+		add_to_temp_array = { array = trade_bonus_value value = -0.3 index = 0 }
+		add_to_temp_array = { array = trade_bonus_token value = token:diplo_trade_bonus index = 0 }
+	}
+}
+
+is_chinese = {
+	OR = {
+		original_tag = CHI
+		original_tag = GXC
+		original_tag = YUN
+		original_tag = SHX
+		original_tag = XSM
+		original_tag = SIK
+	}
+}
+

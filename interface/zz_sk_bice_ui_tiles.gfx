@@ -1,0 +1,35 @@
+# BICE tile backgrounds, re-registered under sk_ names so only the trade page changes.
+spriteTypes = {
+	corneredTileSpriteType = {
+		name = "GFX_sk_tiled_bg"
+		size = { x = 192 y = 192 }
+		texturefile = "gfx/interface/tiles/tiled_bg.dds"
+		borderSize = { x = 64 y = 64 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_sk_tiled_plain_bg"
+		size = { x = 192 y = 192 }
+		texturefile = "gfx/interface/tiles/tiled_plain_bg.dds"
+		borderSize = { x = 64 y = 64 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_sk_tiled_black_sharp_bg"
+		size = { x = 96 y = 96 }
+		texturefile = "gfx/interface/tiles/tiled_black_sharp_bg.dds"
+		borderSize = { x = 2 y = 2 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+	corneredTileSpriteType = {
+		name = "GFX_sk_tiled_window2_1b_border"
+		size = { x = 192 y = 192 }
+		texturefile = "gfx/interface/tiles/tiled_window2_1b_border.dds"
+		borderSize = { x = 64 y = 64 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+}

@@ -1,0 +1,2 @@
+# Superseded by zz_sk_on_economy.txt (script-layer economy port).
+# Deliberately empty: the zz_sk_smoke_test_events.txt launch event is no longer fired.

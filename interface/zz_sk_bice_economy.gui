@@ -1,0 +1,2131 @@
+# Super KR - BICE economy UI layer: trade-tab resource strip and refinery page.
+# Container blocks are verbatim copies of the reference mod "ki", positions untouched.
+#   ki/interface/_BI_misc_scripted_gui.gui
+#     trade_view_menu_container ................. 1047-1776
+#     trade_bonus_entry ......................... 1777-1832
+#     global_resource_entry ..................... 1834-1861
+#     BI_resource_conversion_container .......... 6311-7310
+#     BI_resource_conversion_ui_only_container .. 7312-7722
+#     *_refinery_*_entry_container (eight) ...... 7724-7887
+# The grain (粮食) resource column and its minimum-export group inside
+# trade_view_menu_container were dropped: both were the last entry of their row, so no
+# neighbouring position had to move and the resource strip is left without a hole.
+# Every name below must stay identical to window_name in
+# common/scripted_guis/zz_sk_bice_resources_gui.txt and zz_sk_bice_trade_gui.txt.
+guiTypes = {
+	containerWindowType = {
+			name = "trade_view_menu_container"
+			position = { x = 550 y = 200 }
+		
+			iconType = {
+				name = "glowidea"
+				position = { x = 52 y = 11 }
+				quadTextureSprite = "GFX_spirit_glow"
+				scale = 1
+			}
+			buttonType = {
+				name = "open_overview"
+				position = { x = 6 y = 48 }
+				quadTextureSprite = "GFX_tab_large_trade"
+				buttonFont = "hoi_18mbs"
+				buttonText = SK_TAB_REFINERIES
+				frame = 1
+			}
+			iconType = {
+				name = "glow"
+				position = { x = 6 y = 45 }
+				quadTextureSprite = "GFX_new_equipment_glow_large"
+				scale = 0.55
+			}
+
+			containerWindowType = { 
+				name = "resources_factor"
+				position = { x = -585 y = -134 } #-585
+			
+				iconType = {
+					name = "local_resources_icon"
+					position = { x = 65 y = -16 }
+					spriteType = "GFX_excavation1_medium"  
+					scale = 0.4
+					#allwaystransparent = yes 
+				} 
+			
+				instantTextBoxType = { 
+					name = "local_resources_effiency"
+					position = { x = 95 y = -11 }
+					font = "hoi_18mbs"        
+					text = "LOCAL_RESOURCES_TEXT"	
+					maxWidth = 50 
+					maxHeight = 20    
+					fixedsize = yes
+					format = left     
+					#allwaystransparent = yes 
+					#scrollbartype = "standardlistbox_slider"
+				}
+				instantTextBoxType = { 
+					name = "local_resources_tt"
+					position = { x = 62 y = -14 }
+					font = "hoi_18mbs"         
+					text = ""	
+					maxWidth = 75 
+					maxHeight = 30 
+					format = left     
+					pdx_tooltip = "LOCAL_RESOURCES_TOOLTIP"
+					#scrollbartype = "standardlistbox_slider"
+				}
+			} 
+		 
+			iconType = { 
+				name = "overlay"
+				position = { x = -373 y = -156 } 
+				quadTextureSprite = "GFX_trade_resource_overlay"
+				alwaystransparent = yes
+			}
+		
+			containerWindowType = { 
+				name = "trade_law"
+				size = { width = 250 height = 35 }
+				position = { x = 260 y = -115 }
+			
+				background = {
+					name = "bg"
+					spriteType = "GFX_tiled_decisions_bg_small"
+				}
+				instantTextBoxType = { 
+					name = "name" 
+					position = { x = 0 y = 9 }
+					font = "hoi_16mbs" 
+					text = "[?sublaw@token:trade_laws.GetTokenLocalizedKey]"
+					maxWidth = 250
+					maxHeight = 18
+					format = centre
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "law"
+					position = { x = 0 y = 0 }
+					quadTextureSprite = "GFX_transparent_172_35"
+					scale = 1.5
+					pdx_tooltip = TRADE_TAB_LAW_TOOLTIP
+				}
+		
+			
+			}
+			containerWindowType = { 
+				name = "trade_opinion_factor"
+				position = { x = 260 y = -3 }
+				size = { width = 250 height = 35 }
+			
+				background = {
+					name = background
+					spriteType = GFX_tiled_decisions_bg_small
+				}
+			
+				instantTextboxType = {
+					name = "text"
+					position = { x=0 y=9 } 
+					font = "hoi_16mbs"
+					text = MODIFIER_TRADE_OPINION_FACTOR_TITLE
+					maxWidth = 250
+					maxHeight = 31
+					format = centre
+				}	
+				iconType = {
+					name = "tooltip"
+					position = { x = 0 y = 0 }
+					quadTextureSprite = "GFX_transparent_172_35"
+					scale = 1.5
+					pdx_tooltip = MODIFIER_TRADE_OPINION_FACTOR_DESC
+				}
+			}
+			
+			containerWindowType = { 
+				name = "min_export"
+				size = { width = 70 height = 65 }
+				position = { x = 270 y = -75 }
+			
+				background = {
+					name = "bg"
+					spriteType = "GFX_sk_tiled_black_sharp_bg"
+				}
+				instantTextBoxType = { 
+					name = "tooltip" 
+					position = { x = 0 y = 0 }
+					font = "hoi_20b" 
+					text = ""
+					maxWidth = 70
+					maxHeight = 65
+					format = left
+					pdx_tooltip = MIN_EXPORT_TOOLTIP
+				}
+				instantTextBoxType = { 
+					name = "name" 
+					position = { x = 0 y = 37 }
+					font = "hoi_20b" 
+					text = "[?modifier@min_export|%Y0]"
+					maxWidth = 70
+					maxHeight = 18
+					format = centre
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "min_export"
+					position = { x = 10 y = 1 }
+					quadTextureSprite = "GFX_min_export_icon"
+					alwaystransparent = yes
+				}
+		
+			}
+			containerWindowType = { 
+				name = "min_ore_export"
+				size = { width = 70 height = 65 }
+				position = { x = 350 y = -75 }
+			
+				background = {
+					name = "bg"
+					spriteType = "GFX_sk_tiled_black_sharp_bg"
+				}
+				instantTextBoxType = { 
+					name = "tooltip" 
+					position = { x = 0 y = 0 }
+					font = "hoi_20b"
+					text = ""
+					maxWidth = 70
+					maxHeight = 65
+					format = left
+					pdx_tooltip = MIN_ORE_EXPORT_TOOLTIP
+				} 
+				instantTextBoxType = { 
+					name = "name"  
+					position = { x = 0 y = 37 }
+					font = "hoi_20b" 
+					text = "[?modifier@min_ore_export|%Y0]"
+					maxWidth = 70
+					maxHeight = 18
+					format = centre
+					alwaystransparent = yes
+				}
+				iconType = {
+					name = "min_ore_export"
+					position = { x = 10 y = 1 }
+					quadTextureSprite = "GFX_min_ore_export_icon"
+					alwaystransparent = yes
+				}
+			}
+		
+			containerWindowType = { 
+				name = "oil"
+				position = { x = -450 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 1
+					alwaystransparent = yes
+				}		
+			}
+			containerWindowType = { 
+				name = "aluminium"
+				position = { x = -381 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 2
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[?resource_produced@aluminium|0+]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "aluminium"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[?resource@aluminium|0+]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = ALUMINIUM_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = aluminium_desc
+				}
+			}
+			containerWindowType = { 
+				name = "rubber"
+				position = { x = -312 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 3
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[?resource_produced@rubber|0+]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "rubber"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[?resource@rubber|0+]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = RUBBER_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = rubber_desc
+				}
+			}
+			containerWindowType = { 
+				name = "tungsten"
+				position = { x = -243 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 4
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[?resource_produced@tungsten|0+]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "tungsten"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[?resource@tungsten|0+]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = TUNGSTEN_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = tungsten_desc
+				}
+			}
+			containerWindowType = { 
+				name = "steel"
+				position = { x = -174 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 5
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[?resource_produced@steel|0+]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "steel"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[?resource@steel|0+]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = STEEL_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = steel_desc
+				}
+			}
+			containerWindowType = { 
+				name = "chromium"
+				position = { x = -105 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 6
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[?resource_produced@chromium|0+]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "chromium"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[GetChromiumCurrent]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = CHROMIUM_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = chromium_desc
+				}
+			}
+			containerWindowType = { 
+				name = "bauxite"
+				position = { x = -36 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 8
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[GetBauxiteProduced]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "bauxite"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[GetBauxiteCurrent]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = BAUXITE_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = bauxite_desc
+				}
+				instantTextboxType = {
+					name = "neededType"
+					position = { x=14 y=132 } 
+					font = "hoi_16mbs"
+					text = "RESOURCE_C_M_TEXT"
+					maxWidth = 60
+					maxHeight = 31
+					pdx_tooltip = BAUXITE_NEED_TOOLTIP
+					pdx_tooltip_delayed = bauxite_desc
+					format = left
+				}
+				instantTextBoxType = {
+					name = "need"
+					position = { x = 20 y = 132 }
+					font = "hoi_16mbs"
+					text = "[GetBauxiteNeed]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right  
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "need_max"
+					position = { x = 20 y = 148 }
+					font = "hoi_16mbs"
+					text = "[?bauxite_need_max|0R]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+			}
+			containerWindowType = { 
+				name = "coal"
+				position = { x = 33 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 7
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[GetCoalProduced]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "coal"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[GetCoalCurrent]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = COAL_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = coal_desc
+				}
+				instantTextboxType = {
+					name = "neededType"
+					position = { x=14 y=132 } 
+					font = "hoi_16mbs"
+					text = "RESOURCE_C_M_TEXT"
+					maxWidth = 60
+					maxHeight = 31
+					pdx_tooltip = COAL_NEED_TOOLTIP
+					pdx_tooltip_delayed = coal_desc
+					format = left
+				}
+				instantTextBoxType = {
+					name = "need"
+					position = { x = 20 y = 132 }
+					font = "hoi_16mbs"
+					text = "[GetCoalNeed]"
+					maxWidth = 50
+					maxHeight = 18 
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "need_max"
+					position = { x = 20 y = 148 }
+					font = "hoi_16mbs"
+					text = "[?coal_need_max|0R]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+			}
+			containerWindowType = { 
+				name = "iron"
+				position = { x = 102 y = -153 }
+			
+				buttonType ={
+					name ="resources_icon"
+					spriteType = "GFX_resources_strip"
+					position = { x= 14 y = 5 }
+					frame = 9
+					alwaystransparent = yes
+				}		
+		
+				instantTextBoxType = { 
+					name = "produced"
+					position = { x = 20 y = 36 }
+					font = "hoi_16mbs"
+					text = "[GetIronProduced]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextBoxType = {
+					name = "iron"
+					position = { x = 28 y = 8 }
+					font = "hoi_20bs"
+					text = "[GetIronCurrent]"
+					maxWidth = 45
+					maxHeight = 26
+					format = right
+					pdx_tooltip = IRON_OVERVIEW_TOOLTIP
+					pdx_tooltip_delayed = iron_desc
+				}
+				instantTextBoxType = {
+					name = "need"
+					position = { x = 20 y = 132 }
+					font = "hoi_16mbs"
+					text = "[GetIronNeed]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+				instantTextboxType = {
+					name = "neededType"
+					position = { x=14 y=132 } 
+					font = "hoi_16mbs"
+					text = "RESOURCE_C_M_TEXT"
+					maxWidth = 60
+					maxHeight = 31
+					format = left
+					pdx_tooltip = IRON_NEED_TOOLTIP
+					pdx_tooltip_delayed = iron_desc
+				}
+				instantTextBoxType = {
+					name = "need_max"
+					position = { x = 20 y = 148 }
+					font = "hoi_16mbs"
+					text = "[?iron_need_max|0R]"
+					maxWidth = 50
+					maxHeight = 18
+					format = right
+					alwaystransparent = yes
+				}
+			}
+		
+			
+			containerWindowType = {
+				name = "global_resource_entry"
+				position = {x = -544 y = 47 }
+			
+				# this grid will be dynamically populated
+				gridboxtype = {
+					name = "resource_list"
+					position = { x = 0 y = 0}   
+					size = { width = 50 height = 81 }
+					slotsize = { width = 53 height = 81 } #if width or height is 1, it will use slot element's dimension
+				
+					max_slots_horizontal = 11
+					max_slots_vertical = 1
+				}
+			} 
+		
+			iconType = {
+				name = "trade_bonus_subject_icon"
+				quadTextureSprite = "GFX_FOCUS_FILTER_TFV_AUTONOMY"
+				position = { x= -85 y = 160 }
+				pdx_tooltip = TRADE_SUBJECT_TOGGLE_TOOLTIP
+			}
+			buttonType = {
+				name = "trade_bonus_toggle_subject"
+				spriteType = "GFX_toggle_obsolete_button"
+				position = { x = -60 y = 165 }
+				pdx_tooltip = TRADE_SUBJECT_TOGGLE_TOOLTIP
+			}
+		
+			containerWindowType = { 
+				name = "trade_bonus_entry"
+				position = { x = -528 y = 185 }
+				size = { width = 540 height = 60 }
+				margin = { top = 5 }
+				verticalScrollbar = "right_vertical_slider"
+			
+				background = {
+					name = background
+					spriteType = GFX_tiled_window_transparent
+				}
+			
+				# this grid will be dynamically populated
+				gridboxtype = {
+					name = "trade_bonus_list"
+					position = { x = 0 y = 5}   
+					size = { width = 50 height = 27 }
+					slotsize = { width = 51 height = 50 } #if width or height is 1, it will use slot element's dimension
+				
+					max_slots_horizontal = 10
+				}
+			}
+		}
+	containerWindowType = {
+			name = "trade_bonus_entry"
+			position = {x = 0 y = 0 }
+			size = { width = 262 height = 50 }
+	
+			iconType = {
+				name = "flag"
+				spriteType = "GFX_flag_small2"
+				position = { x = 2 y = 2 }
+				alwaystransparent = yes
+			}
+			buttonType = {
+				name = "target_flag_frame"
+				quadTextureSprite = "GFX_small_flag_frame_thin2"
+				position = { x= -3 y = -1 }
+				pdx_tooltip = TRADE_COST_ENTRY_TOOLTIP
+				pdx_tooltip_delayed = TRADE_COST_ENTRY_DELAYED_TOOLTIP
+				oversound = ui_menu_over
+			}
+		
+			iconType = {
+				name = "autonomy_icon"
+				quadTextureSprite = "GFX_FOCUS_FILTER_TFV_AUTONOMY"
+				position = { x= 26 y = 12 }
+				scale = 0.7
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "idea_icon"
+				quadTextureSprite = "GFX_pol_idea"
+				position = { x= 26 y = 13 }
+				alwaystransparent = yes
+			}
+			iconType = {
+				name = "favour_icon"
+				quadTextureSprite = "GFX_relation_improve_relation"
+				position = { x= 26 y = 13 }
+				scale = 0.7
+				alwaystransparent = yes
+			}
+		
+		
+			instantTextboxType = { 
+				name = "trade_bonus"
+				position = { x=0 y=30 }
+				font = "hoi_16mbs"
+				text_color_code = Y
+				text = "[?trade_bonus_value^i|%0-=]"
+				text_color_code = G
+				maxWidth = 46
+				maxHeight = 31
+				format = center
+				pdx_tooltip = TRADE_COST_ENTRY_TOOLTIP
+				pdx_tooltip_delayed = TRADE_COST_ENTRY_DELAYED_TOOLTIP
+			}
+		}
+	containerWindowType = {
+			name = "global_resource_entry"
+			position = {x = 0 y = 0 }
+			size = { width = 262 height = 81 }
+		
+			instantTextboxType = { 
+				name = "export"
+				position = { x=11 y=40 }
+				font = "hoi_16mbs"
+				text_color_code = Y
+				text = "[?global.resource_export@var:v|0]"
+				maxWidth = 50
+				maxHeight = 31
+				format = centre
+				pdx_tooltip = GLOBAL_RESOURCE_EXPORT
+			}
+			instantTextboxType = {
+				name = "import"
+				position = { x=11 y=53 }
+				font = "hoi_16mbs"
+				text_color_code = C
+				text = "[?global.resource_import@var:v|0]" 
+				maxWidth = 50
+				maxHeight = 31
+				format = centre
+				pdx_tooltip = GLOBAL_RESOURCE_IMPORT
+			}
+		}
+	containerWindowType = {     
+			name = "BI_resource_conversion_container" 
+			position = { x = 555 y = 287 }  
+			size = { width = 530 height = 100%% }
+			margin = { bottom = 10 }
+			verticalScrollbar = "right_vertical_slider"
+			smooth_scrolling = yes
+			scroll_wheel_factor = 40
+				
+			background = {
+				name = "Background"	
+				spriteType ="GFX_tiled_window_transparent"
+			} 
+			
+			containerWindowType = {    
+				name = "BI_steel_conversion_container" 
+				position = { x = 0 y = 0 }
+				size = { width = 510 height = 289 }    
+				clipping = no 			
+				#moveable = yes
+				
+				background = {
+					name = "Background"	
+					spriteType ="GFX_steel_conversion_bg"
+				} 
+				instantTextBoxType = { 
+					name = "title"
+					position = { x = 35 y = 5 }
+					font = "hoi_20b"
+					text = SK_STEEL_PRODUCTION
+					pdx_tooltip = "BI_steel_conversion_container_TT" 
+					maxWidth = 350
+					maxHeight = 30
+					format = left 
+				}
+			
+				buttonType = {
+					name = "steel_alert"
+					position = {x=5 y=4}  
+					spriteType = "GFX_checkbox_small4"
+					pdx_tooltip = "ALERT_STEEL_REFINERY_TOOLTIP"	
+				}
+			
+				buttonType = {
+					name = "steel_toggle"
+					position = {x=260 y=5}   
+					spriteType = "GFX_generic_3_state_checkbox"
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+				instantTextBoxType = { 
+					name = "steel_toggle_text"
+					position = { x = 292 y = 8 }
+					font = "hoi_16mbs" 
+					text = SK_MAX_PRODUCTION	
+					maxWidth = 100
+					maxHeight = 20
+					format = left 
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+			
+				containerWindowType = {    
+					name = "recipe"   
+					position = {x=0 y=4} 
+				
+					iconType = {
+						name = "input_iron"
+						position = {x=15 y=35}  
+						spriteType = "GFX_recipe_bg"
+						pdx_tooltip = "input_iron_text_tt"	 
+						frame = 1 
+					}
+					instantTextBoxType = { 
+						name = "input_iron_text" 
+						position = { x = 15 y = 40 }
+				 		font = "hoi_20b"
+						text = "SK_RECIPE_IRON"
+						maxWidth = 74
+						maxHeight = 20
+						format = centre
+						alwaystransparent = yes
+					}
+				
+					iconType = {
+						name = "input_coal"
+						position = {x=90 y=35}  
+						spriteType = "GFX_recipe_bg"
+						pdx_tooltip = "input_coal_text_tt"  
+						frame = 1
+					}
+					instantTextBoxType = { 
+						name = "input_coal_text"  
+						position = { x = 90 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_COAL"	
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+						alwaystransparent = yes
+					}
+				
+					iconType = {
+						name = "output" 
+						position = {x=420 y=35}  
+						spriteType = "GFX_recipe_bg"
+						frame = 1
+						pdx_tooltip = "output_text_tt" 
+					}
+					instantTextBoxType = {  
+						name = "output_text" 
+						position = { x = 420 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_STEEL"	  
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+						alwaystransparent = yes
+					}
+				}	
+				containerWindowType = {    
+					name = "alloy_recipe"   
+					position = {x=0 y=54} 
+				
+					iconType = {
+						name = "input_iron"
+						position = {x=15 y=35}  
+						spriteType = "GFX_recipe_bg"
+						pdx_tooltip = "input_chromium_text_tt"	 
+						frame = 1 
+					}
+					instantTextBoxType = { 
+						name = "input_iron_text" 
+						position = { x = 15 y = 40 }
+				 		font = "hoi_20b"
+						text = "SK_RECIPE_CHROMIUM"
+						alwaystransparent = yes
+						maxWidth = 74
+						maxHeight = 20
+						format = centre
+					}
+				
+					iconType = {
+						name = "output" 
+						position = {x=420 y=35}  
+						spriteType = "GFX_recipe_bg"
+						frame = 1
+						pdx_tooltip = "output_alloy_text_tt" 
+					}
+					instantTextBoxType = {  
+						name = "output_text" 
+						position = { x = 420 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_STEEL_ALLOY"	  
+						alwaystransparent = yes
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+					}
+				
+					buttonType = {
+						name = "chromium_toggle"
+						position = {x=120 y=37}   
+						spriteType = "GFX_generic_checkbox"
+						pdx_tooltip = STEEL_INPUT_CHROMIUM_TOGGLE_TOOLTIP
+					}
+					containerWindowType = {  
+						name = "input_chromium_bg"  
+						position = { x = 170 y = 38 }
+						size = { width = 66 height = 28 }
+					 
+						background = {  
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	
+					}
+					instantTextBoxType = { 
+						name = "input_chromium_text"
+						position = { x = 170 y = 41 }
+						font = "hoi_20bs" 
+						text = "STEEL_INPUT_CHROMIUM_TEXT"	
+						maxWidth = 66
+						maxHeight = 20
+						format = centre 
+						pdx_tooltip = STEEL_INPUT_CHROMIUM_TOOLTIP
+					}
+				}	
+			
+				containerWindowType = {      
+					name = "conversion"  
+					position = {x=-4 y=93 } 	
+				 
+					iconType = {
+						name = "input_line"
+						position = {x=37 y=100}   
+						spriteType = "GFX_conversion_input_line"
+					}
+					containerWindowType = {
+						name = "input_iron_bg"
+						position = { x = 12 y = 101 } 
+						size = { width = 66 height = 28 } 
+					 
+						background = {  
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	
+					}
+					containerWindowType = {  
+						name = "input_coal_bg"  
+						position = { x = 12 y = 145 }
+						size = { width = 66 height = 28 }
+					 
+						background = {  
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	
+					}
+				
+					iconType = {
+						name = "output_line"
+						position = {x=398 y=100}  
+						spriteType = "GFX_conversion_output_line"
+					}
+					containerWindowType = {
+						name = "output_bg"
+						position = { x = 441 y = 123 }
+						size = { width = 66 height = 28 }
+					
+						background = { 
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	 
+					}
+				
+					containerWindowType = {
+						name = "refinery_production"
+						position = { x = 10 y = 0 }
+					
+						iconType = {
+							name = "refinery_bg"     
+							position = {x=88 y=69}    
+							spriteType = "GFX_construction_line_selected"
+						}
+					
+						buttonType = {
+							name = "steel_btn_x5" 
+							position = {x=90 y=97}    
+							spriteType = "GFX_btn_x5"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}
+						buttonType = {
+							name = "steel_btn_x10" 
+							position = {x=90 y=132}  
+							spriteType = "GFX_btn_x10"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}	
+					 
+						containerWindowType = {  
+							name = "steel_refinery_entry_container"
+							position = {x = 69 y = 103 }    
+			  
+							# this grid will be dynamically populated
+							gridboxtype = {
+								name = "steel_conversion_refinery_list"  
+								position = { x = 0 y = 0 }
+								size = { width = 150  height = 90 }
+								slotsize = { width = 28 height = 23 }
+								max_slots = { x = 10 y = 3 }
+							}  
+						}
+					}
+				
+					containerWindowType = {
+						name = "max_amount"
+						position = { x = 314 y = 72 }
+						size = { width = 103 height = 27 }
+						
+						buttonType = {
+							name = "steel_increase"     
+							position = {x=80 y=0}      
+							spriteType = "GFX_add_one"
+							oversound = ui_menu_over
+							pdx_tooltip = "REFINERY_INCREASE_ASSIGNED_TOOLTIP"
+						}
+						buttonType = {
+							name = "steel_decrease"     
+							position = {x=0 y=0}        
+							spriteType = "GFX_subtract_one"
+							oversound = ui_menu_over
+							pdx_tooltip = "REFINERY_DECREASE_ASSIGNED_TOOLTIP"
+						}
+					
+					}
+						
+					iconType = {
+						name = "steel_glow"
+						position = { x = 137 y = 100 }
+						spriteType = "GFX_prod_line_glow_land"
+						alwaystransparent = yes
+						scale = 1.04
+					}
+				}
+			}
+		
+			containerWindowType = {
+				name = "BI_aluminium_conversion_container" 
+				position = { x = 0 y = 287 } 
+				size = { width = 510 height = 238 }   
+				clipping = no 
+				#moveable = yes
+				
+				background = {
+					name = "Background"	
+					spriteType ="GFX_conversion_bg"
+				} 
+			
+				instantTextBoxType = { 
+					name = "title"
+					position = { x = 35 y = 5 }
+					font = "hoi_20b"
+					text = SK_ALUMINIUM_PRODUCTION	
+					pdx_tooltip = "BI_aluminium_conversion_container_TT" 
+					maxWidth = 350
+					maxHeight = 30
+					format = left 
+				}	
+			
+				buttonType = {
+					name = "aluminium_alert"
+					position = {x=5 y=4}  
+					spriteType = "GFX_checkbox_small4"
+					pdx_tooltip = "ALERT_STEEL_REFINERY_TOOLTIP"	
+				}
+				
+				buttonType = {
+					name = "aluminium_toggle"
+					position = {x=260 y=5}   
+					spriteType = "GFX_generic_3_state_checkbox"
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+				instantTextBoxType = { 
+					name = "aluminium_toggle_text"
+					position = { x = 292 y = 8 }
+					font = "hoi_16mbs" 
+					text = SK_MAX_PRODUCTION	
+					maxWidth = 100
+					maxHeight = 20
+					format = left 
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+				containerWindowType = {    
+					name = "recipe" 
+					position = {x=0 y=6} 
+				
+					iconType = {
+						name = "input"
+						position = {x=15 y=35}  
+						spriteType = "GFX_recipe_bg"
+						frame = 1
+						pdx_tooltip = "input_bauxite_text_tt"
+					}
+					instantTextBoxType = { 
+						name = "input_text"
+						position = { x = 15 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_BAUXITE"	
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+						alwaystransparent = yes
+					}
+				
+				iconType = {
+					name = "input_coal"
+					position = {x=90 y=35}
+					spriteType = "GFX_recipe_bg"
+					pdx_tooltip = "input_coal_text_tt"
+					frame = 1
+				}
+				instantTextBoxType = {
+					name = "input_coal_text"
+					position = { x = 90 y = 40 }
+					font = "hoi_20b"
+					text = "SK_RECIPE_COAL_ALUMINIUM"
+					maxWidth = 74
+					maxHeight = 20
+					format = centre
+					alwaystransparent = yes
+				}
+				
+					iconType = {
+						name = "output"
+						position = {x=420 y=35}  
+						spriteType = "GFX_recipe_bg"
+						frame = 1
+						pdx_tooltip = "output_aluminium_text_tt"
+					}
+					instantTextBoxType = { 
+						name = "output_text" 
+						position = { x = 420 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_ALUMINIUM"	  
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+						alwaystransparent = yes
+					}
+				}
+			
+				#iconType = {
+				#	name = "divider"
+				#	position = {x=10 y=75}  
+				#	spriteType = "GFX_divider"
+				#	scale = 0.95
+				#}
+			
+				containerWindowType = {    
+					name = "conversion" 
+					position = {x=-4 y=42} 	
+				
+					iconType = {
+						name = "input_line"
+						position = {x=37 y=100}  
+						spriteType = "GFX_conversion_input_line"
+					}
+					containerWindowType = {
+						name = "input_bg"
+						position = { x = 12 y = 124 }
+						size = { width = 66 height = 28 }
+					
+						background = {  
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	
+					}
+				
+					iconType = {
+						name = "output_line"
+						position = {x=398 y=100}  
+						spriteType = "GFX_conversion_output_line"
+					}
+					containerWindowType = {
+						name = "output_bg"
+						position = { x = 441 y = 123 }
+						size = { width = 66 height = 28 }
+					
+						background = { 
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	 
+					}
+				
+					containerWindowType = {
+						name = "refinery_production"
+						position = { x = 10 y = 0 }
+					
+						iconType = {
+							name = "refinery_bg"     
+							position = {x=88 y=69}    
+							spriteType = "GFX_construction_line_selected"
+						}
+						buttonType = {
+							name = "aluminium_btn_x5" 
+							position = {x=90 y=97}    
+							spriteType = "GFX_btn_x5"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}
+						buttonType = {
+							name = "aluminium_btn_x10" 
+							position = {x=90 y=132}  
+							spriteType = "GFX_btn_x10"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}	
+					
+						containerWindowType = {  
+							name = "aluminium_refinery_entry_container" 
+							position = {x = 69 y = 103 }    
+			  
+							# this grid will be dynamically populated
+							gridboxtype = {
+								name = "aluminium_conversion_refinery_list"  
+								position = { x = 0 y = 0 }
+								size = { width = 150  height = 90 }
+								slotsize = { width = 28 height = 23 }
+								max_slots = { x = 10 y = 3 }
+							}  
+						}
+					}
+				
+					containerWindowType = {
+						name = "max_amount"
+						position = { x = 314 y = 72 }
+						size = { width = 103 height = 27 }
+						clipping = yes  
+					
+						buttonType = {
+							name = "aluminium_increase"     
+							position = {x=80 y=0}      
+							spriteType = "GFX_add_one"
+							pdx_tooltip = "REFINERY_INCREASE_ASSIGNED_TOOLTIP"
+							oversound = ui_menu_over
+						}
+						buttonType = {
+							name = "aluminium_decrease"     
+							position = {x=0 y=0}        
+							spriteType = "GFX_subtract_one"
+							pdx_tooltip = "REFINERY_DECREASE_ASSIGNED_TOOLTIP"
+							oversound = ui_menu_over
+						}
+					
+					}
+					iconType = {
+						name = "aluminium_glow"
+						position = { x = 137 y = 100 }
+						spriteType = "GFX_prod_line_glow_land"
+						alwaystransparent = yes
+						scale = 1.04
+					}
+				
+				} 
+			} 
+		
+		
+			containerWindowType = {
+				name = "BI_synth_fuel_conversion_container" 
+				position = { x = 0 y = 523 } 
+				size = { width = 510 height = 238 }   
+				clipping = no 
+				#moveable = yes
+				
+				background = {
+					name = "Background"	
+					spriteType ="GFX_conversion_bg"
+				} 
+			
+				instantTextBoxType = { 
+					name = "title"
+					position = { x = 15 y = 5 }
+					font = "hoi_20b"
+					text = SK_FUEL_PRODUCTION	
+					pdx_tooltip = "BI_synth_fuel_conversion_container_TT"
+					maxWidth = 350
+					maxHeight = 30
+					format = left 
+				}	
+				
+				buttonType = {
+					name = "fuel_toggle"
+					position = {x=260 y=5}   
+					spriteType = "GFX_generic_3_state_checkbox"
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+				instantTextBoxType = { 
+					name = "fuel_toggle_text"
+					position = { x = 292 y = 8 }
+					font = "hoi_16mbs" 
+					text = SK_MAX_PRODUCTION	
+					maxWidth = 100
+					maxHeight = 20
+					format = left 
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+				containerWindowType = {    
+					name = "recipe" 
+					position = {x=0 y=6} 
+				
+					iconType = {
+						name = "input"
+						position = {x=15 y=35}  
+						spriteType = "GFX_recipe_bg"
+						frame = 1
+						pdx_tooltip = "input_coal_fuel_text_tt"
+					}
+					instantTextBoxType = { 
+						name = "input_text"
+						position = { x = 15 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_FUEL"
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+						alwaystransparent = yes
+					}
+				
+					iconType = {
+						name = "output"
+						position = {x=420 y=35}  
+						spriteType = "GFX_recipe_bg"
+						pdx_tooltip = "output_synth_text_tt"
+						frame = 1
+					}
+					instantTextBoxType = { 
+						name = "output_text" 
+						position = { x = 420 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_FUEL_OUT"	  
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+						alwaystransparent = yes
+					}
+				}
+			
+				#iconType = {
+				#	name = "divider"
+				#	position = {x=10 y=75}  
+				#	spriteType = "GFX_divider"
+				#	scale = 0.95
+				#}
+			
+				containerWindowType = {    
+					name = "conversion" 
+					position = {x=-4 y=42} 	
+				
+					iconType = {
+						name = "input_line"
+						position = {x=37 y=100}  
+						spriteType = "GFX_conversion_input_line"
+					}
+					containerWindowType = {
+						name = "input_bg"
+						position = { x = 12 y = 124 }
+						size = { width = 66 height = 28 }
+					
+						background = {  
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	
+					}
+				
+					iconType = {
+						name = "output_line"
+						position = {x=398 y=100}  
+						spriteType = "GFX_conversion_output_line"
+					}
+					containerWindowType = {
+						name = "output_bg"
+						position = { x = 441 y = 123 }
+						size = { width = 66 height = 28 }
+					
+						background = { 
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	 
+					}
+				
+					containerWindowType = {
+						name = "refinery_production"
+						position = { x = 10 y = 0 }
+					
+						iconType = {
+							name = "refinery_bg"     
+							position = {x=88 y=69}    
+							spriteType = "GFX_construction_line_selected"
+						}
+						buttonType = {
+							name = "fuel_btn_x5" 
+							position = {x=90 y=97}    
+							spriteType = "GFX_btn_x5"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}
+						buttonType = {
+							name = "fuel_btn_x10" 
+							position = {x=90 y=132}  
+							spriteType = "GFX_btn_x10"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}	
+					
+						containerWindowType = {  
+							name = "fuel_refinery_entry_container" 
+							position = {x = 69 y = 103 }    
+			  
+							# this grid will be dynamically populated
+							gridboxtype = {
+								name = "fuel_conversion_refinery_list"  
+								position = { x = 0 y = 0 }
+								size = { width = 150  height = 90 }
+								slotsize = { width = 28 height = 23 }
+								max_slots = { x = 10 y = 3 }
+							}  
+						}
+					}
+				
+					containerWindowType = {
+						name = "max_amount"
+						position = { x = 314 y = 72 }
+						size = { width = 103 height = 27 }
+						clipping = yes  
+						
+						buttonType = {
+							name = "fuel_increase"     
+							position = {x=80 y=0}      
+							spriteType = "GFX_add_one"
+							pdx_tooltip = "REFINERY_INCREASE_ASSIGNED_TOOLTIP"
+							oversound = ui_menu_over
+						}
+						buttonType = {
+							name = "fuel_decrease"     
+							position = {x=0 y=0}        
+							spriteType = "GFX_subtract_one"
+							pdx_tooltip = "REFINERY_DECREASE_ASSIGNED_TOOLTIP"
+							oversound = ui_menu_over
+						}
+					
+					}
+					iconType = {
+						name = "fuel_glow"
+						position = { x = 137 y = 100 }
+						spriteType = "GFX_prod_line_glow_land"
+						alwaystransparent = yes
+						scale = 1.04
+					}
+				
+				} 
+			} 	 
+		
+		
+			containerWindowType = {
+				name = "BI_rubber_conversion_container" 
+				position = { x = 0 y = 759 }  
+				size = { width = 510 height = 238 }  
+				clipping = no 
+				#moveable = yes
+				
+				background = {
+					name = "Background"	 
+					spriteType ="GFX_conversion_bg"
+				} 
+			
+				instantTextBoxType = { 
+					name = "title"
+					position = { x = 15 y = 5 }
+					font = "hoi_20b"
+					text = SK_RUBBER_PRODUCTION
+					pdx_tooltip = "BI_rubber_conversion_container_TT" 
+					maxWidth = 350
+					maxHeight = 30
+					format = left 
+				}
+				
+				buttonType = {
+					name = "rubber_toggle"
+					position = {x=260 y=5}   
+					spriteType = "GFX_generic_3_state_checkbox"
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+				instantTextBoxType = { 
+					name = "rubber_toggle_text"
+					position = { x = 292 y = 8 }
+					font = "hoi_16mbs" 
+					text = SK_MAX_PRODUCTION	
+					maxWidth = 100
+					maxHeight = 20
+					format = left 
+					pdx_tooltip = REFINERY_MAX_TOGGLE_TOOLTIP
+				}
+				containerWindowType = {    
+					name = "recipe" 
+					position = {x=0 y=6} 
+				
+					iconType = {
+						name = "output"
+						position = {x=420 y=35}  
+						spriteType = "GFX_recipe_bg"
+						pdx_tooltip = "output_rubber_text_tt"
+						frame = 1
+					}
+					instantTextBoxType = { 
+						name = "output_text" 
+						position = { x = 420 y = 40 }
+						font = "hoi_20b"
+						text = "SK_RECIPE_RUBBER"	  
+						maxWidth = 74
+						maxHeight = 20
+						format = centre 
+						alwaystransparent = yes
+					}
+				}
+			
+				#iconType = {
+				#	name = "divider"
+				#	position = {x=10 y=75}  
+				#	spriteType = "GFX_divider"
+				#	scale = 0.95
+				#}
+			
+				containerWindowType = {    
+					name = "conversion" 
+					position = {x=-4 y=42} 	
+				
+					iconType = {
+						name = "output_line"
+						position = {x=398 y=100}  
+						spriteType = "GFX_conversion_output_line"
+					}
+					containerWindowType = {
+						name = "output_bg"
+						position = { x = 441 y = 123 }
+						size = { width = 66 height = 28 }
+					
+						background = { 
+							name = "bg"	   	 
+							spriteType ="GFX_sk_tiled_black_sharp_bg"  
+						}	 
+					}
+				
+					containerWindowType = {
+						name = "refinery_production"
+						position = { x = 10 y = 0 }
+					
+						iconType = {
+							name = "refinery_bg"     
+							position = {x=88 y=69}    
+							spriteType = "GFX_construction_line_selected"
+						}
+						buttonType = {
+							name = "rubber_btn_x5" 
+							position = {x=90 y=97}    
+							spriteType = "GFX_btn_x5"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}
+						buttonType = {
+							name = "rubber_btn_x10" 
+							position = {x=90 y=132}  
+							spriteType = "GFX_btn_x10"
+							frame = 1
+							oversound = ui_menu_over
+							#scale = 0.73
+						}	
+					
+						containerWindowType = {  
+							name = "rubber_refinery_entry_container" 
+							position = {x = 69 y = 103 }    
+			  
+							# this grid will be dynamically populated
+							gridboxtype = {
+								name = "rubber_conversion_refinery_list"  
+								position = { x = 0 y = 0 }
+								size = { width = 150  height = 90 }
+								slotsize = { width = 28 height = 23 }
+								max_slots = { x = 10 y = 3 }
+							}  
+						}
+					}
+				
+					containerWindowType = {
+						name = "max_amount"
+						position = { x = 314 y = 72 }
+						size = { width = 103 height = 27 }
+						clipping = yes  
+						
+						buttonType = {
+							name = "rubber_increase"     
+							position = {x=80 y=0}      
+							spriteType = "GFX_add_one"
+							pdx_tooltip = "REFINERY_INCREASE_ASSIGNED_TOOLTIP"
+							oversound = ui_menu_over
+						}
+						buttonType = {
+							name = "rubber_decrease"     
+							position = {x=0 y=0}        
+							spriteType = "GFX_subtract_one"
+							pdx_tooltip = "REFINERY_DECREASE_ASSIGNED_TOOLTIP"
+							oversound = ui_menu_over
+						}
+					
+					}
+					iconType = {
+						name = "rubber_glow"
+						position = { x = 137 y = 100 }
+						spriteType = "GFX_prod_line_glow_land"
+						alwaystransparent = yes
+						scale = 1.04
+					}
+				
+				} 
+			}
+		}
+	containerWindowType = {     
+			name = "BI_resource_conversion_ui_only_container" 
+			position = { x = 0 y = 0 }  
+			size = { width = 530 height = 100%% }
+			margin = { bottom = 10 }
+			
+			containerWindowType = {    
+				name = "BI_steel_conversion_fake_container" 
+				position = { x = 0 y = 0 }
+				size = { width = 510 height = 289 }    
+				clipping = no 			
+				#moveable = yes
+				
+				instantTextBoxType = { 
+					name = "num_refinery"
+					position = { x = 472 y = 6 }
+					font = "hoi_18mbs"
+					text = "[?num_refinery@steel|+0]"
+					pdx_tooltip = "ASSIGNED_STEEL_REFINERIES_TOOLTIP" 
+					maxWidth = 50
+					maxHeight = 30
+					format = left 
+				}
+				iconType = {
+					name = "icon"
+					position = {x=448 y=6}  
+					spriteType = "GFX_refinery_icon"
+					pdx_tooltip = "ASSIGNED_STEEL_REFINERIES_TOOLTIP"	 
+					frame = 1 
+				}
+		
+			
+				instantTextBoxType = { 
+					name = "input_iron_text"
+					position = { x = 6 y = 197 }
+					font = "hoi_20bs" 
+					text = "STEEL_INPUT_IRON_TEXT"	
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+					pdx_tooltip = STEEL_INPUT_IRON_TOOLTIP
+					pdx_tooltip_delayed = STEEL_INPUT_IRON_TOOLTIP_DELAYED
+				}
+			
+				instantTextBoxType = { 
+					name = "input_coal_text"
+					position = { x = 6 y = 241 }
+					font = "hoi_20bs" 
+					text = "STEEL_INPUT_COAL_TEXT"	
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+					pdx_tooltip = STEEL_INPUT_COAL_TOOLTIP
+					pdx_tooltip_delayed = STEEL_INPUT_COAL_TOOLTIP_DELAYED
+				}
+			
+				instantTextBoxType = { 
+					name = "output_text"
+					position = { x = 437 y = 218 }
+					font = "hoi_20bs" 
+					text = "STEEL_OUTPUT_TEXT"
+					pdx_tooltip = "STEEL_OUTPUT_TEXT_TT"
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+				}
+		
+				containerWindowType = {  
+					name = "steel_refinery_fake_entry_container"
+					position = {x = 75 y = 196 }    
+	  
+					# this grid will be dynamically populated
+					gridboxtype = {
+						name = "steel_conversion_refinery_list"  
+						position = { x = 0 y = 0 }
+						size = { width = 150  height = 90 }
+						slotsize = { width = 28 height = 23 }
+						max_slots = { x = 10 y = 3 }
+					}  
+				}
+			
+				instantTextBoxType = { 
+					name = "steel_refinery_status"
+					position = { x = 175 y = 165 }
+					font = "hoi_20b" 
+					text = "STEEL_REFINERY_STATUS"
+					maxWidth = 135
+					maxHeight = 26
+					format = left 
+					pdx_tooltip = ASSIGNED_STEEL_REFINERIES_TOOLTIP
+				}
+		
+				instantTextBoxType = {     
+					name = "num_refinery_bottom"    
+					position = { x = 310 y = 168 }
+					font = "hoi_16mbs" 
+					text = "STEEL_ASSIGNED_REFINERIES_TEXT"	  
+					maxWidth = 103
+					maxHeight = 20
+					format = centre
+					alwaystransparent = yes
+				}
+			
+			}
+			containerWindowType = {    
+				name = "BI_aluminium_conversion_fake_container" 
+				position = { x = 0 y = 287 }
+				size = { width = 510 height = 238 }     
+				clipping = no 			
+				#moveable = yes
+				
+				instantTextBoxType = { 
+					name = "num_refinery"
+					position = { x = 472 y = 6 }
+					font = "hoi_18mbs"
+					text = "[?num_refinery@aluminium|+0]"
+					pdx_tooltip = "ASSIGNED_ALUMINIUM_REFINERIES_TOOLTIP" 
+					maxWidth = 50
+					maxHeight = 30
+					format = left 
+				}
+				iconType = {
+					name = "icon"
+					position = {x=448 y=6}  
+					spriteType = "GFX_refinery_icon"
+					pdx_tooltip = "ASSIGNED_ALUMINIUM_REFINERIES_TOOLTIP"	 
+					frame = 1 
+				}
+		
+				instantTextBoxType = {
+					name = "bauxite_input_text" 
+					position = { x = 6 y = 169 }
+					font = "hoi_20bs" 
+					text = "ALUMINIUM_INPUT_TEXT"	
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+					pdx_tooltip = ALUMINIUM_INPUT_TOOLTIP
+					pdx_tooltip_delayed = ALUMINIUM_INPUT_TOOLTIP_DELAYED
+				}
+			
+				instantTextBoxType = { 
+					name = "output_text"
+					position = { x = 437 y = 167 }
+					font = "hoi_20bs" 
+					text = "ALUMINIUM_OUTPUT_TEXT"
+					pdx_tooltip = "ALUMINIUM_OUTPUT_TEXT_TT" 	
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+				}
+		
+				containerWindowType = {  
+					name = "aluminium_refinery_fake_entry_container" 
+					position = {x = 75 y = 145 }    
+	  
+					# this grid will be dynamically populated
+					gridboxtype = {
+						name = "aluminium_conversion_refinery_list"  
+						position = { x = 0 y = 0 }
+						size = { width = 150  height = 90 }
+						slotsize = { width = 28 height = 23 }
+						max_slots = { x = 10 y = 3 }
+					}  
+				}
+			
+				instantTextBoxType = { 
+					name = "aluminium_refinery_status"
+					position = { x = 175 y = 114 }
+					font = "hoi_20b" 
+					text = "ALUMINIUM_REFINERY_STATUS"
+					maxWidth = 135
+					maxHeight = 26
+					format = left 
+					pdx_tooltip = ASSIGNED_ALUMINIUM_REFINERIES_TOOLTIP
+				}
+		
+				instantTextBoxType = {     
+					name = "num_refinery_bottom"    
+					position = { x = 310 y = 117 }
+					font = "hoi_16mbs" 
+					text = "ALUMINIUM_ASSIGNED_REFINERIES_TEXT"	  
+					maxWidth = 103
+					maxHeight = 20
+					format = centre 
+					alwaystransparent = yes
+				}
+				
+			}
+			containerWindowType = {    
+				name = "BI_synth_fuel_conversion_fake_container" 
+				position = { x = 0 y = 523 }
+				size = { width = 510 height = 238 }    
+				clipping = no 			
+				#moveable = yes
+			
+				instantTextBoxType = { 
+					name = "num_refinery"
+					position = { x = 472 y = 6 }
+					font = "hoi_18mbs"
+					text = "[?num_refinery@fuel|+0]"
+					pdx_tooltip = "ASSIGNED_FUEL_REFINERIES_TOOLTIP" 
+					maxWidth = 50
+					maxHeight = 30
+					format = left 
+				}
+				iconType = {
+					name = "icon"
+					position = {x=448 y=6}  
+					spriteType = "GFX_refinery_icon"
+					pdx_tooltip = "ASSIGNED_FUEL_REFINERIES_TOOLTIP"	 
+					frame = 1 
+				}
+		
+				instantTextBoxType = {
+					name = "fuel_input_text" 
+					position = { x = 6 y = 169 }
+					font = "hoi_20bs" 
+					text = "FUEL_INPUT_TEXT"	
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+					pdx_tooltip = FUEL_INPUT_TOOLTIP
+					pdx_tooltip_delayed = FUEL_INPUT_TOOLTIP_DELAYED
+				}
+			
+				instantTextBoxType = { 
+					name = "output_text"
+					position = { x = 437 y = 167 }
+					font = "hoi_20bs" 
+					text = "FUEL_OUTPUT_TEXT"	
+					pdx_tooltip = "FUEL_OUTPUT_TEXT_TT"
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+				}
+		
+				containerWindowType = {  
+					name = "fuel_refinery_fake_entry_container" 
+					position = {x = 75 y = 145 }    
+	  
+					# this grid will be dynamically populated
+					gridboxtype = {
+						name = "fuel_conversion_refinery_list"  
+						position = { x = 0 y = 0 }
+						size = { width = 150  height = 90 }
+						slotsize = { width = 28 height = 23 }
+						max_slots = { x = 10 y = 3 }
+					}  
+				}
+			
+				instantTextBoxType = { 
+					name = "fuel_refinery_status"
+					position = { x = 175 y = 114 }
+					font = "hoi_20b" 
+					text = "FUEL_REFINERY_STATUS"
+					maxWidth = 135
+					maxHeight = 26
+					format = left 
+					pdx_tooltip = ASSIGNED_FUEL_REFINERIES_TOOLTIP
+				}
+		
+				instantTextBoxType = {     
+					name = "num_refinery_bottom"    
+					position = { x = 310 y = 117 }
+					font = "hoi_16mbs" 
+					text = "FUEL_ASSIGNED_REFINERIES_TEXT"	  
+					maxWidth = 103
+					maxHeight = 20
+					format = centre 
+					alwaystransparent = yes
+				}
+			
+			}
+		
+			containerWindowType = {    
+				name = "BI_rubber_conversion_fake_container" 
+				position = { x = 0 y = 759 }
+				size = { width = 510 height = 238 }  
+				clipping = no 			
+				#moveable = yes
+					
+				instantTextBoxType = { 
+					name = "num_refinery"
+					position = { x = 472 y = 6 }
+					font = "hoi_18mbs"
+					text = "[?num_refinery@rubber|+0]"
+					pdx_tooltip = "ASSIGNED_RUBBER_REFINERIES_TOOLTIP" 
+					maxWidth = 50
+					maxHeight = 30
+					format = left 
+				}
+				iconType = {
+					name = "icon"
+					position = {x=448 y=6}  
+					spriteType = "GFX_refinery_icon"
+					pdx_tooltip = "ASSIGNED_RUBBER_REFINERIES_TOOLTIP"	 
+					frame = 1 
+				}
+		
+				instantTextBoxType = { 
+					name = "output_text"
+					position = { x = 437 y = 167 }
+					font = "hoi_20bs" 
+					text = "RUBBER_OUTPUT_TEXT"	
+					pdx_tooltip = "RUBBER_OUTPUT_TEXT_TT"
+					maxWidth = 66
+					maxHeight = 20
+					format = centre 
+				}
+			
+				containerWindowType = {  
+					name = "rubber_refinery_fake_entry_container" 
+					position = {x = 75 y = 145 }    
+	  
+					# this grid will be dynamically populated
+					gridboxtype = {
+						name = "rubber_conversion_refinery_list"  
+						position = { x = 0 y = 0 }
+						size = { width = 150  height = 90 }
+						slotsize = { width = 28 height = 23 }
+						max_slots = { x = 10 y = 3 }
+					}  
+				}
+			
+				instantTextBoxType = { 
+					name = "rubber_refinery_status"
+					position = { x = 175 y = 114 }
+					font = "hoi_20b" 
+					text = "RUBBER_REFINERY_STATUS"
+					maxWidth = 135
+					maxHeight = 26
+					format = left 
+					pdx_tooltip = ASSIGNED_RUBBER_REFINERIES_TOOLTIP
+				}
+		
+				instantTextBoxType = {     
+					name = "num_refinery_bottom"    
+					position = { x = 314 y = 117 }
+					font = "hoi_16mbs" 
+					text = "RUBBER_ASSIGNED_REFINERIES_TEXT"	  
+					maxWidth = 103
+					maxHeight = 20
+					format = centre 
+					alwaystransparent = yes
+				}
+			
+			}
+		}
+	containerWindowType = {  
+			name = "steel_refinery_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			buttonType = {
+				name = "assign_steel_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				#frame = 2
+				pdx_tooltip = STEEL_REFINERY_ENTRY_TOOLTIP
+				pdx_tooltip_delayed = STEEL_REFINERY_ENTRY_TOOLTIP_DELAYED
+				#oversound = ui_menu_over
+			}   
+			iconType = { 
+				name = "assign_alloy" 
+				position = {x=14 y=10}  
+				spriteType = "GFX_resources_strip"
+				frame = 6
+				scale = 0.45
+				alwaystransparent = yes
+			} 
+			iconType = { 
+				name = "assign_steel_refinery_tooltip" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+			iconType = { 
+				name = "assign_steel_refinery_tooltip_delayed" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+		}
+	containerWindowType = {  
+			name = "aluminium_refinery_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			buttonType = {
+				name = "assign_aluminium_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				pdx_tooltip = ALUMINIUM_REFINERY_ENTRY_TOOLTIP
+				pdx_tooltip_delayed = ALUMINIUM_REFINERY_ENTRY_TOOLTIP_DELAYED
+				#oversound = ui_menu_over
+			} 
+			iconType = { 
+				name = "assign_aluminium_refinery_tooltip" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+			iconType = { 
+				name = "assign_aluminium_refinery_tooltip_delayed" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+		}
+	containerWindowType = {  
+			name = "rubber_refinery_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			buttonType = {
+				name = "assign_rubber_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				pdx_tooltip = RUBBER_REFINERY_ENTRY_TOOLTIP
+				pdx_tooltip_delayed = RUBBER_REFINERY_ENTRY_TOOLTIP_DELAYED
+				#oversound = ui_menu_over
+			}  
+			iconType = { 
+				name = "assign_rubber_refinery_tooltip" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+			iconType = { 
+				name = "assign_rubber_refinery_tooltip_delayed" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+		}
+	containerWindowType = {  
+			name = "fuel_refinery_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			buttonType = {
+				name = "assign_fuel_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				pdx_tooltip = FUEL_REFINERY_ENTRY_TOOLTIP
+				pdx_tooltip_delayed = FUEL_REFINERY_ENTRY_TOOLTIP_DELAYED
+				#oversound = ui_menu_over
+			} 
+			iconType = { 
+				name = "assign_fuel_refinery_tooltip" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+			iconType = { 
+				name = "assign_fuel_refinery_tooltip_delayed" 
+				position = {x=-500 y=0}  
+				spriteType = "GFX_transparent_172_35"
+				alwaystransparent = yes
+			} 
+		}
+	containerWindowType = {  
+			name = "steel_refinery_fake_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			iconType = {
+				name = "assign_steel_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				alwaystransparent = yes
+			}  
+		}
+	containerWindowType = {  
+			name = "aluminium_refinery_fake_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			iconType = {
+				name = "assign_aluminium_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				alwaystransparent = yes
+			} 
+		}
+	containerWindowType = {  
+			name = "rubber_refinery_fake_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			iconType = {
+				name = "assign_rubber_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				alwaystransparent = yes
+			}  
+		}
+	containerWindowType = {  
+			name = "fuel_refinery_fake_entry_container"
+			position = {x = 0 y = 0 }   
+			size = { width=28 height= 22 }
+		
+			iconType = {
+				name = "assign_fuel_refinery" 
+				position = {x=0 y=0}  
+				spriteType = "GFX_cic_slot"
+				alwaystransparent = yes
+			} 
+		}
+}

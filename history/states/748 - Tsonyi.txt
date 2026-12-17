@@ -1,0 +1,28 @@
+state = {
+	id = 748
+	name = "STATE_748"
+	manpower = 330000
+	state_category = one
+	resources = {
+		iron = 40
+	}
+
+	local_supplies = 2.0
+
+	history = {
+		owner = TIB
+		add_core_of = TIB
+
+		add_to_array = { state_victory_points = 13892 } #Nagqu
+
+		victory_points = { 13892 1 } #POP 1 + STRAT 0 + POL 0 = SIG 1
+
+		buildings = {
+			infrastructure = 1
+		}
+	}
+
+	provinces = {
+		2010 2093 4994 7926 8118 12740 13892 13893
+	}
+}

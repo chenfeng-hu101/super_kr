@@ -1,0 +1,181 @@
+# Economy on_actions for Super KR (script layer).
+# Player day: tech bonus sync -> state mechanics -> conversion -> fuel.
+# AI day: conversion only (with first-day state mechanics init before refinery assignment);
+# AI refreshes tech bonuses, refinery assignment, factory cap, and build queue weekly, and full state counters monthly.
+
+on_actions = {
+	on_startup = {
+		effect = {
+			# Detect whether krai (3743040566) is active alongside Super KR
+			zz_sk_detect_krai = yes
+
+			log = "SK startup: enter"
+			if = {
+				limit = { NOT = { has_global_flag = zz_sk_bice_arrays_loaded } }
+				set_global_flag = zz_sk_bice_arrays_loaded
+				# Use random_country so global arrays load exactly once even in multiplayer or pure observe mode
+				random_country = {
+					load_oob = zz_sk_bice_array_generation
+				}
+			}
+			log = "SK startup: arrays loaded"
+
+			if = {
+				limit = { NOT = { has_global_flag = zz_sk_storage_ready } }
+				set_global_flag = zz_sk_storage_ready
+				random_country = {
+					storage_on_startup = yes
+				}
+			}
+			log = "SK startup: storage"
+
+			# Grant base assembly capacity tech, decoupled industry/chassis companion techs, and AI assembly cheat
+			every_country = {
+				set_technology = { zz_sk_building_tech = 1 popup = no }
+				zz_sk_sync_tech_bonuses = yes
+				if = {
+					limit = { is_ai = yes }
+					add_ideas = zz_sk_assembly_ai_cheat
+				}
+			}
+
+			# Initialize player + all majors + GER/FRA/RUS immediately on 1936.1.1 (~10-12 tags, fast)
+			# so starting refineries & assembly plants are counted and assigned from hour 1.
+			every_country = {
+				limit = {
+					OR = {
+						is_ai = no
+						is_major = yes
+						tag = GER
+						tag = FRA
+						tag = RUS
+					}
+				}
+
+				if = {
+					limit = { NOT = { has_country_flag = zz_sk_economy_ready } }
+					set_country_flag = zz_sk_economy_ready
+					set_resource_conversion_properties = yes
+					initiate_resource_conversion = yes
+					if = {
+						limit = { num_of_controlled_states > 0 }
+						update_state_mechanics = yes
+					}
+					zz_sk_default_refinery_assignment = yes
+				}
+
+				if = {
+					limit = { is_ai = no }
+					set_country_flag = player
+					set_country_flag = ui_show_main_menu
+					set_variable = { ui_topbar_update = 0 }
+				}
+			}
+			log = "SK startup: done"
+
+			every_country = {
+				limit = {
+					OR = {
+						tag = GER
+						tag = FRA
+						tag = RUS
+					}
+				}
+				zz_sk_log_bench_stats = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			# Old saves / newly released countries catch-up
+			if = {
+				limit = { NOT = { has_tech = zz_sk_building_tech } }
+				set_technology = { zz_sk_building_tech = 1 popup = no }
+			}
+			if = {
+				limit = {
+					is_ai = yes
+					NOT = { has_idea = zz_sk_assembly_ai_cheat }
+				}
+				add_ideas = zz_sk_assembly_ai_cheat
+			}
+			if = {
+				limit = { is_ai = no }
+				zz_sk_sync_tech_bonuses = yes
+			}
+
+			if = {
+				limit = { NOT = { has_global_flag = zz_sk_bice_arrays_loaded } }
+				set_global_flag = zz_sk_bice_arrays_loaded
+				random_country = {
+					load_oob = zz_sk_bice_array_generation
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = zz_sk_storage_ready } }
+				set_global_flag = zz_sk_storage_ready
+				random_country = {
+					storage_on_startup = yes
+				}
+			}
+
+			# Remaining minor AI countries (on Day 2) or newly spawned tags:
+			# MUST run update_state_mechanics BEFORE zz_sk_default_refinery_assignment so starting refineries are counted!
+			if = {
+				limit = { NOT = { has_country_flag = zz_sk_economy_ready } }
+				set_country_flag = zz_sk_economy_ready
+				set_resource_conversion_properties = yes
+				initiate_resource_conversion = yes
+				if = {
+					limit = { num_of_controlled_states > 0 }
+					update_state_mechanics = yes
+				}
+				zz_sk_default_refinery_assignment = yes
+			}
+
+			if = {
+				limit = { is_ai = yes }
+				update_resource_conversion_daily = yes
+			}
+			else = {
+				update_state_mechanics = yes
+				update_resource_conversion_daily = yes
+				zz_sk_update_lack_of_fuel = yes
+			}
+
+			add_to_variable = { ui_topbar_update = 1 }
+		}
+	}
+
+	# Weekly AI economy & construction update
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { is_ai = yes }
+				if = {
+					limit = { NOT = { has_global_flag = zz_sk_krai_checked } }
+					zz_sk_detect_krai = yes
+				}
+				zz_sk_sync_tech_bonuses = yes
+				ai_update_resource_conversion = yes
+				zz_sk_ai_enforce_factory_cap = yes
+				zz_sk_ai_update_construction_queue = yes
+			}
+			zz_sk_log_bench_stats = yes
+		}
+	}
+
+	# Monthly AI full state building/refinery counter refresh
+	on_monthly = {
+		effect = {
+			if = {
+				limit = {
+					is_ai = yes
+					num_of_controlled_states > 0
+				}
+				update_state_mechanics = yes
+			}
+		}
+	}
+}

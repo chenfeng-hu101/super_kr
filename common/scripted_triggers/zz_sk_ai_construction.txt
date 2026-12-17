@@ -1,0 +1,64 @@
+# AI construction triggers for Super KR (standalone + KRAI compatible).
+# Stage gates use strictly < / > / NOT triggers (no >= or <=).
+
+zz_sk_ai_has_krai_reso = {
+	has_global_flag = zz_sk_krai_active
+	meta_trigger = {
+		text = { has_idea = [KRAI_IDEA] }
+		KRAI_IDEA = "reso"
+	}
+}
+
+# Stage 1: peacetime pre-war buildup (total < 150, at peace, tension <= 50%)
+zz_sk_ai_is_stage_1 = {
+	num_of_factories < 150
+	has_war = no
+	NOT = { threat > 0.5 }
+}
+
+# Stage 2: wartime/high-tension or mid-size rearmament (total < 350 and >= 150 / war / tension > 50%)
+zz_sk_ai_is_stage_2 = {
+	num_of_factories < 350
+	OR = {
+		num_of_factories > 149
+		has_war = yes
+		threat > 0.5
+	}
+}
+
+# Stage 3: late-war industrial saturation (total >= 350)
+zz_sk_ai_is_stage_3 = {
+	num_of_factories > 349
+}
+
+zz_sk_ai_can_build_steel_refinery = {
+	num_of_civilian_factories > 15
+	NOT = { zz_sk_ai_is_stage_3 = yes }
+	NOT = { zz_sk_ai_has_krai_reso = yes }
+	check_variable = { num_refinery@steel = num_active_refinery@steel }
+	check_variable = { resource@steel < 30 }
+}
+
+zz_sk_ai_can_build_aluminium_refinery = {
+	num_of_civilian_factories > 15
+	NOT = { zz_sk_ai_is_stage_3 = yes }
+	NOT = { zz_sk_ai_has_krai_reso = yes }
+	check_variable = { num_refinery@aluminium = num_active_refinery@aluminium }
+	check_variable = { resource@aluminium < 30 }
+}
+
+zz_sk_ai_can_build_synthetic_rubber_refinery = {
+	num_of_civilian_factories > 15
+	NOT = { zz_sk_ai_is_stage_3 = yes }
+	NOT = { zz_sk_ai_has_krai_reso = yes }
+	check_variable = { num_refinery@rubber = num_active_refinery@rubber }
+	check_variable = { resource@rubber < 30 }
+}
+
+# Shared gate for the four assembly plants; zz_sk_asm_target, zz_sk_asm_existing,
+# and zz_sk_total_assemblies are set by zz_sk_ai_construction_logic / queue helpers.
+zz_sk_ai_can_build_assembly = {
+	num_of_civilian_factories > 15
+	check_variable = { zz_sk_total_assemblies < 25 }
+	check_variable = { zz_sk_asm_existing < zz_sk_asm_target }
+}

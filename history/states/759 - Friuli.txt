@@ -1,0 +1,32 @@
+state = {
+	id = 759
+	name = "STATE_759"
+	manpower = 938000
+	state_category = five
+
+	resources = {
+		aluminium = 6
+		steel = 18
+	}
+
+	history = {
+		owner = ITA
+		add_core_of = ITA
+		add_claim_by = SRI
+		add_claim_by = SRD
+		add_to_array = { state_victory_points = 13582 }
+
+		victory_points = { 13582 1 } #Udine
+
+		buildings = {
+			dockyard = 11
+			infrastructure = 3
+			industrial_complex = 13
+		}
+	}
+
+	provinces = {
+		628 3657 6656 9613 13582 13885
+	}
+}
+

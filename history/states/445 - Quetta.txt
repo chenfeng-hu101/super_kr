@@ -1,0 +1,28 @@
+state = {
+	id = 445
+	name = "STATE_445" # Quetta
+	manpower = 405100
+	state_category = one
+
+	history = {
+		owner = RAJ
+		add_core_of = RAJ
+		add_claim_by = HND
+		add_claim_by = PRF
+		add_claim_by = AFG
+		add_to_array = { state_victory_points = 5105 }
+
+		victory_points = { 5105 1 } #Quetta
+
+		buildings = {
+			infrastructure = 1
+			air_base = 1
+			industrial_complex = 2
+		}
+	}
+
+	provinces = {
+		1107 4990 5105 7847 7903 7975 8044 10813 13948
+	}
+}
+

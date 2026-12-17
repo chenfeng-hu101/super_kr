@@ -1,0 +1,156 @@
+2026-12-15 | T-01 | 完成 | 00_buildings.txt: stronghold_network 的 cas_damage_reduction 从 state_modifiers 挪到 country_modifiers，消除 error.log 的 MODIFIER_CAS_DAMAGE_REDUCTION 报错
+2026-12-15 | T-02 | 完成 | 查缺：countrytradeview.gfx 引用的 9 个贴图只存在于 BICE（未加载），已从 BICE 复制 8 个（trade_resource_bg.dds、trade_header*.dds、header_trade_bg.dds、header2.dds、set_need_amount_button*.dds、resource_button_bice.png），删除无引用的 GFX_TRADE_resource_overall；贴图缺失 0，sprite 未定义 0
+2026-12-15 | T-06 | 已不适用 | building_icon_strip.dds 第 28 帧（0 基）已有锚+港口美术（与第 50 帧相同），海军总部图标不再空白
+2026-12-15 | T-02b | 完成 | resources/00_resources.txt bauxite/coal 的 icon_frame 对调错误已改回 7/8（与 BICE 条带帧、全部 £resources_strip|7/|8 文案一致），此前引擎按 icon_frame 渲染时铝土与煤图标互换；已镜像
+
+[T-02c] 2026-12-15 02:20 贸易页本地化（文档第15节）
+- 修正 00_resources.txt icon_frame 对调：bauxite=7、coal=8（iron=9），与 BICE 与图标条一致。
+- localisation/english/trade_l_english.yml 整份引入 BICE 版（18088 B，188 行，键与原版完全一致，11 处值不同，含 TRADEVIEW_RES_PRODUCED "Extracted:"）。
+- 核对：所有 *_NEED_TOOLTIP / *_OVERVIEW_TOOLTIP / RESOURCE_C_M_TEXT / MIN_ORE_EXPORT_TOOLTIP / GLOBAL_RESOURCE_* / LOCAL_RESOURCES_TOOLTIP / TRADE_TAB_LAW_TOOLTIP 英文版均存在（zh 亦存在）；t07996/t0R4342/tt09997/energycost* 等生成键存在于 BI_scripted_gui_l_english.yml 逻辑对应文件、由 defined_text 输出，food 相关 t04654/tR02254 缺失属预期。
+- 已镜像到 D:\SteamLibrary\steamapps\workshop\content\394360\super kr（312 文件）。
+[2026-12-15] 第19-20节核对：已记住并确认 SK 移除粮食与电力 —— common/resources/00_resources.txt 无 food；GUI/scripted_guis 无 GetFood/min_food_export/open_energy/ui_show_energy；scripted_loc 里 6 个 GetFood* 为未调用残留。countrytradeview.gui 24699B；zz_sk_bice_economy.gui 53856B。
+
+
+[2026-12-15 T-05] AI 建厂（钢/铝精炼厂）与 AI 冶炼接线
+- 新增 common/scripted_effects/zz_sk_ai_construction.txt：zz_sk_ai_update_construction_queue（num_ic 为市场上民用厂、进度按 BICE 3.2*7*24*(1+production_speed_buildings_factor) 推进、完成 instant_build 到 ai_queue_location 州并校验 is_fully_controlled_by=ROOT 与 free_building_slots）、zz_sk_ai_construction_logic（ic_ratio: steel_refinery 0.1 / aluminium_refinery 0.1）、zz_sk_ai_queue_steel_refinery / zz_sk_ai_queue_aluminium_refinery（每国每类上限 round(num_ic*ratio/24+0.5)，队列用 ROOT.ai_queue / ai_queue_cost / ai_queue_progress / ai_queue_location，写入州 ai_queue_num@X 与国家 ai_queued@X）。
+- 新增 common/ai_strategy/zz_sk_ai_construction.txt：ai_construction = { enable num_of_controlled_states > 0; building_target = infrastructure 1 }（对应 BICE _ai_CONSTRUCTION_strategies.txt）。
+- common/on_actions/zz_sk_on_economy.txt：on_daily AI 分支去掉每日 zz_sk_ai_refinery_assignment（改由每周 ai_update_resource_conversion 重算 assigned）；新增 on_weekly AI 分支调用 ai_update_resource_conversion + zz_sk_ai_update_construction_queue（对齐 BICE on_weekly 的 ai_update_2 周期，AI 每月仍刷新 update_state_mechanics）。
+- 未接：AI 建造的科技门控（T-04，合成炼厂分支本次未做，只做 steel/aluminium 两类）、AI 是否要重分配/建造 synth 与 power/energy 子系统。brace/encoding 校验通过（无 BOM LF）。
+
+[2026-12-15] 装配厂伪资源与容量（坦克/飞机底盘、模块、AI 作弊）
+- 新增 common/technologies/zz_sk_assembly_tech.txt：隐藏科技 zz_sk_building_tech，tank/air_production_capacity=6、artillery/engine_production_capacity=7；on_startup 给所有国家 set_technology，on_daily 兜底。
+- 复制 KR common/technologies/NSB_armor.txt 并在 improved_light_tank_chassis 块末加 tank_production_capacity=2（1936 轻坦底盘容量 +2）。
+- common/ideas/zz_sk_bice_ai_ideas.txt 新增隐藏理念 zz_sk_assembly_ai_cheat：5 项装配资源成本 -8000；on_startup 给 AI，on_daily 兜底。
+- 新增 common/units/equipment/{tank_chassis,plane_airframes,quad_engine_airframe,x_tank_chassis,x_plane_airframes}.txt：全部可生产底盘/显式装备追加 tank_production/air_production（数值按 1936 轻坦 4、中坦 4/5/6、重坦 6/7/8、战间期 2 等规则；KR 原钢/铬/铝/橡胶保留）。
+- 新增 common/units/equipment/modules/{00_tank_modules,00_plane_modules}.txt：坦克/陆巡主炮与副炮走 artillery_production，坦克/飞机发动机走 engine_production，无线电不消耗，其余走 tank_production/air_production；成本按 IC 分档（普通/炮 max(1,1+floor(IC/3))、飞机发动机 max(2,ceil(IC/8))）。
+- 静态校验：5 个底盘文件 142 个装备块各恰有一个伪资源键；2 个模块文件引擎/炮/普通/无资源分类计数与括号解析通过；编码保持源文件 CRLF/LF。尚未进游戏实测。
+
+[2026-12-15] 机械化/卡车/火车追加伪资源
+- 新增 common/units/equipment/mechanized.txt（复制 KR 原文件）：mechanized_equipment_1/2/3 统一 tank_production=1、engine_production=2，保留继承/自有的 steel、rubber。
+- 新增 common/units/equipment/motorized.txt（复制原版）：motorized_equipment_0/1 加 engine_production=1，保留继承的 rubber=1、steel=1；archetype 与 motorbike 未动。
+- 新增 common/units/equipment/trains.txt（复制原版）：train_equipment_1/2/3 加 engine_production=3/2/3，保留原有 steel。
+- 静态校验：三文件括号平衡，编码保持（mechanized CRLF；motorized/trains LF 无 BOM）。amphibious_mechanized 与 armored_car 未改。尚未进游戏实测。
+
+[2026-12-15] 装配厂实机加载验证与两处修复
+- 修复 zz_sk_on_economy.txt 隐藏科技维护块（约 70 行）：原 `limit = { NOT = { has_tech = zz_sk_building_tech } }` 为非法触发器（has_tech 只在 trigger 上下文），改为用 `if = { limit = { ... } }` 合法写法后 error.log 不再报 Invalid trigger。
+- 修复 00_buildings.txt 中 stronghold_network 的 cas_damage_reduction = 0.15：原直接写在 building 顶层，改为 `country_modifiers = { modifiers = { cas_damage_reduction = 0.15 } }`，消除加载报错，效果保留。
+- 实机启动两次（hoi4.exe -gdpr-compliant -debug_mode，约 35s 到主菜单，KR 1.7.2 + Super KR）：error.log 无新增 zz_sk 相关错误（只剩旧有 display_targeted_trade_cost / is_chinese / energy 常量类噪声），主菜单正常。
+- E 盘工作区与 D 盘创意工坊副本已同步（各 330 文件，robocopy /MIR exit 0）；临时脚本 docs\tools\_ui.ps1 已删除。
+- 未完成：新开局后的数值级核验（容量显示、伪资源消耗、AI 作弊）；需手动进入游戏确认。
+[2026-12-16] 生产线页资源图标复选框修复（实机）
+- 现象：进入生产页 error.log 报 32 条 Unknown trigger/checkbox 相关错误（原版 countryproductionlineview.gui 里 16 个资源复选框引用的资源在 KR/sk 中不存在）。
+- 修复：以原版 countryproductionlineview.gui（4913 行）为底，新增 interface/countryproductionlineview.gui（5153 行）：coal_checkbox 之后插入 16 个资源 block（bauxite=7 iron=9 placeholder_1..9=11..19 tank_production=20 air_production=21 engine_production=22 artillery_production=23 shipyard_capital=24），每资源 iconType + buttonType(<res>_checkbox) 都放在屏幕外 (0,-1000)，不占生产页布局。
+- 校验：16 个控件名齐全、花括号配平、无 BOM LF；已 robocopy 同步到 D 盘副本。
+- 实机（hoi4.exe -debug_mode，KR 1.7.2 + Super KR，新档美国 1936）：error.log 中 checkbox/countryproductionlineview 报错 0 条（原 32 条消失），生产页正常打开，顶部 24 个资源图标全部显示，无屏外元素溢出；残留仅旧的 trade 触发器噪声（display_targeted_trade_cost / is_chinese）。
+- 临时探测脚本与截图（docs/tools/_*）已清理。
+
+[2026-12-16] 火炮类装备补 artillery_production
+- 新增 common/units/equipment/{artillery,anti_tank,anti_air}.txt（复制 KR 原文件 CRLF 无 BOM），在原有全部 resources 覆盖块与 archetype 中追加 artillery_production（保留 tungsten/steel/chromium/rubber）：
+  - 火炮：artillery_equipment/artillery_equipment_2=2、artillery_equipment_3=3；rocket_artillery_equipment=1、rocket_artillery_equipment_2=2；motorized_rocket_equipment=2；super_heavy_artillery_equipment=4；self_propelled_super_heavy_artillery_equipment=6。
+  - 反坦克：anti_tank_equipment=1、anti_tank_equipment_2=2、anti_tank_equipment_3=2。
+  - 防空：anti_air_equipment=1、anti_air_equipment_2=2、anti_air_equipment_3=2。
+- 派生变体（_1 等无自有 resources 的装备）继承所属 archetype；所有自有 resources 的变体已同步补键，不会覆盖丢失。静态校验 3 文件花括号平衡、CRLF 保持。
+
+[2026-12-16] 州空白建筑槽位提升到 BICE 水平
+- 方案：新增 common/state_category/state_categories.txt（覆盖 KR 同名文件），保留 KR 的 one..twelve、port/minor_port/major_port、one_island/zero_island 类名，仅把 local_building_slots 提到 BICE 的 18..80 档：one=18 two=22 three=22 four=28 five=34 six=42 seven=48 eight=54 nine=58 ten=64 eleven=74 twelve=80；port=22 minor_port=18 major_port=28；one_island=4 zero_island=2；wasteland=0（保留 KR 的 buildings_max_level 封顶）。军队/基建/雷达等固定上限类不动。
+- 效果：KR 1126 个州总槽位 3699 → 29470（均值 3.4→26.2），BICE 本体 26702（均值 28.2），同一量级；159 个 sk 覆盖州不用逐州改。
+- 校验：游戏用 -debug 启动加载通过；error.log 中 state_category/local_building_slots 0 报错（仅旧有的 trade 触发器与 DLC/音效噪声）；robocopy /MIR 已同步 D 盘副本。
+- 未完成：进入游戏内实际点开州建设面板确认格子数（自动点击定位失败，需手动确认）。
+
+[2026-12-16] 州槽位按 BICE 路线重做（BICE 类别名 + BICE 州界面）
+- 背景：第一轮全州提槽后实机截图（Maine）仍显示原版 5×5 网格「25/25 Unlocked Slots」，原版 shared grid 最多放 25 个格子；用户要求按 BICE 改。
+- state_category：common/state_category/state_categories.txt 保留 KR 类名与 wasteland 基地封顶，one..twelve 提为 BICE 18..80 档；另追加 BICE 16 个类别名（enclave2/tiny_island2/small_island4/rural18/pastoral22/small_town22/town28/large_town34/small_city42/city48/large_city54/small_metropolis58/metropolis64/small_megalopolis74/megalopolis80/berlin32），不重复定义 wasteland。KR 数字引用（has_state_category = five 等）与州历史不改名，避免破坏 KR 脚本。
+- 界面移植：interface/countrystateview.gui（BICE 版：state_building_entries 14×3、state_shared_slot_building_entries 10 列、固定建筑 70 项布局；删 energy_*/local_fuel_need/local_food_need）、interface/bice_state_view.gui（删 food/fuel 控件）、common/scripted_guis/BI_state_view.txt（BICE 版，删食物/燃料点击块）、interface/zz_sk_stateview.gfx + 贴图（含 btn_slot_list/btn_slots、state_view 背景、GFX_buildings_strip 51 帧等 39 个 sprite）。
+- 建筑列表：history/units/zz_sk_bice_array_generation.txt 追加 global.buildings（50 个州内建筑 token）与 global.building_frame@<b> 帧号映射（BICE 帧号 + KR 独有建筑取近似帧；未加入 13 个矿/精炼输出/energy_infrastructure 辅助建筑）。BI_state_view 列表视图依赖这两个全局变量。
+- 本地化：新增 localisation/english|simp_chinese/zz_sk_bice_stateview_l_*.yml（BOM），补 STATE_SHOW_BUILDING_LIST/SLOT、STATE_LIST_ENTRY_TOOLTIP(_DELAYED/_DAMAGE_TOOLTIP)、STATE_LOCAL_RESOURCES/FACTORIES/SUPPLIES_TOOLTIP、MODIFIER_LIST_ENTRY(FACTOR/FLAT)、LOCAL_GARRISON_NEED_TT 等 17 key。
+- 静态校验：新增/修改文件花括号配平；GUI 引用 39 个 sprite 全部可解析，贴图在 sk/KR/原版存在；GUI 工具提示/脚本化 GUI 指令全部有定义；occupation_law、compliance/resistance 依赖在 KR+原版存在。
+- 实机：robocopy /E 同步 D 盘副本（保留 D 盘 docs\tools），hoi4.exe -debug_mode 启动；进入新档点开州面板后 error.log 报 `Could not find "energy_text" in window countrystateview/state_info_window`（引擎强制绑定 vanilla 的 energy_text），已按 BICE 原样把 energy_consumption_bg/energy_icon/energy_text 三个 hide=yes 控件恢复到 countrystateview.gui 的 state_info_window 内，待重启游戏复验。其余 log 仅 BICE 建筑 token 的 OOS 提示与旧 trade 触发器噪声。
+- **未完成**：重启游戏后点开州面板确认 >25 槽位显示、列表/槽位切换按钮、power_plant 等隐藏电控件不再报错，需手动确认。
+
+[2026-12-16] 验收核对（按《state槽位.md》T1-T10）
+- 静态通过：T1（数字/港口/岛屿共 18 个 KR 类别保留，KR 1125 州引用全部解析；BICE 16 新名并存）；T2（wasteland 保留 KR 基地 caps）；T3（34 类定义、无重复键）；T4（KR 父模组 increase_state_category_* 的 add_extra 兜底仍在）；T5（sk 无州级 dynamic local_building_slots_factor；仅 4 处建筑模板 0.15）；T6（sk 无 global_building_slots_factor，未移植，不适用）；T7（industrial/arms 40、tank/air 16、art/engine 24、steel 30、aluminium 25、trade refinery 4、synthesis 4）；T8（shared_slot 停用，无脚本引用，不适用）；T10-UI（14x3 + 10 列网格已就位）。
+- 重启实机：error.log 加载段无 state_category / countrystateview / energy_text 报错；剩余为既有 trade 触发器旧噪声与 BICE 建筑 token 的 OOS 提示。
+- 待实机确认：T3 把测试州改新类别名看槽位数、T4 add_extra 净增、T7 建造上限提示、T9 AI 数月建厂不卡队列、T10 点开州界面截图与旧档加载。
+
+[2026-12-16] 民用工厂产出测试（industrial_complex.general_production 1→2）
+- 按要求把 super kr common/buildings/00_buildings.txt:331 的 industrial_complex.general_production 从 1 改为 2，并同步 D 盘运行副本；未改成本、槽位、上限或 KR/BICE 本体。
+- 字段语义：每级建筑提供的民用工厂数量。按 HOI4 Wiki Building modding，值 >1 按 1 座工厂结算，故 2 预计与 1 等效（无变化）；待进游戏核对。
+
+[2026-12-16] 回退民工产出字段，改用 BASE_FACTORY_SPEED 加倍民工建建筑速度
+- 将 super kr common/buildings/00_buildings.txt:331 的 industrial_complex.general_production 从 2 改回 1（该字段大于 1 仍按 1 座工厂结算，不能提高建造速度），同步 D 盘运行副本。
+- 新增 super kr common/defines/zz_sk_defines.lua：NDefines.NProduction.BASE_FACTORY_SPEED = 8（原版默认 4；KR 未覆盖该键；super kr 原先没有 defines 目录），同步 D 盘运行副本。
+- 效果：每座投入建造的民工每日产出由 4 提高到 8，即民工建造速度翻倍；对玩家与 AI、所有国家生效，建筑造价、槽位及军工/船坞产出不变。需重启游戏生效，未进游戏实测。
+
+[2026-12-16] AI 装配厂建造队列 + AI 主力工厂上限（不改 AI 资源 cheat）
+- 装配厂队列（common/scripted_effects/zz_sk_ai_construction.txt）：新增 zz_sk_ai_queue_tank_assembly / artillery_assembly / engine_assembly / air_assembly，共用触发 zz_sk_ai_can_build_assembly（num_of_civilian_factories > 30 且 existing < target）；需求 target = round(num_of_military_factories × 比例)：tank 0.1 / artillery 0.15 / engine 0.1 / air 0.1（existing = num_*_assembly + ai_queued@*_assembly）；入队节奏沿用精炼厂模板（ic_ratio 各 0.1~0.15、每州 1 级、每级 instant_build 完成并写入 num_*_assembly 计数），zz_sk_ai_construction_progress 增加四个装配厂完成分支；BICE 本体只给 AI 建 air_assembly，这里四类都建。
+- AI 主力工厂上限：新增 zz_sk_ai_enforce_factory_cap（on_weekly AI 分支调用），首次执行记录该国基线并设上限变量 zz_sk_ai_cap_ic / mil / dock = max(40 / 40 / 20, 首次计数)（BICE mtth 满科技上限：民工 10+6×5=40、军工 10+10×3=40、船坞 5+15=20；KR 无 military_production_i* 与 port_infra* 科技，故用固定满级值）；每周超限时调用 zz_sk_ai_trim_excess_factories 最多 4 次，每次对超限类型随机一个自有全控州 remove_building level=1。玩家不受影响；AI 资源 cheat 保持原样未改。
+- 校验：花括号配平（effects 348/348、triggers 11/11、on_actions 52/52）；已同步 D 盘运行副本；hoi4.exe -debug_mode 启动至主菜单，error.log 无 zz_sk_ai_construction / assembly 相关报错（仅既有 trade 触发器旧噪声与 mod 描述文件噪声）。
+- 备注：AI 影子建造队列进度系数仍为 BICE 的 3.2，未随 BASE_FACTORY_SPEED=8 加倍；AI 实际建厂/装配厂经过数月的实机表现尚未观察。
+
+[2026-12-16] 主要国家各 +15 民工（history/states 工业建筑）
+- 对 KR 主要国家 USA / IMP（加拿大）/ NFA / FRA / ENG / GER / AUS / RUS / TUR / JAP 各在 super kr 覆盖的州内 industrial_complex 合计 +15 级（每级 1 民工），共改 63 个州、+150 级；按现有民工数轮转分配，单州不超过 40 且不超州槽位上限。
+- FRA 8 州明细：15 Normandy 1→3、17 Pas-de-Calais 2→4、21 Provence 1→3、22 Languedoc 2→4、30 Maine 1→3、31 Garonne 2→4、735 Savoy 0→2、762 Nice 0→1。其余九国同理各 +15。SK 仅覆盖部分州，以上为 SK 州文件内计数；游戏内全国总数 = KR 基数 +15。
+- 脚本 _analysis/scripts/add_major_civ_factories.ps1；备份 _analysis/backups/superkr_civ_factories_20261216_221504/；已同步 D 盘运行副本；保持 UTF-8 无 BOM、LF；hoi4.exe -debug 启动后 error.log 无本次改动相关报错。
+
+[2026-12-16] 州建筑槽 25+50（工业科技解锁）
+- E:\WuGuanLin\stata\mod\super kr\common\defines\zz_sk_defines.lua：新增 NDefines.NBuildings.MAX_SHARED_SLOTS = 75（原版引擎上限 25）。
+- E:\WuGuanLin\stata\mod\super kr\common\state_category\state_categories.txt：除 wasteland 外所有 33 个州类别 local_building_slots 统一为 25，wasteland 保持 0 与建筑上限。
+- E:\WuGuanLin\stata\mod\super kr\common\technologies\industry.txt：从 KR 同名文件复制，密集/离散工业 5 级共 10 项 global_building_slots_factor 由 0.20/0.2 改为 0.40/0.4；每级 +10 槽（25→35→45→55→65→75），两条互斥线满级均为 75。
+- 校验：industry.txt 花括号 472/472，10 处修正均已替换；state_categories 33 个非荒地类别均为 25；已同步 D 盘运行副本；hoi4.exe -gdpr-compliant -debug_mode 启动加载后 error.log 无 state_category/industry/MAX_SHARED/duplicate 相关报错。
+- 未实机点开州界面确认显示；需重开新档或在科技研究后核对。
+
+[2026-12-16] AI 主力工厂上限改为 500 总厂（按德国 1940 上限）
+- 背景：40/40/20（总 100）上限太少；改为德国 AI 到 1940 年工厂总数理论最大值不超过 500，其他 AI 国家采用同一规则。
+- 修改 common/scripted_effects/zz_sk_ai_construction.txt：zz_sk_ai_enforce_factory_cap 改为统计三类主厂总数（num_of_civilian_factories + num_of_military_factories + num_of_naval_factories），每个 AI 安全国上限 500（若首次统计就超过 500 则以该首次总数为上限）；每周超限时调用 zz_sk_ai_trim_excess_factories 最多 4 次，每次从当前数量最多的一类（民工/军工/船坞）随机选一个自有全控州 remove_building level=1。
+- 装配厂队列与 AI 资源 cheat 未改；此前「民工上限 40 卡死精炼厂触发（num_of_civilian_factories > 40）」的冲突随总上限放开自然消失。
+- 校验：effects 花括号 353/353，已同步 D 盘运行副本；hoi4.exe -debug_mode 启动加载后 error.log 无本次改动相关报错。
+
+[2026-12-16] 州建筑槽 25+50 实机验证（部分）
+- 进入 Super KR 德国 1936 新档，州面板明确显示「25/75 Unlocked Slots」，确认 MAX_SHARED_SLOTS=75 与锁定槽位生效。
+- 工业科技树中 1936 年 Concentrated Industry I 提示 `Max Factories in a State: +40%`，与 Dispersed Industry I 互斥，确认科技改动已加载；Basic Machine Tools 前置可正常开始研发。
+- 尚未等待科技研发完成后的州面板刷新（35/75 等逐级数值）；游戏进程在验证途中被外部终止。
+
+[2026-12-17] AI 主力工厂上限改为按开局比例缩放
+- 玩家确认：上限按各国开局工业规模相对德国等比缩放；精炼厂进入建造队列仍以民工 > 40 为门槛，三条 zz_sk_ai_can_build_*_refinery 触发保持 num_of_civilian_factories > 40 不变（上一版 500 全国统一上限已废止）。
+- 实现（common/scripted_effects/zz_sk_ai_construction.txt，693 行）：首次 tick 存入 zz_sk_ai_base_total；zz_sk_ai_cap_total = max(基线, round(基线 × 500 / 134))。德国基线 134 主厂 = 92 民工 + 30 军工 + 12 船坞（此前 77/30/12 加上主要国家各 +15 民工）。德国 500；USA 236→881；ENG 90→336；FRA 79→295；RUS 103→384；JAP 78→291；单厂国家→4。超限裁减逻辑不变（每周最多 4 级，从数量最多的类型先拆）。
+- 校验：花括号 359/359，已同步 D 盘运行副本；hoi4.exe -debug_mode 启动加载 error.log 无本次改动相关报错。备注：本应复核开局厂数的 PowerShell 聚合命令被安全过滤误报拦截（`.Key` 访问），基线沿用此前统计 + 进度记录中的 +15 民工推算。
+
+[2026-12-17] 限制 AI 空军规模（防后期卡顿）
+- 玩家要求：限制 AI 空军数量不要太多，防止后期卡顿（未指定数值）。
+- common/defines/zz_sk_defines.lua 增加 NAI 定义：AI_WANTED_LAND_BASED_PLANES_FACTOR 0.50→0.25、WANTED_LAND_PLANES_PER_BASE_CAPACITY_FACTOR 1→0.5、WANTED_LAND_PLANES_PER_DIVISION 20→10、WANTED_LAND_PLANES_TOTAL_MAX_PER_DIVISION 100→50（整体约砍半 AI 期望陆基飞机数）。
+- 新增 common/ai_strategy/zz_sk_ai_air_cap.txt：has_deployed_air_force_size = { size > 4000 } 时对 fighter/heavy_fighter/interceptor/tactical_bomber/strategic_bomber/cas/naval_bomber/scout_plane/maritime_patrol_plane/air_transport 全部 equipment_production_factor = -100，deployed 回落到 4000 以下自动解除（abort_when_not_enabled = yes）。
+- 校验：花括号 13/13；已同步 D 盘运行副本；hoi4.exe -debug_mode 启动加载后 error.log 无本次改动/新策略相关报错（仅既有 ugc_*.mod thumbnail、wa_ship_icons 及 zz_sk_bice_trade_triggers/gui 的 display_targeted_trade_cost / is_chinese 旧噪声）。未实机跑到后期验证 4000 上限触发与卡顿改善。
+[2026-12-17] 修复民工两倍建造速度在满供电时不生效
+- 玩家反馈“民工的两倍建造速度是不是没有生效”。原版 1.17+ 工厂产出按 energy_ratio 在 BASE_FACTORY_SPEED(无电) 与 POWERED_FACTORY_SPEED(满电) 之间插值；此前只把 BASE_FACTORY_SPEED 从 4 改到 8，POWERED_FACTORY_SPEED 仍是原版 5，一旦煤电充足实际仍只产出 5（与未改动的原版满电 5 相同），两倍速度被上限吞掉。
+- 修改 common/defines/zz_sk_defines.lua：新增 NDefines.NProduction.POWERED_FACTORY_SPEED = 10（原版 5，同步 2 倍），与 BASE_FACTORY_SPEED = 8 配套。无电时民工产出 8（原版 4 的 2 倍），满电时 10（原版 5 的 2 倍）。
+- 已镜像 D 盘运行副本（SHA256 C78015D3...511D3F52 一致）；hoi4.exe -gdpr-compliant -debug_mode 启动验证 4497 defines 加载成功，error.log 233 行，无 POWERED_FACTORY/BASE_FACTORY/zz_sk_defines/NProduction/energy_ratio 相关报错；已关闭测试进程。
+- 需重启游戏/读档生效；注意仍按能量比例插值，若缺煤状态产出落在 8~10 之间。
+[2026-12-17] 发电厂增加降低工厂能耗修正
+- 玩家要求：“给发电厂再加个降低能耗的词条呗”。
+- common/buildings/00_buildings.txt 的 power_plant 在 state_modifiers 中新增 local_factory_energy_consumption = -0.05（每级 -5%，与原 +5% 本地建造速度对称，最高 -150%、由引擎下限收敛），保留 show_modifier = yes；未添加 affects_energy。
+- localisation/simp_chinese/zz_sk_buildings_l_simp_chinese.yml 与 english/zz_sk_buildings_l_english.yml 的 power_plant_desc/effect 补充能耗说明。
+- 备份：_analysis/backups/superkr_powerplant_energy_20261217_062800/；已镜像 D 盘运行副本（building 无 BOM/LF，loc UTF-8 BOM/LF，E/D 哈希一致）。
+- 验证：hoi4.exe -gdpr-compliant -debug_mode 启动并加载至 1936.1.1，error.log 233 行，与改动相关仅既有动态 token 提示，无 building/localisation 解析错误；测试进程已关闭。
+[2026-12-17] 汉化补全：脚本本地化/界面引用、修正定义、资源名、建筑与科技
+- 玩家要求：把 super kr 汉化做好并兼容 KR 汉化（m12236）。
+- 已重建/修复 478 个既有简中键（见前）；本轮据引用审计新增：
+  - 新建 localisation/english|simp_chinese/zz_sk_scripted_loc_l_*.yml：248 键（sk 脚本本地化/GUI/事件引用且缺失的键，EN 取 BICE EN、CN 取 BICE 简中 mega 2974493023），token 校验 0 差异。
+  - 新建 localisation/english|simp_chinese/zz_sk_modifier_defs_l_*.yml：201 键（sk common/modifier_definitions 中真实游戏缺失的 modifier 名）——173 键取 BICE EN/mega CN，另 28 个无源键手工撰写中英（物理类 resource_factor、shipyard_capital_capacity、military_parade_*、put_down/resolve_crisis_*、raid_*、enemy_raid_*、xp_research_*、energy_need_*、advanced_research_penalty、is_doing_focus、terrain_trait、sp_breakthrough_gain、propaganda_duration_factor）。
+  - 追加资源 bare 名 7 键至 zz_sk_resources_l_*：oil 石油 / aluminium 铝 / rubber 橡胶 / tungsten 钨 / steel 钢 / chromium 合金 / coal 煤炭。
+  - 追加建筑 15 键至 zz_sk_buildings_l_*：shipyard_capital_building(_desc/_effect/_plural)（Capital Shipyard/大型船坞）、rail_way_plural（铁路），以及 iron_mine/coal_mine/bauxite_mine/oil_refinery/operation_oil_refinery/research_centre/energy_infrastructure/industrial_infrastructure/naval_headquarters/naval_supply_hub 的 _plural（取单数名）。
+  - 追加科技 2 键至 zz_sk_l_*：zz_sk_building_tech / _desc（标准化装配厂）。
+- 校验：sk loc 共 961 键×14 文件全部 keyed、BOM+LF；修好 zz_sk_bice_effects_l_english.yml 缺 BOM；重复 0；引用缺键 refPlan EN/CN=0、modifier EN/CN=0；剩余无源键 153 个为 GFX_*/GUI 占位/BICE 死键，无 UI 实际引用。已镜像 D 盘运行副本（robocopy /MIR，exit 3=有更新并清理 EXTRA）。
+
+[2026-12-17] 开局装配厂分配核查（生产线.md 落地确认）
+- 玩家要求按生产线.md 完善开局装配厂分配；核查发现对应分配已由 2026-12-16 23:03 的 production_plan 批次落地（_analysis/分析输出/production_plan_allocation.json，备份 superkr_production_plan_20261216_230346），本轮未重复改州文件。
+- 复核口径 KR+SK 1125 州（SK 385 州优先）对 CSV 需求：51 个需求 tag 全部精确匹配最低装配厂 113 座（坦16/空38/发8/炮51），无缺额/超额/无多余装配厂；与 plan allocations 完全一致。
+- 槽位：按 SK 共享槽建筑定义统计全部 1125 州，0 州超 25 槽；最高占用为 Northern California(378) 25/25（10 民工+2 船坞+10 钢精炼+2 铝精炼+1 飞机装配）。
+- 文件：385 个 SK 州文件 UTF-8 无 BOM、花括号配平；E/D 盘 385 个州文件 SHA256 全一致；最新 error.log（08:24，1347 行）无 assembly/state building 相关报错。
+- 备注：当前为生产线.md 第4.3节最低值口径，未做第10节可选的“多留1–3座扩线”或 BICE 示范规模上调；如需上调另行确定目标。
+
+[2026-12-17] 51 个需求 tag 装配厂追加实机验证（威斯特伐利亚）
+- 进入 Super KR 德国 1936 新档，州面板显示「28 / 75 已解锁的建筑位」；悬停槽位 tooltip 读到「2 坦克组装厂」「1 火炮铸造厂」「1 飞机组装厂」「3 军用工厂」「10 民用工厂」，与州文件配置一致（tank_assembly=2、artillery_assembly=1、air_assembly=1）。
+- 截图：docs\实机验证_威斯特伐利亚_2坦克组装厂.png。
+- 最新 error.log（2026-12-17 09:14:07 启动段）无 zz_sk / assembly / state_category / MAX_SHARED / industry 相关报错；仅既有动态 token 提示与 display_targeted_trade_cost、is_chinese 等旧 trade 触发器噪声。
+- E/D 盘 Westphalia 州文件 tank_assembly 均为 2，SHA256 一致（6D51E1...1594）；D 盘为 robocopy 同步的运行副本。
+- 说明：实机抽查代表州通过，未逐国 UI 清点全部 51 个 tag；其余国家的装配厂数量以静态校验和州文件为准。

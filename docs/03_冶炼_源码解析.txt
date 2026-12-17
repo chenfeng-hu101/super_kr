@@ -1,0 +1,352 @@
+# BI 冶炼与电力系统源码解析
+# 本文件为阅读用解析脚本，不是可直接加载的 HOI4 脚本。
+# 下列片段保留源码关键语句，但省略外围作用域与无关分支；请勿直接覆盖源文件。
+# 源码路径均相对于 BICE 模组根目录（1851181613）。
+
+# 一、系统的骨架：四个配方函数 + 一次日结算 + 六个输出口
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:4-128、2383-2396、2591-2601、2602-3047
+
+set_resource_conversion_properties = {
+	set_steel_recipe = yes
+	set_aluminium_recipe = yes
+	set_fuel_recipe = yes
+	set_rubber_recipe = yes
+}
+update_resource_conversion_daily = {
+	update_train_coal_use = yes
+	add_to_temp_array = {
+		conversion_steel = token:steel
+		conversion_aluminium = token:aluminium
+		conversion_fuel = token:fuel
+		conversion_rubber = token:rubber
+	}
+	update_resource_conversion = yes
+	update_resource_production = yes
+}
+update_resource_conversion = {
+	update_train_coal_use = yes
+	update_steel_conversion = yes
+	update_aluminium_conversion = yes
+	update_fuel_conversion = yes
+	update_rubber_conversion = yes
+	add_to_variable = {
+		ui_refinery = 1
+	}
+}
+
+# 解析：整个冶炼系统只有"一条链"——配方定义（开局一次）→ 日更一次全量重算 → 写回建筑资源。
+# 四个 update_*_conversion 是同一个模板套了四个资源，公式完全相同，只有配方常量与建筑键不同；
+# 因此理解钢的一条，其余三条就是换名字。2602-3047 是钢，3048-3467 是铝，3468-3710 是燃料，3711-4018 是橡胶。
+# 注意 update_resource_conversion 末尾的 ui_refinery += 1：这不是业务数据，纯粹是给 scripted_gui 的 dirty 用的脏标记，
+# 每跑一次就 +1，让界面知道"该重绘冶炼列表了"。移植时这个变量名可以换，但机制要保留，否则界面不刷新。
+
+# 二、配方为什么写成"常量 + 修正"两层
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:10-46
+
+set_steel_recipe = {
+	add_to_temp_array = {
+		conversion_@steel = token:iron
+	}
+	iron_input = {
+		value = 0
+		add = constant:recipe.steel.iron
+		add = modifier@conversion_iron_input
+	}
+	add_to_temp_array = {
+		conversion_weight_@steel = iron_input
+	}
+	...
+	steel_output = {
+		value = 0
+		add = constant:recipe.steel.output
+		add = modifier@steel_conversion_output
+	}
+	add_to_temp_array = {
+		conversion_output_@steel = steel_output
+	}
+	set_temp_variable = {
+		conversion_energy_@steel = constant:recipe.steel.energy
+		add = modifier@steel_energy_cost
+	}
+}
+
+# 解析：每个配方单元都由三个数组成——每种输入的消耗权重（conversion_weight_@X）、产出系数（conversion_output_@X）、
+# 电力消耗（conversion_energy_@X）。三者都能被国家动态修正叠加（modifier@...），这就是"科技/国策/经济法案影响冶炼"的唯一入口。
+# 配方定义只跑一次（开局 initiate_resource_conversion 时），所以运行中改 constant 不会生效，必须重启或手动重跑。
+# 四条配方的实际数值（common/script_constants/resource_constants.txt:5-27）：
+#   钢：铁 40 + 煤 10 → 28 钢，电 5；铬合金路线（flag allow_chromium_recipe）额外 3 铬 → +7 钢
+#   铝：铝土 30 → 16 铝，电 12
+#   橡胶：无固体输入 → 10 橡胶，电 30（纯电换油）
+#   燃料：煤 20 → 60（书面上），电 20
+# 注意燃料的口径不一致：resource_constants.txt 写 output = 60，但真正落地燃料的是 fuel_max_output 建筑的
+# fuel_gain_from_states = 2.5（见 02 号文档），60 那个数只在文本与部分提示里出现，别拿它当产量。
+
+# 三、日结算第一步：算"这条产线今天最多能用几级产能"
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:2602-2640
+
+	if = {
+		limit = { has_country_flag = refinery_max_steel }
+		set_temp_variable = { num_refinery_target@steel = 10000 }
+	}
+	for_each_loop = {
+		array = conversion_steel
+		value = resource
+		max_output = {
+			value = num_refinery@var:resource
+			subtract = num_refinery_damaged@var:resource
+			multiply = clamp = { modifier@refinery_resilience = 1 = 0.5 = 999999 }
+		}
+		...
+		set_temp_variable = {
+			unused_refinery_output@var:resource = max_output
+		}
+		clamp_temp_variable = { var = max_output = min = num_refinery_assigned@var:resource }
+		unused_refinery_output@var:resource -= max_output
+		...
+
+# 解析：max_output 是"今天真实可用产能"，等于 总级数 − 被炸级数 ×（1 − 抗损系数）。
+# clamp(1 - refinery_resilience, 0.5, 999999) 的含义是：抗损修正再高也最多把损失减到 50%。
+# 随后把用户设定的 num_refinery_assigned（在贸易页拖出来的"分配级数"）截到真实产能，
+# 差额记进 unused_refinery_output——这就是界面上那行"你设了 5 级但只有 3 级可用"的来源。
+# 如果开了 refinery_max_steel 国策旗，target 直接拉到 10000（等于"有多少用多少"），这是 BICE 给 AI/特殊国家的后门。
+
+# 四、日结算第二步：短板在谁身上——find_lowest_in_array
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:2643-2700
+
+	clear_temp_array = { conversion_available_resource }
+	for_each_loop = {
+		array = conversion_steel
+		value = v
+		max_resource_convertable = { value = max_output multiply = conversion_weight_@var:resource^i }
+		max_value = {
+			value = resource_produced@var:v
+			add = export_offset@var:v
+			subtract = resource_exported@var:v
+			add = resource_imported@var:v
+			subtract = train_use@var:v
+		}
+		round_temp_variable = { var = max_value }
+		if = {
+			limit = { check_variable = { max_resource_convertable > max_value } }
+			set_temp_variable = { max_resource_convertable = max_value }
+			set_temp_variable = { unused_resource_input@var:v = max_value }
+			subtract = max_resource_convertable
+			divide = max_value
+			...
+		}
+		divide_temp_variable = { var = max_resource_convertable = conversion_weight_@var:resource^i }
+		clamp_temp_variable = { var = max_resource_convertable = min = 0 }
+		add_to_temp_array = { conversion_available_resource = max_resource_convertable }
+	}
+	find_lowest_in_array = {
+		array = conversion_available_resource
+		value = converted_resource_output
+	}
+
+# 解析：这一段的本质是"按最缺的原料算产出下限"。每个输入被换算成"这些料最多能支撑几级产能"，
+# 取所有输入的最小值，就是今天能开动的产能级数。所以缺煤时钢产量直接归零，不是减半——
+# 这是 BICE 的"硬短板"设计，比原版的"按比例缩产"残酷得多。
+# 三个细节决定成败：
+#   1) max_value 减掉了 train_use@v（火车烧掉的资源），所以铁路网越密，可用于冶炼的原料越少；
+#   2) 损耗后的余料按 weight 折回"级数"再参与比较，weight 不同（铁 40、煤 10）时不能直接比数量；
+#   3) round_temp_variable 把 max_value 取整——BICE 认为资源是整数，小数料头不值得算。
+# 电力不足的处理放在紧接着的几步（见下一节），它在短板比较之后才扣，所以"缺电"不会让产能归零，只会让产量打折。
+
+# 五、缺电只打折，不缺料才谈得上打折
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:2703-2760
+
+	energy_needed = { value = converted_resource_output multiply = conversion_energy_@var:resource }
+	energy_deficit = { value = energy_needed }
+	energy_factor = { value = 1 add = lack_of_energy@energy_conversion }
+	multiply_temp_variable = { var = converted_resource_output = energy_factor }
+	multiply_temp_variable = { var = energy_deficit = energy_factor }
+	set_temp_variable = { energy_cost_@var:resource = energy_needed }
+	add_to_variable = { energy_cost@energy_conversion = energy_cost_@var:resource }
+	...
+	energy_needed -= energy_deficit
+	if = {
+		limit = { check_variable = { energy_needed = 0 } }
+		clear_variable = { energy_deficit_@var:resource }
+	}
+	else = {
+		set_temp_variable = { energy_deficit_@var:resource = energy_needed }
+	}
+
+# 解析：lack_of_energy@energy_conversion 是电力环节算出来的"缺口比例"，取值在 -1 到 0 之间（0 = 不缺）。
+# 所以 energy_factor = 1 + 这个负数 = 一个小于 1 的折扣系数，直接乘在产能与电力需求上。
+# 顺序很关键：先按电力折扣产量，再按折扣后的产量重新算电耗（energy_deficit 跟着乘 factor），
+# 等于"少产就少耗"，不会出现越缺电越耗电的死亡螺旋。
+# energy_cost@energy_conversion 是给电力系统算总需求的：四个产线的电耗累加进这一个变量，
+# 电力调度（update_energy_daily）再拿它和发电量比，算出 lack_of_energy@energy_conversion，形成闭环。
+
+# 六、写出结果：resource_output 与合金
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:2763-2830、4019-4100
+
+	multiply_temp_variable = { var = converted_resource_output = conversion_output_@var:resource }
+	round_temp_variable = { var = converted_resource_output }
+	set_variable = { resource_output_@var:resource = converted_resource_output }
+	num_conversions = { value = converted_resource_output divide = conversion_output_@var:resource }
+	set_variable = { num_active_refinery@var:resource = num_conversions }
+	steel_alloy_output = yes
+	add_to_variable = { converted_resource_output = extra_output_from_alloy }
+	set_variable = { resource_output_@var:resource = converted_resource_output }
+
+# 解析：resource_output_@steel 是"全国总产出"，单位是资源点；num_active_refinery 是折算回来的"实际开动级数"，
+# 用于界面显示与后续的 num_refinery_inactive 计算。
+# 合金只在钢这条线上存在：steel_alloy_output 先算"能加多少铬"，再把额外的钢加到 converted_resource_output 上。
+# 合金的产能上限受限于两个数——你的铬库存（resource@chromium / alloy_input）与已开动炼厂数，
+# 取小者，所以"铬多但开工少"和"开工多但铬少"都会卡住这条额外产出。
+# 顺序陷阱：resource_output_@steel 被写了两遍，第一遍是不含合金的，第二遍才含，
+# 中间任何读取它的逻辑都会读到不含合金的中间值——这就是为什么合金逻辑必须紧贴在这里，不能挪到别处。
+
+# 七、把全国产量摊到州：整数进 max_output，零头进 rest_output
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:2833-2940
+
+	for_each_scope_loop = {
+		array = refinery_states@steel
+		if = {
+			limit = { check_variable = { num_conversions > 0.999 } }
+			set_temp_variable = { ct = num_conversions }
+			subtract = 0.5
+			round_temp_variable = { var = ct }
+			subtract = num_conversions
+			multiply = -1
+			state_num_conversions = { value = num_conversions }
+			clamp_temp_variable = { var = state_num_conversions = min = ct }
+			clamp_temp_variable = { var = state_num_conversions = max = building_level@steel_refinery }
+			set_building_level = { type = steel_max_output level = var:state_num_conversions instant_build = yes }
+			if = {
+				limit = { check_variable = { building_level@steel_rest_output > 0 } }
+				remove_building = { target = steel_rest_output }
+			}
+			add_to_temp_variable = { num_conversions = state_num_conversions }
+			multiply = -1
+			if = {
+				limit = { check_and_set_variable = { var = num_conversions = > 0 = < 1 } }
+				if = {
+					limit = { check_variable = { building_level@steel_refinery > building_level@steel_max_output } }
+					set_building_level = { type = steel_rest_output level = 1 instant_build = yes }
+					state_rest_output = { value = num_conversions multiply = conversion_output_@var:resource }
+					round_temp_variable = { var = state_rest_output }
+					set_temp_variable = { num_conversions = 0 }
+				}
+			}
+		}
+		...
+
+# 解析：这是整个系统最绕的一段，本质是"把小数产量塞进建筑等级"。
+# 引擎只允许建筑等级是整数（0-30），而产量 = 级数 × 系数后常常带小数，
+# 于是 BICE 用两种建筑分工：steel_max_output 承载整数级，steel_rest_output 承载那一级零头（0 或 1）。
+# ct 的算法 = num_conversions − round(num_conversions − 0.5)，即"四舍五入的偏差量"，用它作为单州上限，
+# 保证所有州的整数级加起来不会超过总产能（否则会出现"分出去的多于总产量"）。
+# 当某州分完整数级后还剩 0<余数<1，且该州真炼厂级数还没被整数级吃满，就给一个 steel_rest_output = 1，
+# 让它那点零头也能产出（系数按 rest 层单独乘）。若该州不够格，则把已有的 rest/max 输出建筑拆掉清零。
+# 结果：界面上你看到的是"每州几级输出建筑"，实际数值由下一段的 modify_building_resources 写进建筑资源。
+
+# 八、改建筑资源：meta_effect 与记账变量
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:2941-2991
+
+	new_output = { value = conversion_output_@var:resource subtract = state_max_output@var:resource }
+	if = {
+		limit = { check_variable = { new_output = 0 } }
+		clear_variable = { state_max_output@var:resource }
+	}
+	else = {
+		meta_effect = {
+			text = {
+				modify_building_resources = {
+					building = steel_max_output
+					resource = steel
+					amount = [X]
+				}
+			}
+			X = "[?new_output]"
+		}
+		set_variable = { state_max_output@var:resource = conversion_output_@var:resource }
+	}
+
+# 解析：这是唯一真正"给国家加资源"的地方。modify_building_resources 的 amount 必须立刻求值，
+# 而 new_output 是动态变量，所以只能借 meta_effect 的文本替换把 [?new_output] 拼成字面数字。
+# state_max_output@steel 是记账变量：记住"上次写进去多少"，下次只写增量（new_output = 新值 − 旧值）。
+# 少了这个记账，就得每次清零重设，而清零重设会让建筑资源在一个 tick 内为 0，被资源界面抓到并闪一下。
+# 同样的模板在 2994-3047 用于 rest 层（steel_rest_output），以及铝（3048+）、橡胶（3711+）两条线；
+# 燃料例外——它没有 max/rest 两层，直接改 fuel_max_output 并靠 fuel_gain_from_states 转成燃料。
+
+# 九、电力：优先级、煤/燃料换算、发电构成
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:4215-4520、129-230
+
+	if = {
+		limit = { check_variable = { energy_ratio_coal = 0 } }
+		set_temp_variable = { energy_ratio_coal = 0.80 }
+		set_temp_variable = { energy_ratio_fuel = 0.20 }
+	}
+	set_temp_variable = { energy_produced = constant:energy.gain.base }
+	set_building_energy_cost = yes
+	clamp_temp_variable = { var = energy_produced = max = energy_cost }
+	set_temp_variable = {
+		energy_gain = num_power_plant
+		subtract = num_power_plant_damaged
+		multiply = clamp = { modifier@power_plant_resilience = 1 = 0.5 = 999999 }
+	}
+	add_to_temp_variable = { energy_gain = energy_production_factor }
+	...
+	energy_produced += energy_gain
+
+	set_building_energy_cost = {
+		energy_scalar = {
+			value = num_owned_civilian_factories
+			add = num_owned_military_factories
+			add = num_of_naval_factories
+			add = num_air_assembly
+			add = num_tank_assembly
+			add = num_engine_assembly
+			add = num_artillery_assembly
+			add = num_capital_shipyard
+			add = num_shipyard
+			add = num_subyard
+		}
+		divide = constant:energy.cost.scalar
+		...
+		add_to_variable = { energy_cost@energy_civilian = ... }
+	}
+
+# 解析：电力系统的输入是"发电量"，输出是一个 -1 到 0 的 lack_of_energy@energy_conversion，喂回第五节。
+# 发电构成：基础 200 + 电厂（每级 120 × (1 + 生产效率修正)）+ 水电（每级 160）+ 烧煤（每单位煤 20 电）+ 烧燃料（每单位燃料 50 电）。
+# 消耗构成：民厂 8 / 军厂 10 / 船坞 30 / 各类装配 6 / 冶炼线（四个配方的电耗之和）。
+# energy_scalar 是"经济规模惩罚"：工厂总数 / 5000 后加到所有单位电耗上，工厂越多，每厂越费电（规模效应反向）。
+# 煤/燃料的比例默认 80/20，但只在 energy_ratio_coal = 0（未初始化）时才写，说明它是可被界面调节的持久变量。
+# 优先级顺序由 global.energy_priority 决定（开局写死 civilian → military → naval → conversion），
+# 缺电时按这个顺序分配，冶炼排在最后——这就是"缺电先保民用，冶炼最后"的机制来源。
+
+# 十、结算频率与界面刷新：谁在什么时候调它
+# 来源：common/on_actions/_BI_on_actions.txt:35-46、527、events/_BI_on_action_events.txt:671-726
+
+	on_daily = {
+		update_resource_conversion_daily = yes
+		update_energy_daily = yes
+		update_food_consumption = yes
+	}
+	on_weekly = {
+		update_state_mechanics = yes
+	}
+
+# 解析：日结算负责"算产量"，周结算负责"数建筑"（update_state_mechanics 里统计 num_refinery_assigned 等）。
+# 这意味着玩家在贸易页拖动分配级数后，最快也要等一次周结算才会被真实产能约束——日结算只认旧的 num_refinery。
+# 为了掩盖这个延迟，界面在拖动后立刻触发隐藏事件（BI_on_action.444/445/448/449），
+# 事件里 add_to_temp_array + update_resource_conversion 强制跑一次产量重算，同时 ui_refinery += 1 让界面重绘。
+# 移植时可以保留这套"事件急救"机制，也可以把统计建筑改成日更——代价是性能，BICE 选周更是为了省 CPU。
+
+# 十一、移植到 Kaiserreich 的取舍
+# 1) 配方常量（common/script_constants/resource_constants.txt）与 KR 不冲突，可以直接照搬。
+# 2) 建筑只有 4 个新键是必需的：steel_refinery / aluminium_refinery / synthetic_rubber_refinery / power_plant，
+#    外加 7 个隐藏产出建筑与 synthetic_refinery（燃料）的说明。KR 没有这些键，新增不构成覆盖。
+# 3) update_state_mechanics 是 BICE 自写的整州扫描函数，它会覆盖 KR 的若干 num_* 变量名（num_owned_civilian_factories 等），
+#    而这些变量在 KR 的 AI 与界面里也可能被读。移植时应只摘出 refinery 段（1586-1617）与 energy 段，
+#    不要整段搬，否则会把 KR 的工厂计数改掉。
+# 4) 州文件不要整文件覆盖：BICE 有 947 个州、KR 246 个（见 00 号文档），按州 id 对齐会错位。
+#    正确做法是写一个"开局注入"脚本（on_startup 里按州 id 给 refinery 等级），或者用 add_building 效果逐州写。
+# 5) 界面只移植贸易页：scripted_gui 的 window_name 指向 BI_resource_conversion_container 与 trade_tab 父窗口，
+#    需要连同 interface/*.gui 里的容器定义与 resources_strip.dds（24 帧）一起搬；电力页可以整个不搬。
+# 6) 燃料是唯一"没有两种输出建筑"的资源，移植时最省事；钢与铝必须有 max/rest 两层建筑，否则小数产量会被丢掉。
+# 7) 所有 modify_building_resources 都要求目标州的该建筑等级 > 0，因此注入炼厂等级时必须先于第一次日结算完成，
+#    否则第一天的产量全部丢失。

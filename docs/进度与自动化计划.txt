@@ -1,0 +1,203 @@
+super kr 移植进度与自动化执行计划
+================================================
+用途：文档结尾的「任务清单」按 T-xx 编号，每项都有验收标准与自检命令，
+      可供自动化任务逐条执行（人类睡觉时无人值守）。
+      执行约定：一次只做一个 T-xx；做完按「验收标准」自检并写进度到
+      docs/进度.txt；失败了不要删文件，记录失败原因后跳到下一项。
+生成日期：2026-12-14
+路径别名：$sk = E:\WuGuanLin\stata\mod\super kr
+          $BICE = E:\WuGuanLin\stata\mod\1851181613
+          $KR = E:\WuGuanLin\stata\mod\1521695605
+          $GAME = D:\SteamLibrary\steamapps\common\Hearts of Iron IV
+          $DEPLOY = D:\SteamLibrary\steamapps\workshop\content\394360\super kr
+          $LOG = %USERPROFILE%\Documents\Paradox Interactive\Hearts of Iron IV\logs\error.log
+
+
+一、总目标
+------------------------------------------------
+在 Kaiserreich（KR）之上做一个子模组 super kr，把黑冰（BICE）的
+「资源（7 种基础资源）+ 建筑体系 + 冶炼（钢铁/铝/合成燃料/合成橡胶）」
+整体移植过来，并保留 KR 的国策/事件/地图。
+电力系统与粮食系统已决定不移植（用煤直接顶替电力，燃料短缺惩罚已移植）。
+贸易界面要整页做成黑冰的样子（进行中）。
+
+
+二、已完成（可交付使用）
+------------------------------------------------
+[✔] 1. 建筑层
+    - $sk\common\buildings\00_buildings.txt：BICE 全文 + 14 个假建筑整块注释
+      + 追加 KR 独有 8 建筑（含 energy_infrastructure 惰性占位、dam/locks 系列）
+    - 贴图：$sk\gfx\interface\buildings\ 7 个 DDS 全部来自 BICE
+    - $sk\interface\zz_sk_buildings.gfx 覆盖 GFX_buildings_strip（51 帧）与
+      GFX_resources_strip / GFX_missing_resources_strip（24 帧）
+    - 建筑本地化 39 个键，en/zh 各一份（$sk\localisation\*\zz_sk_buildings_l_*.yml）
+[✔] 2. 资源层
+    - common/resources：8 种资源（oil/aluminium/rubber/tungsten/steel/chromium/bauxite/iron）
+    - 资源图标条 24 帧与 BICE 对齐（bauxite=7、iron=8、coal 用原版内部资源、food 帧留空）
+[✔] 3. 冶炼系统（脚本层）
+    - $sk\common\scripted_effects\zz_sk_bice_resources.txt（141 KB）
+      日链：update_state_mechanics → update_resource_conversion_daily → update_food_consumption（已裁剪）
+    - 配方：钢 40 铁+10 煤+5 电→28 钢（+铬 3→+7）；铝 30 铝土+12 电→16；
+      合成燃料 20 煤+20 电→60；合成橡胶 30 电→10
+    - 产能上限/短板/摊派/写回（max_output + rest_output → modify_building_resources）
+    - $sk\common\scripted_effects\zz_sk_refinery_assignment.txt：30 槽位分配
+    - 地质：$sk\history\states\ 158 个州文件，按 KR 州 id 写入 iron/bauxite/coal
+      与 steel_refinery/aluminium_refinery
+[✔] 4. 电力（已移除，改为煤）
+    - 电力资源、发电厂结算、电力 UI、电力修正全部移除（只保留建筑键与占位）
+    - 维护脚本见 docs\08_移植指南_用煤化.txt
+[✔] 5. 燃料短缺惩罚
+    - $sk\common\scripted_effects\zz_sk_bice_fuel.txt：zz_sk_update_lack_of_fuel
+      （逐字移植 ki pulse_effect.txt:5-122，阈值/步长未改）
+    - $sk\common\dynamic_modifiers\：lack_of_fuel 块（6 个修正字段）
+    - on_daily 玩家分支已调用
+[✔] 6. AI 电力惩罚
+    - 已随电力系统移除一并放弃（AI 不再受缺电惩罚；见 docs\sk工厂.txt 第七节）
+[✔] 7. 顶栏
+    - 电力条已改回原版样式（删除自定义 topbar 覆盖）；资源条沿用 BICE 24 帧
+[✔] 8. 校验
+    - 静态校验器跑通：括号平衡 0 破损、81 个 scripted_effect 0 重名、
+      70,747 个 sprite 0 未定义、GUI loc 键 0 缺失、food 引用 0 残留
+[✔] 9. 文档
+    - docs\ 01~08 + sk工厂.txt + 资源贸易ui.md + validation_report.txt
+
+三、未完成（按优先级）
+------------------------------------------------
+[ ] A. 贸易界面（用户认定“未完成”）
+    现状：结构已搬（$sk\interface\countrytradeview.gui 24,699 B 取自 BICE，
+    $sk\interface\zz_sk_bice_economy.gui 内嵌 BICE 资源页容器；
+    $sk\interface\zz_sk_bice_ui_tiles.gfx 定义 GFX_sk_tiled_* 底纹）。
+    问题：实机看仍与黑冰原版有差异——底纹/边框仍解析到 KR/原版层，
+         槽位网格在未分配时为空、分配后是否显示州名未验证；
+         部分 Loc 仍是英文硬编码。
+[ ] B. AI 建厂
+    现状：$sk\common\ai_strategy\ 为空；AI 只走 vanilla 默认建造，不会造
+    steel_refinery / aluminium_refinery / synthetic_*（见 docs\sk工厂.txt）。
+[ ] C. 科技层
+    现状：$sk\common\technologies\ 为空/不存在。
+    影响：ai_can_build_synthetic_refinery 依赖 has_tech = synth_oil_experiments，
+         永不成立；玩家侧也没有“解锁炼油厂”的科技，只能靠国策/建筑直接造。
+[ ] D. 实机验收
+    尚未完成一次“新开局 → 日结 → 冶炼产出 → 顶栏资源变化 → 读档”的完整验收。
+
+四、已知遗留问题（不阻塞，但记录在案）
+------------------------------------------------
+1. $sk\common\buildings\00_buildings.txt:1103
+   error.log 报 `MODIFIER_CAS_DAMAGE_REDUCTION is not state modifier!`
+   （stronghold_network 的 state_modifiers 里放了国家级修正）。属 KR 自带问题，
+   我们只是继承；若要消音，把该行挪到 country_modifiers 或注释。
+2. 生产线页面资源图标：我们覆盖了 GFX_resources_strip（24 帧 BICE 美术），
+   原版生产线取 frame 0..6，图标语义会与黑冰不一致（纯美术，不影响功能）。
+3. 海军界面（navalcombatresultswindow / naviesview）写死 frame = 29，
+   我们的 51 帧建筑条第 29 帧是空帧 → 海军基地图标空白。修法见 T-06。
+4. KR 的决议 `energy_infrastructure = yes` 依赖该建筑键，我们保留为惰性占位（不可建造）。
+
+五、自动化任务清单（逐条执行，T-01 起）
+------------------------------------------------
+通用约定
+  - 每条任务开始前：`cd $sk`，确认 git/备份存在（本仓库无 git，先复制
+    $sk 到 $sk\_backup_YYYYMMDD 再动手）。
+  - 改完必须跑静态校验（T-00）。
+  - 任何 .yml/.txt 写入后要确保：localisation 文件 UTF-8 BOM；其它文件无 BOM
+    （edit 工具会去 BOM，loc 写完必须用 UTF8Encoding($true) 重写）。
+  - 同步到 $DEPLOY（robocopy /MIR），否则游戏读不到改动。
+
+T-00 静态校验（每次改动后都跑）
+  命令：
+    python "$sk\docs\tools\validate_mod.py"
+  验收：输出中 broken=0、sprites undefined=0、gui loc missing=0、food=0。
+  说明：脚本在 docs\tools\ 下（若被清理，见 validation_report.txt 末尾的重建方法）。
+
+T-01 修 CAS 修饰符报错（10 分钟）
+  目标：error.log 不再出现 MODIFIER_CAS_DAMAGE_REDUCTION。
+  做法：打开 $sk\common\buildings\00_buildings.txt，定位 stronghold_network（约 :1102），
+        把 state_modifiers = { ... MODIFIER_CAS_DAMAGE_REDUCTION ... } 里那一行
+        挪进 country_modifiers = { }（或整行注释）。
+  验收：重开游戏 → error.log 无该行。
+
+T-02 贸易界面底纹/边框对齐黑冰（半天）
+  目标：实机贸易页与 BICE 截图一致（绿色边框底纹）。
+  步骤：
+    1) 对比 $BICE\common\scripted_guis\BI_tab_view.txt 与我们的
+       $sk\common\scripted_guis\zz_sk_bice_trade_gui.txt，逐 window 比对 background 引用。
+    2) 我们的 GUI 里所有 background 应指向 GFX_sk_tiled_*（已在 zz_sk_bice_ui_tiles.gfx 定义），
+       不要指向 GFX_tiled_*（会落到 KR 层）。
+    3) 用 Select-String 统计 $sk\interface\*.gui 里 'GFX_tiled' 的出现，逐个替换成 GFX_sk_tiled。
+    4) 同步 + 实机截图比对。
+  验收：贸易页底纹为 BICE 深色带绿边；截图与 BICE 原版并排无明显差异。
+
+T-03 贸易界面槽位/文案收尾（半天）
+  目标：配方行显示“图标+数字”（已改成静态 loc 键 SK_RECIPE_*），
+        面板标题中文（已做），槽位网格在分配后显示州名。
+  步骤：
+    1) 进游戏，用控制台 `add_civilian_factories` 无效——改用事件给玩家 3 座 steel_refinery：
+       在 $sk\events\ 下加一个 debug 事件（仅在 debug 下可用），effect 里对首都州
+       `add_building = { building = steel_refinery level = 3 }`。
+    2) 打开贸易页 → 点 STEEL 的 + 按钮（scripted gui 会写 global.refinery_assignments）。
+    3) 观察槽位是否出现州名与产出数字；若仍为空，检查 dynamic_lists 的 data_source：
+       $sk\interface\zz_sk_bice_economy.gui 里 gridbox 的 data_source 必须是
+       `global.refinery_assignments` 且 rewrite 里能取到 state。
+  验收：分配后槽位显示州名；未分配时显示空槽（符合黑冰原版）。
+
+T-04 科技层：补炼油厂解锁（1 天）
+  目标：玩家/AI 有办法通过科技解锁 steel_refinery / aluminium_refinery。
+  做法（最小）：
+    1) 在 $sk\common\technologies\ 新建 zz_sk_refinery_tech.txt，复制 vanilla 的
+       工业科技键（如 `industry_1` 附近）新增 3 个科技：
+         sk_refinery_steel / sk_refinery_aluminium / sk_refinery_synthetic
+       字段：folder、research_cost、start_year、path、ai_will_do。
+    2) 在三个 refinery 建筑的 allow 里加 `has_tech = sk_refinery_*`
+       （否则不需要科技就能造）。
+    3) 本地化：en/zh 各 3 条（名字+描述）。
+    4) 注意：BICE 原版不靠科技门控这些建筑，但我们的 ai_can_build_synthetic_refinery
+       需要 has_tech = synth_oil_experiments —— 要么把触发器改成我们的科技键，
+       要么在技术文件里定义同名科技。
+  验收：游戏内科技树能看到 3 个新科技；研究后建筑列表出现对应炼油厂。
+
+T-05 AI 建厂（1~2 天，依赖 T-04）
+  目标：AI 会在有资源/空槽的州造 steel_refinery 与 aluminium_refinery。
+  做法（最小子集，详见 docs\sk工厂.txt 第六节 D）：
+    1) $sk\common\ai_strategy\ 新建 zz_sk_ai_construction.txt：
+         ai_construction = { enable = { num_of_controlled_states > 0 }
+                             abort_when_not_enabled = yes
+                             ai_strategy = { type = building_target id = infrastructure value = 1 } }
+       （BICE 原文指 concentric_cirle 假建筑，我们已注释掉，改指 infrastructure）
+    2) $sk\common\scripted_effects\zz_sk_ai_construction.txt：
+       从 BICE _ai_CONSTRUCTION_scripted_effects.txt 抽 4 个 effect：
+         zz_sk_ai_update_construction_queue / zz_sk_ai_construction_logic/generic /
+         zz_sk_ai_queue_steel_refinery / zz_sk_ai_queue_aluminium_refinery
+       （去掉 power_plant / fuel_silo / radar / railway / nuclear 分支）
+    3) $sk\common\scripted_triggers\zz_sk_ai_construction.txt：
+       搬 ai_can_build_steel_refinery / ai_can_build_aluminium_refinery，改名加前缀，
+       并把 has_tech 依赖换成 T-04 的科技键。
+    4) $sk\common\on_actions\zz_sk_on_economy.txt：
+       on_daily 里加 `if = { limit = { is_ai = yes } zz_sk_ai_update_construction_queue = yes }`
+       （每 2 天跑一次：用 has_country_flag + date 判断）
+    5) token：ai_queue 写入用 token:steel_refinery / token:aluminium_refinery，
+       已在 synchronized_dynamic_tokens 里（T-00 校验会确认）。
+  验收：开 debug，控制台 `ai` 切换观察某 AI 国；3 个月内其州出现 steel_refinery。
+
+T-06 海军/生产线图标空白（1 小时，纯美术）
+  目标：navalcombatresultswindow / naviesview 的海军基地图标不再空白。
+  做法：$sk\gfx\interface\buildings\building_icon_strip.dds 是 51 帧（46px），
+       第 28 帧（0 基）是空的——把第 50 帧（锚+建筑）复制到第 28 帧位置，
+       或把第 28 帧换成“锚”图案。用 Python + Pillow 读写（无压缩 DDS，A8R8G8B8，
+       pitch = width*4，header 128 字节）。
+  验收：实机打开海军视图，海军基地图标正常。
+
+T-07 实机完整验收（半天）
+  步骤：
+    1) 删除 $DEPLOY 下的旧文件，robocopy /MIR 同步 $sk。
+    2) 启动游戏（Steam 或 hoi4.exe），选 KR+super kr，新开 1936 法国。
+    3) 记录：顶栏资源数值、贸易页外观、钢铁厂产出（资本州有 3 级钢铁厂）；
+       过 30 天看资源是否变化；存档→读档→数值一致。
+    4) 退出后检查 error.log 的 `zz_sk|super kr` 行数 = 0。
+  验收：以上四项全部通过，写结果到 docs\进度.txt。
+
+六、执行顺序建议
+------------------------------------------------
+T-01 → T-06 →（美术类，风险低，先清掉可见问题）
+T-02 → T-03（贸易界面收尾，用户最在意）
+T-04 → T-05（科技 + AI，功能性）
+T-07（最后统一验收）
+每完成一条，追加一行到 docs\进度.txt：日期 | 任务号 | 结果 | 备注。

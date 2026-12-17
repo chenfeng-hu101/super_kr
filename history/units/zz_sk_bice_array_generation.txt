@@ -1,0 +1,156 @@
+instant_effect = {
+	clear_array = global.resources
+
+	add_to_array = { global.resources = token:oil }
+	add_to_array = { global.resources = token:aluminium }
+	add_to_array = { global.resources = token:rubber }
+	add_to_array = { global.resources = token:tungsten }
+	add_to_array = { global.resources = token:steel }
+	add_to_array = { global.resources = token:chromium }
+	add_to_array = { global.resources = token:bauxite }
+	add_to_array = { global.resources = token:coal }
+	add_to_array = { global.resources = token:iron }
+
+	set_variable = { global.resource_cost@oil = constant:resource_cost.oil }
+	set_variable = { global.resource_cost@rubber = constant:resource_cost.rubber }
+	set_variable = { global.resource_cost@tungsten = constant:resource_cost.tungsten }
+	set_variable = { global.resource_cost@steel = constant:resource_cost.steel }
+	set_variable = { global.resource_cost@aluminium = constant:resource_cost.aluminium }
+	set_variable = { global.resource_cost@chromium = constant:resource_cost.chromium }
+	set_variable = { global.resource_cost@iron = constant:resource_cost.iron }
+	set_variable = { global.resource_cost@coal = constant:resource_cost.coal }
+	set_variable = { global.resource_cost@bauxite = constant:resource_cost.bauxite }
+}
+
+instant_effect = {
+	clear_array = global.storage
+	clear_array = global.storage_mat
+	clear_array = global.storage_ore
+
+	add_to_array = { global.storage = token:rubber }
+	add_to_array = { global.storage = token:steel }
+	add_to_array = { global.storage = token:aluminium }
+	add_to_array = { global.storage = token:tungsten }
+	add_to_array = { global.storage = token:chromium }
+	add_to_array = { global.storage = token:bauxite }
+	add_to_array = { global.storage = token:coal }
+	add_to_array = { global.storage = token:iron }
+
+	add_to_array = { global.storage_mat = token:rubber }
+	add_to_array = { global.storage_mat = token:tungsten }
+	add_to_array = { global.storage_mat = token:steel }
+	add_to_array = { global.storage_mat = token:aluminium }
+
+	add_to_array = { global.storage_ore = token:iron }
+	add_to_array = { global.storage_ore = token:coal }
+	add_to_array = { global.storage_ore = token:bauxite }
+}
+
+# State list view (BI_state_view.txt) iterates global.buildings and indexes
+# GFX_buildings_strip with global.building_frame@<building>.
+instant_effect = {
+	clear_array = global.buildings
+	clear_array = global.buildings_frame
+
+	add_to_array = { global.buildings = token:infrastructure }
+	add_to_array = { global.buildings = token:air_base }
+	add_to_array = { global.buildings = token:anti_air_building }
+	add_to_array = { global.buildings = token:radar_station }
+	add_to_array = { global.buildings = token:research_centre }
+	add_to_array = { global.buildings = token:industrial_complex }
+	add_to_array = { global.buildings = token:arms_factory }
+	add_to_array = { global.buildings = token:dockyard }
+	add_to_array = { global.buildings = token:shipyard }
+	add_to_array = { global.buildings = token:subyard }
+	add_to_array = { global.buildings = token:artillery_assembly }
+	add_to_array = { global.buildings = token:engine_assembly }
+	add_to_array = { global.buildings = token:tank_assembly }
+	add_to_array = { global.buildings = token:air_assembly }
+	add_to_array = { global.buildings = token:shipyard_capital_building }
+	add_to_array = { global.buildings = token:steel_refinery }
+	add_to_array = { global.buildings = token:aluminium_refinery }
+	add_to_array = { global.buildings = token:synthetic_refinery }
+	add_to_array = { global.buildings = token:synthetic_rubber_refinery }
+	add_to_array = { global.buildings = token:power_plant }
+	add_to_array = { global.buildings = token:hydro_power }
+	add_to_array = { global.buildings = token:fuel_silo }
+	add_to_array = { global.buildings = token:storage }
+	add_to_array = { global.buildings = token:nuclear_reactor }
+	add_to_array = { global.buildings = token:nuclear_reactor_heavy_water }
+	add_to_array = { global.buildings = token:recruitment_building }
+	add_to_array = { global.buildings = token:police_station }
+	add_to_array = { global.buildings = token:stronghold_network }
+	add_to_array = { global.buildings = token:rocket_site }
+	add_to_array = { global.buildings = token:mega_gun_emplacement }
+	add_to_array = { global.buildings = token:naval_base }
+	add_to_array = { global.buildings = token:bunker }
+	add_to_array = { global.buildings = token:pillbox }
+	add_to_array = { global.buildings = token:coastal_bunker }
+	add_to_array = { global.buildings = token:supply_node }
+	add_to_array = { global.buildings = token:rail_way }
+	add_to_array = { global.buildings = token:nuclear_facility }
+	add_to_array = { global.buildings = token:electronics_facility }
+	add_to_array = { global.buildings = token:air_facility }
+	add_to_array = { global.buildings = token:land_facility }
+	add_to_array = { global.buildings = token:naval_facility }
+	add_to_array = { global.buildings = token:naval_supply_hub }
+	add_to_array = { global.buildings = token:naval_headquarters }
+	add_to_array = { global.buildings = token:commercial_nuclear_reactor }
+	add_to_array = { global.buildings = token:dam }
+	add_to_array = { global.buildings = token:dam_mountain }
+	add_to_array = { global.buildings = token:cataract_dam_mountain }
+	add_to_array = { global.buildings = token:canal_kiel }
+	add_to_array = { global.buildings = token:canal_panama }
+	add_to_array = { global.buildings = token:industrial_infrastructure }
+
+	set_variable = { global.building_frame@infrastructure = 1 }
+	set_variable = { global.building_frame@air_base = 2 }
+	set_variable = { global.building_frame@anti_air_building = 3 }
+	set_variable = { global.building_frame@radar_station = 4 }
+	set_variable = { global.building_frame@research_centre = 31 }
+	set_variable = { global.building_frame@industrial_complex = 8 }
+	set_variable = { global.building_frame@arms_factory = 9 }
+	set_variable = { global.building_frame@dockyard = 5 }
+	set_variable = { global.building_frame@shipyard = 26 }
+	set_variable = { global.building_frame@subyard = 27 }
+	set_variable = { global.building_frame@artillery_assembly = 20 }
+	set_variable = { global.building_frame@engine_assembly = 19 }
+	set_variable = { global.building_frame@tank_assembly = 18 }
+	set_variable = { global.building_frame@air_assembly = 24 }
+	set_variable = { global.building_frame@shipyard_capital_building = 44 }
+	set_variable = { global.building_frame@steel_refinery = 14 }
+	set_variable = { global.building_frame@aluminium_refinery = 15 }
+	set_variable = { global.building_frame@synthetic_refinery = 11 }
+	set_variable = { global.building_frame@synthetic_rubber_refinery = 13 }
+	set_variable = { global.building_frame@power_plant = 21 }
+	set_variable = { global.building_frame@hydro_power = 22 }
+	set_variable = { global.building_frame@fuel_silo = 12 }
+	set_variable = { global.building_frame@storage = 25 }
+	set_variable = { global.building_frame@nuclear_reactor = 17 }
+	set_variable = { global.building_frame@nuclear_reactor_heavy_water = 37 }
+	set_variable = { global.building_frame@recruitment_building = 43 }
+	set_variable = { global.building_frame@police_station = 40 }
+	set_variable = { global.building_frame@stronghold_network = 29 }
+	set_variable = { global.building_frame@rocket_site = 16 }
+	set_variable = { global.building_frame@mega_gun_emplacement = 32 }
+	set_variable = { global.building_frame@naval_base = 5 }
+	set_variable = { global.building_frame@bunker = 29 }
+	set_variable = { global.building_frame@pillbox = 29 }
+	set_variable = { global.building_frame@coastal_bunker = 29 }
+	set_variable = { global.building_frame@supply_node = 25 }
+	set_variable = { global.building_frame@rail_way = 1 }
+	set_variable = { global.building_frame@nuclear_facility = 17 }
+	set_variable = { global.building_frame@electronics_facility = 8 }
+	set_variable = { global.building_frame@air_facility = 2 }
+	set_variable = { global.building_frame@land_facility = 18 }
+	set_variable = { global.building_frame@naval_facility = 5 }
+	set_variable = { global.building_frame@naval_supply_hub = 25 }
+	set_variable = { global.building_frame@naval_headquarters = 40 }
+	set_variable = { global.building_frame@commercial_nuclear_reactor = 17 }
+	set_variable = { global.building_frame@dam = 22 }
+	set_variable = { global.building_frame@dam_mountain = 22 }
+	set_variable = { global.building_frame@cataract_dam_mountain = 22 }
+	set_variable = { global.building_frame@canal_kiel = 22 }
+	set_variable = { global.building_frame@canal_panama = 22 }
+	set_variable = { global.building_frame@industrial_infrastructure = 1 }
+}

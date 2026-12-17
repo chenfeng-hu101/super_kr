@@ -1,0 +1,58 @@
+
+recipe = { 
+	schema = {
+        any_key = yes
+        data = {
+            {
+                any_key = yes
+                data = int
+            }
+        }
+    }
+	steel = {
+		iron = 40
+		coal = 13
+		output = 28
+		chromium = 3
+		chromium_output = 7
+	}
+	aluminium = {
+		bauxite = 30
+		coal = 6
+		output = 16
+	}
+	rubber = {
+		coal = 15
+		output = 10
+	}
+	fuel = {
+		coal = 30
+		output = 60 #only TT, actual value on building "fuel_max_output"
+	}
+}
+
+resource_cost = {
+    schema = {
+        any_key = yes
+        data = int
+    }
+    oil = 16
+    aluminium = 16
+    rubber = 10
+    tungsten = 10
+    steel = 16
+	chromium = 10
+    bauxite = 32
+    coal = 40
+    iron = 32
+}
+
+resource_storage = {
+    schema = {
+        any_key = yes
+        data = fixed_point
+    }
+	storage_per_civ = 15
+	storage_mult = 150
+	storage_output_mult = 1.5
+}

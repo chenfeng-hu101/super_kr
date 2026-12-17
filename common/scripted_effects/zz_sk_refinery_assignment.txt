@@ -1,0 +1,24 @@
+# Refinery assignment defaults.
+# BICE assigns steel and aluminium on startup and leaves fuel/rubber at 0 until the
+# player clicks in the conversion window; AI runs every refinery it owns.
+
+zz_sk_default_refinery_assignment = {
+	if = {
+		limit = { is_ai = yes }
+		set_variable = { num_refinery_assigned@steel = num_refinery@steel }
+		set_variable = { num_refinery_assigned@aluminium = num_refinery@aluminium }
+		set_variable = { num_refinery_assigned@fuel = num_refinery@fuel }
+		set_variable = { num_refinery_assigned@rubber = num_refinery@rubber }
+	}
+	else = {
+		set_variable = { num_refinery_assigned@steel = num_refinery@steel }
+		set_variable = { num_refinery_assigned@aluminium = num_refinery@aluminium }
+	}
+}
+
+zz_sk_ai_refinery_assignment = {
+	set_variable = { num_refinery_assigned@steel = num_refinery@steel }
+	set_variable = { num_refinery_assigned@aluminium = num_refinery@aluminium }
+	set_variable = { num_refinery_assigned@fuel = num_refinery@fuel }
+	set_variable = { num_refinery_assigned@rubber = num_refinery@rubber }
+}

@@ -1,0 +1,84 @@
+mod    = E:\WuGuanLin\stata\mod\super kr
+kr     = D:\SteamLibrary\steamapps\workshop\content\394360\1521695605
+vanilla= D:\SteamLibrary\steamapps\common\Hearts of Iron IV
+
+[braces] files=1162 broken=0
+[dup:scripted_effects] defined=81 duplicated=0
+[dup:scripted_triggers] defined=0 duplicated=0
+[dup:dynamic_modifiers] defined=8 duplicated=0
+[dup:scripted_guis] defined=7 duplicated=1
+  DUP scripted_gui: common\scripted_guis\zz_sk_bice_resources_gui.txt:7, common\scripted_guis\zz_sk_bice_topbar_gui.txt:4, common\scripted_guis\zz_sk_bice_trade_gui.txt:6
+  CLASH with 1521695605 in scripted_guis: 1 -> scripted_gui
+[dup:on_actions?] defined=1 duplicated=0
+  CLASH with 1521695605 in on_actions?: 1 -> on_actions
+[effects] unresolved `x = yes` candidates=2 (warnings, may be engine keywords)
+  ? need: common\scripted_effects\zz_sk_bice_resources.txt:5257
+  ? round: common\scripted_effects\zz_sk_bice_resources.txt:518, common\scripted_effects\zz_sk_bice_resources.txt:781, common\scripted_effects\zz_sk_bice_resources.txt:1075
+[modifiers] modifier@ undefined=48
+  MISSING air_production_capacity: common\scripted_effects\zz_sk_bice_resources.txt:4611, common\scripted_effects\zz_sk_bice_resources.txt:4628
+  MISSING alloy_steel_input: common\scripted_effects\zz_sk_bice_resources.txt:3883, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:129, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:132
+  MISSING alloy_steel_output: common\scripted_effects\zz_sk_bice_resources.txt:3886, common\scripted_effects\zz_sk_bice_resources.txt:3922, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:881
+  MISSING aluminium_conversion_output: common\scripted_effects\zz_sk_bice_resources.txt:66, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:725
+  MISSING aluminium_energy_cost: common\scripted_effects\zz_sk_bice_resources.txt:74, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:769
+  MISSING artillery_production_capacity: common\scripted_effects\zz_sk_bice_resources.txt:4703, common\scripted_effects\zz_sk_bice_resources.txt:4720
+  MISSING assembly_resilience: common\scripted_effects\zz_sk_bice_resources.txt:4605, common\scripted_effects\zz_sk_bice_resources.txt:4622, common\scripted_effects\zz_sk_bice_resources.txt:4652
+  MISSING bauxite_resource_factor: common\scripted_effects\zz_sk_bice_resources.txt:4921, common\scripted_effects\zz_sk_bice_resources.txt:4936
+  MISSING chromium_resource_factor: common\scripted_effects\zz_sk_bice_resources.txt:5038, common\scripted_effects\zz_sk_bice_resources.txt:5051
+  MISSING civilian_fuel_use: common\scripted_effects\zz_sk_bice_resources.txt:5848
+  MISSING civilian_fuel_use_factor: common\scripted_effects\zz_sk_bice_resources.txt:5851
+  MISSING coal_resource_factor: common\scripted_effects\zz_sk_bice_resources.txt:4845, common\scripted_effects\zz_sk_bice_resources.txt:4861
+  MISSING consumer_goods_expected_value: common\scripted_effects\zz_sk_bice_resources.txt:6033, common\scripted_effects\zz_sk_bice_resources.txt:6056, common\scripted_effects\zz_sk_bice_resources.txt:6078
+  MISSING conversion_bauxite_input: common\scripted_effects\zz_sk_bice_resources.txt:58, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:49, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:52
+  MISSING conversion_coal_input: common\scripted_effects\zz_sk_bice_resources.txt:30, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:250, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:253
+  MISSING conversion_fuel_coal_input: common\scripted_effects\zz_sk_bice_resources.txt:109, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:522, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:524
+  MISSING conversion_iron_input: common\scripted_effects\zz_sk_bice_resources.txt:21, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:620, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:623
+  MISSING energy_coal_factor: common\scripted_effects\zz_sk_bice_resources.txt:4236, common\scripted_effects\zz_sk_bice_resources.txt:4244, common\scripted_effects\zz_sk_bice_resources.txt:5492
+  MISSING energy_consumption_factor: common\scripted_effects\zz_sk_bice_resources.txt:153, common\scripted_effects\zz_sk_bice_resources.txt:256, common\scripted_effects\zz_sk_bice_resources.txt:5304
+  MISSING energy_fuel_factor: common\scripted_effects\zz_sk_bice_resources.txt:4326, common\scripted_effects\zz_sk_bice_resources.txt:4334, common\scripted_effects\zz_sk_bice_resources.txt:5511
+  MISSING energy_fuel_fraction_cap: common\scripted_guis\zz_sk_bice_resources_gui.txt:2297
+  MISSING energy_hydro_factor: common\scripted_effects\zz_sk_ai_energy.txt:63, common\scripted_effects\zz_sk_bice_resources.txt:4158, common\scripted_effects\zz_sk_bice_resources.txt:4186
+  MISSING energy_need_civilian_factor: common\scripted_effects\zz_sk_bice_resources.txt:154, common\scripted_effects\zz_sk_bice_resources.txt:183, common\scripted_effects\zz_sk_bice_resources.txt:257
+  MISSING energy_production_factor: common\scripted_effects\zz_sk_ai_energy.txt:43, common\scripted_effects\zz_sk_bice_resources.txt:4130, common\scripted_effects\zz_sk_bice_resources.txt:4149
+  MISSING engine_production_capacity: common\scripted_effects\zz_sk_bice_resources.txt:4748, common\scripted_effects\zz_sk_bice_resources.txt:4765
+  MISSING fuel_energy_cost: common\scripted_effects\zz_sk_bice_resources.txt:128, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:780
+  MISSING fuel_gain_factor_from_states: common\scripted_effects\zz_sk_bice_resources.txt:118, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:836, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:844
+  MISSING iron_resource_factor: common\scripted_effects\zz_sk_bice_resources.txt:4884, common\scripted_effects\zz_sk_bice_resources.txt:4899
+  MISSING local_factories: common\scripted_effects\zz_sk_bice_resources.txt:1562, common\scripted_effects\zz_sk_bice_resources.txt:1653, common\scripted_effects\zz_sk_bice_resources.txt:1912
+  MISSING local_fuel_use: common\scripted_effects\zz_sk_bice_resources.txt:5839
+  MISSING local_resources: common\scripted_effects\zz_sk_bice_resources.txt:3963, common\scripted_effects\zz_sk_bice_resources.txt:3991, common\scripted_effects\zz_sk_bice_resources.txt:4020
+  MISSING max_resource_storage_factor: common\scripted_effects\zz_sk_bice_resources.txt:5923
+  MISSING max_shipyard: common\scripted_effects\zz_sk_bice_resources.txt:5982, common\scripted_effects\zz_sk_bice_resources.txt:6006
+  MISSING min_export: common\scripted_effects\zz_sk_bice_resources.txt:2307, common\scripted_effects\zz_sk_bice_resources.txt:2353, common\scripted_effects\zz_sk_bice_resources.txt:4596
+  MISSING min_ore_export: common\scripted_effects\zz_sk_bice_resources.txt:4965, common\scripted_effects\zz_sk_bice_resources.txt:4967, common\scripted_effects\zz_sk_bice_resources.txt:4975
+  MISSING oil_resource_factor: common\scripted_effects\zz_sk_bice_resources.txt:5090, common\scripted_effects\zz_sk_bice_resources.txt:5103
+  MISSING power_plant_resilience: common\scripted_effects\zz_sk_ai_energy.txt:35, common\scripted_effects\zz_sk_ai_energy.txt:55, common\scripted_effects\zz_sk_bice_resources.txt:4123
+  MISSING refinery_resilience: common\scripted_effects\zz_sk_bice_resources.txt:2481, common\scripted_effects\zz_sk_bice_resources.txt:2494, common\scripted_effects\zz_sk_bice_resources.txt:2921
+  MISSING resources_factor: common\scripted_effects\zz_sk_bice_resources.txt:4846, common\scripted_effects\zz_sk_bice_resources.txt:4862, common\scripted_effects\zz_sk_bice_resources.txt:4885
+  MISSING rubber_conversion_output: common\scripted_effects\zz_sk_bice_resources.txt:88, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:859
+  MISSING rubber_energy_cost: common\scripted_effects\zz_sk_bice_resources.txt:96, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:791
+  MISSING rubber_resource_factor: common\scripted_effects\zz_sk_bice_resources.txt:5064, common\scripted_effects\zz_sk_bice_resources.txt:5077
+  MISSING shipyard_capital_capacity: common\scripted_effects\zz_sk_bice_resources.txt:4785, common\scripted_effects\zz_sk_bice_resources.txt:4794
+  MISSING steel_conversion_output: common\scripted_effects\zz_sk_bice_resources.txt:38, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:870
+  MISSING steel_energy_cost: common\scripted_effects\zz_sk_bice_resources.txt:46, common\scripted_localisation\zz_sk_bice_recipes_scripted_loc.txt:802
+  MISSING storage_output_factor: common\scripted_effects\zz_sk_bice_resources.txt:5742, common\scripted_effects\zz_sk_bice_resources.txt:5752, common\scripted_effects\zz_sk_bice_resources.txt:5954
+  MISSING tank_production_capacity: common\scripted_effects\zz_sk_bice_resources.txt:4658, common\scripted_effects\zz_sk_bice_resources.txt:4675
+  MISSING tungsten_resource_factor: common\scripted_effects\zz_sk_bice_resources.txt:5012, common\scripted_effects\zz_sk_bice_resources.txt:5025
+[scripted_loc] defined=5950 used-but-undefined=5
+  MISSING GetFlag: common\scripted_guis\zz_sk_bice_trade_gui.txt:29
+  MISSING GetName: common\scripted_effects\zz_sk_bice_resources.txt:2726, common\scripted_effects\zz_sk_bice_resources.txt:2734, common\scripted_effects\zz_sk_bice_resources.txt:2750
+  MISSING GetTag: common\scripted_effects\zz_sk_bice_resources.txt:2284, common\scripted_effects\zz_sk_bice_resources.txt:2292, common\scripted_effects\zz_sk_bice_resources.txt:2300
+  MISSING KI: common\scripted_guis\zz_sk_bice_resources_gui.txt:5, common\scripted_guis\zz_sk_bice_trade_gui.txt:4
+  MISSING X: common\scripted_effects\zz_sk_bice_alerts.txt:5, common\scripted_effects\zz_sk_bice_resources.txt:2816, common\scripted_effects\zz_sk_bice_resources.txt:2843
+[sprites] defined=70747 used-but-undefined=0
+[loc] own keys=395
+[loc] gui keys not in own localisation=0
+[states] declared resources=23 buildings=70
+[states] files=1126 resources-not-declared=3 buildings-not-declared=4
+  RES set_compliance in 1046 - Longyan.txt, 1066 - Quanzhou.txt, 1095 - Timbuktu.txt
+  RES set_garrison_strength in 116 - Malta.txt, 633 - Marshall Islands.txt, 634 - Solomon Islands.txt
+  RES set_resistance in 1046 - Longyan.txt, 1066 - Quanzhou.txt, 1095 - Timbuktu.txt
+  BLD defensible_coastline in 116 - Malta.txt, 118 - Gibraltar.txt, 526 - Ryukyu Islands.txt
+  BLD defensive_chokepoint in 118 - Gibraltar.txt, 526 - Ryukyu Islands.txt, 647 - Palau.txt
+  BLD favorable_approach in 526 - Ryukyu Islands.txt, 634 - Solomon Islands.txt, 638 - Guam.txt
+  BLD natural_harbor in 1124 - Isle of Man.txt, 118 - Gibraltar.txt, 178 - Canary Islands.txt
+[food] files still mentioning food=0

@@ -1,0 +1,52 @@
+# Ported from ki\events\zz_ki_bice_on_action_events.txt
+# Force-recalc events for the smelting chain (steel 444/445, aluminium 448/449).
+
+add_namespace = BI_on_action
+
+country_event = {
+	id = BI_on_action.444
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_steel = token:steel }
+		update_resource_conversion = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.445
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_aluminium = token:aluminium }
+		update_resource_conversion = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.448
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_fuel = token:fuel }
+		update_resource_conversion = yes
+	}
+}
+
+country_event = {
+	id = BI_on_action.449
+	hidden = yes 
+	
+	is_triggered_only = yes
+	
+	immediate = {
+		add_to_temp_array = { conversion_rubber = token:rubber }
+		update_resource_conversion = yes
+	}
+}

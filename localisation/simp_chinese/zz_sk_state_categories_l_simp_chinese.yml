@@ -1,0 +1,12 @@
+﻿l_simp_chinese:
+ ### Super KR - 州类别名称（原版/KR 汉化缺失的 5 个类别）###
+ small_town:0 "等级3：§Y欠发达乡村地区§!"
+ small_city:0 "等级6：§Y小型城镇地区§!"
+ small_metropolis:0 "等级9：§Y小型城市地区§!"
+ small_megalopolis:0 "等级12：§Y小型城市群地区§!"
+ berlin:0 "大都市带"
+ STATE_CATEGORY_small_town:0 "$small_town$"
+ STATE_CATEGORY_small_city:0 "$small_city$"
+ STATE_CATEGORY_small_metropolis:0 "$small_metropolis$"
+ STATE_CATEGORY_small_megalopolis:0 "$small_megalopolis$"
+ STATE_CATEGORY_berlin:0 "$berlin$"

@@ -1,0 +1,36 @@
+state = {
+	id = 533
+	name = "STATE_533"
+	manpower = 3933186
+	state_category = five
+	local_supplies = 9.0
+
+	history = {
+		owner = JAP
+		add_core_of = JAP
+
+		add_to_array = { state_victory_points = 7169 }
+		victory_points = { 7169 15 }
+
+		buildings = {
+			air_assembly = 2
+			industrial_complex = 7
+			infrastructure = 2
+			arms_factory = 2
+			dockyard = 2
+			air_base = 6
+		
+			steel_refinery = 2
+			aluminium_refinery = 2
+}
+	}
+
+	resources = {
+		coal = 5
+		iron = 230
+	}
+
+	provinces = {
+		1024 4067 4118 4122 4153 7169
+	}
+}

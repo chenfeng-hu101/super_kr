@@ -1,0 +1,310 @@
+06 移植清单：Kaiserreich 地质层（BICE 冶炼经济适配）
+==========================================================================
+
+数据源  Kaiserreich  D:\SteamLibrary\steamapps\workshop\content\394360\1521695605\history\states
+        BICE        E:\WuGuanLin\stata\mod\1851181613\history\states
+        ki(参考)    E:\WuGuanLin\stata\mod\ki\history\states
+输出    E:\WuGuanLin\stata\mod\super kr\history\states
+脚本    E:\WuGuanLin\stata\mod\super kr\docs\tools\gen_states.py
+
+一、总量
+--------------------------------------------------------------------------
+写出州文件              1126  （KR 原文件 1126 个，一一对应）
+BICE 同 id 命中         947
+无 BICE 同 id           179
+新建 resources 块       118
+清空并删除 resources 块 204   （KR 只有 steel/aluminium，BICE 无同 id 或无数值）
+新增建筑等级条目        372   （BICE 来源 367，ki 兜底 5）
+  ki 兜底明细（BICE 未给该键，改取 ki 同 id 州）：
+  72:steel_refinery=1, 85:hydro_power=1, 86:power_plant=1, 90:power_plant=1, 762:power_plant=5
+KR 已有值而跳过的键      4   （保留 KR 原值，见第三节）
+KR 侧被移除的资源条目    239   （BICE 同 id 未给出该矿，按“只用 BICE 数值”处理；明细见第六节）
+改动行数合计            2264
+每州改动行数分布        0 行 624 州 / 1-2 行 104 / 3-5 行 111 / 6-9 行 238 / 10+ 行 49；最多 13 行（47 - Central Greece.txt）
+
+资源总量（输出 vs BICE 同 id 合计）：
+  iron       输出  11866    BICE  11866    一致
+  coal       输出   6286    BICE   6286    一致
+  bauxite    输出   5196    BICE   5196    一致
+  oil        输出   2442    BICE   2442    一致
+  rubber     输出   2298    BICE   2298    一致
+  tungsten   输出   2736    BICE   2736    一致
+  chromium   输出   3080    BICE   3080    一致
+
+建筑总量（states 级，含 KR 原有 synthetic_refinery 4 处）：
+  steel_refinery               441
+  aluminium_refinery           169
+  synthetic_refinery             6
+  synthetic_rubber_refinery      2
+  power_plant                  259
+  hydro_power                  152
+
+二、无 BICE 同 id 的州（未移植任何原矿/冶炼数据）
+--------------------------------------------------------------------------
+  948, 949, 950, 951, 952, 953, 954, 955, 956, 957, 958, 959
+  960, 961, 962, 963, 964, 965, 966, 967, 968, 969, 970, 971
+  972, 973, 974, 975, 976, 977, 978, 979, 980, 981, 982, 983
+  984, 985, 986, 987, 988, 989, 990, 991, 992, 993, 994, 995
+  996, 997, 998, 999, 1000, 1001, 1002, 1003, 1004, 1005, 1006, 1007
+  1008, 1009, 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019
+  1020, 1021, 1022, 1023, 1024, 1025, 1026, 1027, 1028, 1029, 1030, 1031
+  1032, 1033, 1034, 1035, 1036, 1037, 1038, 1039, 1040, 1041, 1042, 1043
+  1044, 1045, 1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055
+  1056, 1057, 1058, 1059, 1060, 1061, 1062, 1063, 1064, 1065, 1066, 1067
+  1068, 1069, 1070, 1071, 1072, 1073, 1074, 1075, 1076, 1077, 1078, 1079
+  1080, 1081, 1082, 1083, 1084, 1085, 1086, 1087, 1088, 1089, 1090, 1091
+  1092, 1093, 1094, 1095, 1096, 1097, 1098, 1099, 1100, 1101, 1102, 1103
+  1104, 1105, 1106, 1107, 1108, 1109, 1110, 1111, 1112, 1113, 1114, 1115
+  1116, 1117, 1118, 1119, 1120, 1121, 1122, 1123, 1124, 1125, 1126
+  共 179 个（948–1126 连续），BICE 州 id 只到 947，KR 多出的这批属较新版本州表，BICE 无从对照。
+
+    948  948 - Liege.txt
+    949  949 - Maniema.txt
+    950  950 - Lourenco Marques.txt
+    951  951 - Salamanca.txt
+    952  952 - Adamawa.txt
+    953  953 - Tekeland.txt
+    954  954 - Tete.txt
+    955  955 - East Luangwa.txt
+    956  956 - Northern Zambesia.txt
+    957  957 - North Wales.txt
+    958  958 - Barotseland.txt
+    959  959 - Eastern Angola.txt
+    960  960 - Lappland.txt
+    961  961 - Chechnya.txt
+    962  962 - Maroua.txt
+    963  963 - Perak-Selangor.txt
+    964  964 - Ovambo & Omaheke.txt
+    965  965 - Dar-es-Salaam.txt
+    966  966 - Chhattisgarh.txt
+    967  967 - Adrar.txt
+    968  968 - Ifni.txt
+    969  969 - Rift Valley.txt
+    970  970 - Mombasa.txt
+    971  971 - New Cameroon.txt
+    972  972 - Aru Islands.txt
+    973  973 - Lagos.txt
+    974  974 - Lower Sangha.txt
+    975  975 - Pittsburgh.txt
+    976  976 - Kasai.txt
+    977  977 - Kivu.txt
+    978  978 - Limburg.txt
+    979  979 - Westerscheldt.txt
+    980  980 - Lille.txt
+    981  981 - Najran.txt
+    982  982 - Asir.txt
+    983  983 - Brittany.txt
+    984  984 - Pyrenees.txt
+    985  985 - Canberra.txt
+    986  986 - North Queensland.txt
+    987  987 - Kimberley.txt
+    988  988 - Pilbara.txt
+    989  989 - Chalcidice.txt
+    990  990 - Vidin.txt
+    991  991 - Summan.txt
+    992  992 - Haifa.txt
+    993  993 - Qatar.txt
+    994  994 - Jawf.txt
+    995  995 - Homs.txt
+    996  996 - Barga.txt
+    997  997 - Polesia.txt
+    998  998 - Karabagh.txt
+    999  999 - Kedah.txt
+   1000  1000 - Kars.txt
+   1001  1001 - Lazistan.txt
+   1002  1002 - Pahang.txt
+   1003  1003 - Aosta Valley.txt
+   1004  1004 - Emilia.txt
+   1005  1005 - Umbria.txt
+   1006  1006 - Novorossiysk.txt
+   1007  1007 - Nubia.txt
+   1008  1008 - Asyut.txt
+   1009  1009 - Kufra.txt
+   1010  1010 - Darfur.txt
+   1011  1011 - Nubian Desert.txt
+   1012  1012 - Huiyang.txt
+   1013  1013 - Changde.txt
+   1014  1014 - Wuhu.txt
+   1015  1015 - Ya'an.txt
+   1016  1016 - South Borneo.txt
+   1017  1017 - West Timor.txt
+   1018  1018 - Flores & Sumba.txt
+   1019  1019 - East Java.txt
+   1020  1020 - Residency of Batavia.txt
+   1021  1021 - Palembang.txt
+   1022  1022 - Sumatra's West Coast.txt
+   1023  1023 - Aceh & Tapanuli.txt
+   1024  1024 - Dhofar.txt
+   1025  1025 - Congo-Ubangi.txt
+   1026  1026 - Stanleyville.txt
+   1027  1027 - Upper Chaco.txt
+   1028  1028 - Tierra del Fuego.txt
+   1029  1029 - Santa Cruz.txt
+   1030  1030 - Western Amazonas.txt
+   1031  1031 - Northern Amazonas.txt
+   1032  1032 - Greater Unyamwezi.txt
+   1033  1033 - Eastern Amazonas.txt
+   1034  1034 - Malabar Coast.txt
+   1035  1035 - Anizzah.txt
+   1036  1036 - Bolivar.txt
+   1037  1037 - Inini.txt
+   1038  1038 - Suriname.txt
+   1039  1039 - Berbice.txt
+   1040  1040 - Acre Jungle.txt
+   1041  1041 - Iguassu.txt
+   1042  1042 - Badakhshan.txt
+   1043  1043 - Ponta Pora.txt
+   1044  1044 - Nanchang.txt
+   1045  1045 - Xining.txt
+   1046  1046 - Longyan.txt
+   1047  1047 - Xuzhou.txt
+   1048  1048 - Wuhan.txt
+   1049  1049 - Shihe.txt
+   1050  1050 - Bengbu.txt
+   1051  1051 - Anshun.txt
+   1052  1052 - Kaili.txt
+   1053  1053 - Ghegeria.txt
+   1054  1054 - Baise.txt
+   1055  1055 - Liuzhou.txt
+   1056  1056 - Beihai.txt
+   1057  1057 - Jubbulpore.txt
+   1058  1058 - Xinyang.txt
+   1059  1059 - Kaifeng.txt
+   1060  1060 - Hebi.txt
+   1061  1061 - Shimen.txt
+   1062  1062 - Baoding.txt
+   1063  1063 - Dezhou.txt
+   1064  1064 - Linyi.txt
+   1065  1065 - Weixian.txt
+   1066  1066 - Quanzhou.txt
+   1067  1067 - Jinhua.txt
+   1068  1068 - Qinhuangdao.txt
+   1069  1069 - Lishui.txt
+   1070  1070 - Basque Country.txt
+   1071  1071 - Matagalpa.txt
+   1072  1072 - Taiyuan.txt
+   1073  1073 - Tarija.txt
+   1074  1074 - Misiones.txt
+   1075  1075 - Nantong.txt
+   1076  1076 - Veria.txt
+   1077  1077 - Saint Martin.txt
+   1078  1078 - Barima.txt
+   1079  1079 - Essequibo.txt
+   1080  1080 - Abkhazia.txt
+   1081  1081 - Valladolid.txt
+   1082  1082 - Guadalajara.txt
+   1083  1083 - Kumul.txt
+   1084  1084 - Uliastai.txt
+   1085  1085 - Taklamakan Desert.txt
+   1086  1086 - Gartok.txt
+   1087  1087 - Mohilev.txt
+   1088  1088 - Chelm.txt
+   1089  1089 - Kardzhali.txt
+   1090  1090 - Pressburg.txt
+   1091  1091 - Welega.txt
+   1092  1092 - Gojjam.txt
+   1093  1093 - Wollo.txt
+   1094  1094 - Bale.txt
+   1095  1095 - Timbuktu.txt
+   1096  1096 - Yaounde.txt
+   1097  1097 - Skeleton Coast.txt
+   1098  1098 - Namaqualand.txt
+   1099  1099 - Samnam.txt
+   1100  1100 - Kwanbuk.txt
+   1101  1101 - North Kanto.txt
+   1102  1102 - South Kyushu.txt
+   1103  1103 - San'in.txt
+   1104  1104 - Hyogo.txt
+   1105  1105 - Koshinsei.txt
+   1106  1106 - North Tohoku.txt
+   1107  1107 - Karavanks.txt
+   1108  1108 - Cumbria.txt
+   1109  1109 - Herzegovina.txt
+   1110  1110 - Moroccan Frontier.txt
+   1111  1111 - Hukawng Valley.txt
+   1112  1112 - Funen.txt
+   1113  1113 - Cautin.txt
+   1114  1114 - Gobi Desert.txt
+   1115  1115 - Moron.txt
+   1116  1116 - Bayan Tumen.txt
+   1117  1117 - Kandahar.txt
+   1118  1118 - Qataghan.txt
+   1119  1119 - Trincomalee.txt
+   1120  1120 - Yinchuan.txt
+   1121  1121 - Aireshire.txt
+   1122  1122 - Wessex.txt
+   1123  1123 - West Country.txt
+   1124  1124 - Isle of Man.txt
+   1125  1125 - Slavonia.txt
+   1126  1126 - Western Panama.txt
+
+三、建筑键冲突：KR 已有该键，按规则保留 KR 值
+--------------------------------------------------------------------------
+     id  键                   KR   BICE    ki  文件
+   1121  synthetic_refinery   1      -     -  1121 - Aireshire.txt
+    195  synthetic_refinery   1      -     1  195 - Petrograd.txt
+    223  synthetic_refinery   1      -     1  223 - Tula.txt
+    260  synthetic_refinery   1      -     -  260 - Voronezh.txt
+
+四、抽样对照（8 州，改前 / 改后）
+--------------------------------------------------------------------------
+     id  州名                    阶段       铁   煤   铝土   钢厂   铝厂   水电   电厂
+      1  Corsica               改前       -   -    -    -    -    -    -
+                               改后       -   -  140    -    -    -    -
+     28  Alsace-Lorraine       改前       -   5    -    -    -    -    -
+                               改后     520  60    -    4    -    -    -
+     48  Sofia                 改前       -   1    -    -    -    -    -
+                               改后       -  10    8    4    -    -    -
+    126  Greater London        改前       -   -    -    -    -    -    -
+                               改后       -   -    -    -    -    -    8
+    219  Moscow                改前       -  16    -    -    -    -    -
+                               改后       -   -    -    2    -    -    -
+    227  Yuzivka               改前       -  54    -    -    -    -    -
+                               改后      58   -    -    4    2    -    -
+    282  Tokyo                 改前       -   -    -    -    -    -    -
+                               改后       -  30    -    2    2    6    -
+    473  British Columbia      改前       -   -    -    -    -    -    -
+                               改后       -   4    -    -    4    6    -
+
+  改前列为 KR 原有资源（煤/钢/铝，钢与铝已按规则移除）与 KR 原有冶炼/电力建筑；
+  “-”表示该州原本没有这个键（或该矿 BICE 未给出、按规则不写）。
+
+五、校验结果
+--------------------------------------------------------------------------
+括号平衡            通过
+id 与文件名一致      通过
+文件夹内无重复 id    通过
+UTF-8 无 BOM        通过
+CRLF 行尾           通过
+Tab 缩进            通过
+resources 无 steel/aluminium/food  通过
+resources 值等于 BICE  通过
+逐字段比对：除 resources 与 6 个冶炼/电力键外无改动  通过（0 州异常）
+（逐字段比对方式：两侧各自剥离 state 级 resources 块与 6 个建筑键行后，全文必须逐字节相同；共比对 1126 个州）
+
+六、KR 有、BICE 同 id 没有而被移除的资源条目
+--------------------------------------------------------------------------
+  规则：resources 只写 BICE 给出的数值，KR 的 steel/aluminium 一并移除；
+        下列条目 KR 原有数值，但 BICE 同 id 州未给出该矿，故不写入（不臆造）。
+  9(coal), 17(coal), 25(coal), 26(coal+oil), 27(oil), 28(oil), 32(coal), 39(tungsten), 42(coal), 43(coal), 44(coal), 54(coal), 55(coal), 60(chromium+coal+tungsten), 66(coal), 69(tungsten), 70(coal), 72(coal), 79(coal), 80(coal), 84(coal), 91(oil), 101(coal), 104(coal), 107(coal), 109(coal), 113(coal), 119(coal), 121(oil), 127(coal+oil), 129(coal+oil), 133(oil), 140(coal), 152(coal), 155(coal), 158(chromium+tungsten), 166(coal), 180(chromium+coal), 181(coal), 194(coal), 202(oil), 219(coal), 226(oil), 227(coal), 261(oil), 288(tungsten), 300(coal), 306(oil), 320(rubber), 327(coal), 328(coal), 333(coal), 343(coal), 344(coal), 349(oil), 356(coal), 358(oil), 362(coal), 369(oil), 372(oil), 373(coal), 376(coal), 380(coal), 381(oil), 383(coal), 388(oil), 395(oil), 396(coal+oil), 397(oil), 402(oil), 404(coal), 406(oil), 407(tungsten), 424(coal), 432(tungsten), 443(coal), 456(tungsten), 459(coal), 481(coal), 489(coal), 493(coal), 497(rubber), 502(coal), 506(coal), 507(coal), 524(oil), 526(coal), 533(coal), 534(oil+tungsten), 537(coal), 569(coal), 572(coal), 577(coal), 578(coal), 579(oil), 584(oil), 586(oil), 591(tungsten), 595(tungsten), 597(coal), 601(coal), 602(chromium+coal), 603(coal), 608(coal), 610(coal), 612(coal), 618(chromium+tungsten), 627(coal+rubber), 640(oil), 650(coal), 682(coal), 693(oil), 695(oil), 714(coal), 719(coal), 722(chromium), 728(coal), 729(tungsten), 731(coal), 744(coal), 750(rubber), 751(rubber+tungsten), 765(chromium), 774(coal+oil), 781(coal), 790(rubber), 793(coal), 799(coal+tungsten), 800(tungsten), 804(chromium+tungsten), 812(oil), 820(chromium), 822(tungsten), 824(rubber), 826(rubber), 827(chromium+rubber), 828(oil+rubber), 829(oil), 830(tungsten), 833(oil), 845(oil), 846(rubber), 848(oil+tungsten), 849(oil), 850(oil), 855(rubber), 857(coal), 867(rubber), 868(chromium+tungsten), 886(coal), 889(chromium), 893(chromium), 894(coal), 907(oil), 919(rubber), 922(rubber), 924(coal), 925(coal), 927(rubber), 929(coal+oil), 939(chromium), 946(chromium), 947(chromium), 948(coal), 957(coal), 961(oil), 963(rubber), 966(coal), 975(coal+oil), 976(coal), 978(coal), 980(coal), 1002(tungsten), 1003(coal), 1006(oil), 1012(tungsten), 1013(tungsten), 1016(coal+oil+rubber), 1019(rubber), 1021(coal+rubber), 1022(rubber), 1023(oil+rubber), 1025(rubber), 1027(oil), 1029(coal), 1044(coal+tungsten), 1046(coal+tungsten), 1048(coal), 1051(chromium+tungsten), 1052(tungsten), 1059(coal), 1060(coal), 1061(coal), 1062(coal), 1064(coal), 1065(coal), 1067(coal), 1072(coal+tungsten), 1073(oil), 1081(coal), 1088(coal), 1089(coal), 1100(coal), 1102(chromium), 1106(coal+oil), 1110(coal), 1118(coal), 1119(rubber)
+
+七、⚠ id 对齐质量说明（重要，影响数据可信度）
+--------------------------------------------------------------------------
+  本移植按需求以“同 id”把 BICE 州的数据搬到 KR 州上。实测 KR 的 state id 是
+  Kaiserreich 自己的编号（对照 mod\ki 可证：ki 的 2 - Latium.txt 与 KR 同 id 同名），
+  与 BICE 所用的原版编号只是部分重合，因此部分州拿到的是“别处”的储量。
+
+  BICE 同 id 州 947 个，按省份集合重合度分档：
+    省份完全相同        183
+    重合度 ≥0.8         343
+    重合度 0.5–0.8      100
+    重合度 0.2–0.5      35
+    重合度 <0.2（基本无关） 286
+
+  若改为“按省份重叠取最匹配的 BICE 州”，1126 个 KR 州里只有 625 个仍会指向同 id 州；
+  另有 14 个 KR 州与任何 BICE 州都无公共省份；且会出现 203 个 BICE 州同时供给多个 KR 州（最多 1 供 12）。
+  原因是 KR 把原版大州拆得更细（1126 州 vs BICE 947 州），拆分则储量必然重复计算，
+  与“总量必须等于 BICE”的验收条件冲突。故本次仍按同 id 交付，此节仅作数据风险披露。
+
+附：BICE 侧其余建筑键（工业/军工等）不在移植范围，未写入；food 一律不移植。
+

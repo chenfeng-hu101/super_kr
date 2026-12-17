@@ -1,0 +1,116 @@
+# Super KR - trade tab menu (scripted GUI) that hosts the resource strip and the refinery page.
+# Copied verbatim from ki/common/scripted_guis/BI_tab_view.txt lines 400-534
+#   (BI_trade_view_menu only; its 32 sibling windows were not ported).
+# The [KI-SPY] debug log lines and every grain-resource property were removed.
+# window_name matches trade_view_menu_container in interface/zz_sk_bice_economy.gui.
+scripted_gui = {
+BI_trade_view_menu = {
+		context_type = player_context
+		
+		window_name = "trade_view_menu_container"
+		parent_window_token = trade_tab
+		
+		dynamic_lists = {
+			resource_list = {   
+				array = global.resources
+		  		change_scope = yes
+				entry_container = "global_resource_entry"
+			}
+			trade_bonus_list = {   
+				array = trade_bonus
+		  		change_scope = yes
+				entry_container = "trade_bonus_entry"
+			}
+		}   
+		
+		properties = {
+			open_overview = { frame = open_overview }
+			flag = { image = [This.GetFlag] }
+			trade_bonus_toggle_subject = { frame = subject_frame }
+		}
+
+		effects = {
+			open_overview_click = {
+				set_variable = { ui_refinery_overlay = global.num_days }
+			}
+			
+			law_click = {
+				meta_effect = {
+					text = {
+						show_ideas_tooltip = [X]
+					}
+					X = "[?sublaw@token:trade_laws.GetTokenKey]"
+				}
+			}
+			
+			local_resources_icon_click = {
+				MTT_get_resource_efficiency_modifiers = yes
+			}
+			trade_bonus_toggle_subject_click = {
+				
+				if = {
+					limit = {
+						has_country_flag = ui_hide_subject_trade
+					}
+					clr_country_flag = ui_hide_subject_trade
+				}
+				else = {
+					set_country_flag = ui_hide_subject_trade
+				}
+			}
+			target_flag_frame_click = {
+				ROOT = {
+					meta_effect = {
+						text = {
+							goto_state = [X]
+						}
+						X = "[?Prev.capital.GetID]"
+					}
+				}
+			}
+		}
+		
+		triggers = {
+			trade_bonus_toggle_subject_click_enabled = {
+				
+				if = {
+					limit = {
+						has_country_flag = ui_hide_subject_trade
+					}
+					set_temp_variable = { subject_frame = 2 }
+				}
+				else = { set_temp_variable = { subject_frame = 1 } }
+			}
+			
+			trade_bonus_subject_icon_visible = {
+				num_subjects > 0
+			}
+			trade_bonus_toggle_subject_visible = {
+				display_targeted_trade_cost = yes
+				num_subjects > 0
+			}
+			autonomy_icon_visible = {
+				is_subject_of = ROOT
+				NOT = { check_variable = { trade_bonus_token^i = token:diplo_trade_bonus } }
+			}
+			idea_icon_visible = {
+				NOT = { is_subject_of = ROOT }
+				NOT = { check_variable = { trade_bonus_token^i = token:diplo_trade_bonus } }
+			}
+			favour_icon_visible = {
+				check_variable = { trade_bonus_token^i = token:diplo_trade_bonus }
+			}
+			
+			open_overview_click_enabled = {
+				set_temp_variable = { open_overview = 1 }
+			}
+			
+			glow_visible = {
+				check_variable = { ui_refinery_alert > 0 }
+			}
+			glowidea_visible = {
+				check_variable = { ui_refinery_alert > 0 }
+			}
+		}
+	}
+}

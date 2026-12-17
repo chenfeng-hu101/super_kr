@@ -1,0 +1,27 @@
+state = {
+	id = 39
+	name = "STATE_39"
+	manpower = 462243
+	state_category = two
+
+	resources = {
+		tungsten = 6
+		iron = 25
+	}
+
+	history = {
+		owner = AUS
+		add_core_of = AUS
+		add_to_array = { state_victory_points = 6675 }
+		victory_points = { 6675 1 }
+
+		buildings = {
+			industrial_complex = 5
+			infrastructure = 2
+		}
+	}
+
+	provinces = {
+		656 6675 9630 11615
+	}
+}

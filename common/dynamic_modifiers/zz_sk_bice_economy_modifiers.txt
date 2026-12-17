@@ -1,0 +1,62 @@
+# Ported from ki\common\dynamic_modifiers\zz_ki_bice_dynamic_modifiers.txt
+# Entries the ported script applies or removes. Food entries were dropped.
+
+resource_production = {
+	#icon = "GFX_idea_unknown"
+	country_resource_coal = resource_production@coal
+	country_resource_iron = resource_production@iron
+	country_resource_bauxite = resource_production@bauxite
+	country_resource_tungsten = resource_production@tungsten
+	country_resource_chromium = resource_production@chromium
+	country_resource_rubber = resource_production@rubber
+	country_resource_oil = resource_production@oil
+}
+
+steel_alloy = {
+	#icon = "GFX_idea_unknown"
+	country_resource_steel = extra_output_from_alloy
+}
+
+export_offset = {
+	#icon = "GFX_idea_unknown"
+	country_resource_cost_coal = export_offset@coal
+	country_resource_cost_iron = export_offset@iron
+	country_resource_cost_bauxite = export_offset@bauxite
+}
+
+storage = {
+	#icon = "GFX_idea_unknown"
+	country_resource_coal = storage_output@coal
+	country_resource_iron = storage_output@iron
+	country_resource_bauxite = storage_output@bauxite
+	country_resource_aluminium = storage_output@aluminium
+	country_resource_steel = storage_output@steel
+	country_resource_tungsten = storage_output@tungsten
+	country_resource_chromium = storage_output@chromium
+	country_resource_rubber = storage_output@rubber
+}
+
+assembly_production = {
+	#icon = "GFX_idea_unknown"
+	country_resource_cost_air_production = assembly_production@air_production
+	country_resource_cost_tank_production = assembly_production@tank_production
+	country_resource_cost_artillery_production = assembly_production@artillery_production
+	country_resource_cost_engine_production = assembly_production@engine_production
+	country_resource_cost_shipyard_capital = assembly_production@shipyard_capital
+}
+
+# 燃油短缺惩罚，移植自 ki\common\dynamic_modifiers\zz_ki_bice_dynamic_modifiers.txt:82-90。
+# 修正值取自 lofu_* 变量，由 zz_sk_update_lack_of_fuel 每天按短缺程度写入
+# （级别效果在 zz_sk_bice_resources.txt:5162-5232）。ki 原文没有 enable 条件，
+# 这里按本子模组规范补一条恒真的 enable，不改变行为。
+lack_of_fuel = {
+	#icon = "GFX_idea_unknown"
+	enable = {
+		always = yes
+	}
+	stability_weekly = lofu_stab
+	ruling_party_drift = lofu_drift
+	industrial_capacity_factory_factor = lofu_prod
+	industrial_capacity_dockyard_factor = lofu_prodn
+	production_speed_buildings_factor = lofu_construction
+}

@@ -1,0 +1,4 @@
+﻿l_simp_chinese:
+ LACK_OF_FUEL_DELAYED:0 "燃油储备至少要有 §Y90§! 天的 §Y民用燃油消耗量§!（§Y[?fuel_min|0]K§!），否则 §Y燃油短缺§! 惩罚会随着短缺的严重程度逐步加重。"
+ alert_fuel_deficit:0 "§Y燃油短缺（民用）§!"
+ alert_fuel_deficit_desc:0 "\n§Y目前燃油短缺造成的惩罚：§!"

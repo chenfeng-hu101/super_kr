@@ -1,0 +1,128 @@
+# 黑冰（BICE）燃油短缺链。
+# 逐字移植自 ki\common\scripted_effects\pulse_effect.txt:5-122（函数名 update_lack_of_fuel），
+# 只改前缀：本子模组加 zz_sk_，避免与 ki / 黑冰本体的同名效果互相覆盖。
+# 数值、阈值、增长/衰减步长、级别划分全部保持原样，没有做任何简化。
+# 依赖（均已存在于本子模组）：
+#   civilian_fuel_use  —— update_state_mechanics -> adjust_civilian_fuel_use 每日重算
+#   ui_lack_of_fuel / lack_of_fuel_1/2/3 —— zz_sk_bice_resources.txt:5162-5232
+#   fuel_k / max_fuel_k —— 引擎提供的国家数值（单位：千），不是脚本变量，无需初始化
+# 调用点：on_daily 玩家分支，必须排在 update_state_mechanics 之后（civilian_fuel_use 当日已刷新）。
+
+zz_sk_update_lack_of_fuel = {
+
+	set_variable = {
+		fuel_min = {
+			value = civilian_fuel_use
+			multiply = 24
+			multiply = 90
+			divide = 1000
+			clamp = { min = 0 max = max_fuel_k }
+		}
+	}
+
+	if = {
+		limit = {
+			OR = {
+				check_variable = { fuel_min > fuel_k }
+				check_variable = { lack_of_fuel > 0 }
+			}
+		}
+
+		if = {
+			limit = {
+				NOT = { is_in_array = { alerts = token:alert_fuel_deficit } }
+			}
+			add_to_array = { alerts = token:alert_fuel_deficit }
+			add_to_array = { alerts_sender = THIS }
+		}
+
+		set_temp_variable = { t = fuel_k }
+		divide_temp_variable = { t = fuel_min }
+
+		set_variable = { lack_of_fuel_target = 1 }
+		subtract_from_variable = { lack_of_fuel_target = t }
+		clamp_variable = { var = lack_of_fuel_target min = 0 }
+
+		if = { #growth
+			limit = {
+				check_variable = { lack_of_fuel_target > lack_of_fuel }
+			}
+
+			set_temp_variable = { growth = 0.01 }
+
+			add_to_variable = { lack_of_fuel = growth }
+			clamp_variable = { var = lack_of_fuel max = lack_of_fuel_target }
+		}
+		else = { #decay
+			limit = {
+				check_variable = { lack_of_fuel_target < lack_of_fuel }
+			}
+			set_temp_variable = { decay = 0.02 }
+
+			subtract_from_variable = { lack_of_fuel = decay }
+			clamp_variable = { var = lack_of_fuel min = lack_of_fuel_target }
+		}
+
+		clamp_variable = { var = lack_of_fuel min = 0 max = 1 }
+
+		#################################
+		# update modifiers
+
+		if = { limit = { NOT = { has_dynamic_modifier = { modifier = lack_of_fuel } } }
+			add_dynamic_modifier = { modifier = lack_of_fuel }
+		}
+
+		if = {
+			limit = {
+				check_variable = { lack_of_fuel < 0.333 }
+			}
+
+			set_temp_variable = { scale = lack_of_fuel }
+			divide_temp_variable = { scale = 0.333 }
+
+			lack_of_fuel_1 = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { lack_of_fuel > 0.666 }
+			}
+
+			set_temp_variable = { scale = lack_of_fuel }
+			subtract_from_temp_variable = { scale = 0.666 }
+			divide_temp_variable = { scale = 0.333 }
+
+			lack_of_fuel_3 = yes
+		}
+		else = {
+			set_temp_variable = { scale = lack_of_fuel }
+			subtract_from_temp_variable = { scale = 0.333 }
+			divide_temp_variable = { scale = 0.333 }
+
+			lack_of_fuel_2 = yes
+		}
+	}
+	else_if = {
+		limit = {
+			has_dynamic_modifier = { modifier = lack_of_fuel }
+		}
+		remove_dynamic_modifier = { modifier = lack_of_fuel }
+		clear_variable = lofu_stab
+		clear_variable = lofu_drift
+		clear_variable = lofu_prod
+		clear_variable = lofu_prodn
+		for_each_loop = {
+			array = alerts
+			value = alert_v
+			index = alert_i
+
+			if = {
+				limit = {
+					check_variable = { alert_v = token:alert_fuel_deficit }
+				}
+				remove_from_array = { array = alerts_sender index = alert_i }
+			}
+		}
+		remove_from_array = { alerts = token:alert_fuel_deficit }
+
+	}
+}

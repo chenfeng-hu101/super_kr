@@ -1,0 +1,139 @@
+# Super KR AI construction strategies:
+# 1. Baseline ai_construction enables vanilla AI construction for landed states.
+# 2. Standalone Stage 1/2/3 strategies steer civ/mil ratios only when KRAI is NOT loaded.
+# 3. Factory cap brake (-5000 on industrial_complex, arms_factory, dockyard) applies in both
+#    standalone and KRAI modes once an AI country hits its cap (<=600).
+
+ai_construction = {
+	enable = {
+		num_of_controlled_states > 0
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = infrastructure
+		value = 1
+	}
+}
+
+# Stage 1 (standalone): pre-war buildup (civ 60% / mil 20% of total, 3:1 engine bias)
+zz_sk_ai_stage_1_civ_focus = {
+	enable = {
+		is_ai = yes
+		NOT = { has_global_flag = zz_sk_krai_active }
+		NOT = { has_country_flag = zz_sk_ai_at_factory_cap }
+		zz_sk_ai_is_stage_1 = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = -50
+	}
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 120
+	}
+}
+
+# Stage 2 (standalone): rearmament / war (mil 60% / civ 15% of total, 4:1 engine bias)
+zz_sk_ai_stage_2_mil_expansion = {
+	enable = {
+		is_ai = yes
+		NOT = { has_global_flag = zz_sk_krai_active }
+		NOT = { has_country_flag = zz_sk_ai_at_factory_cap }
+		zz_sk_ai_is_stage_2 = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = 60
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 220
+	}
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = 30
+	}
+}
+
+# Stage 3 (standalone): saturated war economy (mil 80%, stop new civs, 5% infra/ports/radar)
+zz_sk_ai_stage_3_saturation = {
+	enable = {
+		is_ai = yes
+		NOT = { has_global_flag = zz_sk_krai_active }
+		NOT = { has_country_flag = zz_sk_ai_at_factory_cap }
+		zz_sk_ai_is_stage_3 = yes
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = added_military_to_civilian_factory_ratio
+		value = 120
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = 400
+	}
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = -500
+	}
+	ai_strategy = {
+		type = building_target
+		id = infrastructure
+		value = 5
+	}
+	ai_strategy = {
+		type = building_target
+		id = naval_base
+		value = 3
+	}
+	ai_strategy = {
+		type = building_target
+		id = radar_station
+		value = 3
+	}
+}
+
+# Active in both standalone and KRAI modes once an AI reaches its cap (<= 600).
+# Strong negative building_target and dockyard ratio prevent AI tug-of-war with weekly trims.
+zz_sk_ai_factory_cap_brake = {
+	enable = {
+		is_ai = yes
+		OR = {
+			has_country_flag = zz_sk_ai_at_factory_cap
+			num_of_factories > 599
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = building_target
+		id = industrial_complex
+		value = -5000
+	}
+	ai_strategy = {
+		type = building_target
+		id = arms_factory
+		value = -5000
+	}
+	ai_strategy = {
+		type = building_target
+		id = dockyard
+		value = -5000
+	}
+	ai_strategy = {
+		type = dockyard_to_military_factory_ratio
+		value = -5000
+	}
+}

@@ -1,0 +1,3285 @@
+{
+  "common/units/equipment/amphibious_mechanized.txt": {
+    "amphibious_mechanized_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "rubber": 1,
+        "steel": 2,
+        "tank_production": 2
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 2
+      }
+    },
+    "amphibious_mechanized_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "rubber": 1,
+        "steel": 3,
+        "tank_production": 2
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 2
+      }
+    }
+  },
+  "common/units/equipment/anti_air.txt": {
+    "anti_air_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 1,
+        "steel": 2
+      },
+      "pseudo": {
+        "artillery_production": 1
+      }
+    },
+    "anti_air_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "anti_air_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 3
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    }
+  },
+  "common/units/equipment/anti_tank.txt": {
+    "anti_tank_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 1,
+        "steel": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 1
+      }
+    },
+    "anti_tank_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "chromium": 1,
+        "steel": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "anti_tank_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "chromium": 1,
+        "steel": 3,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    }
+  },
+  "common/units/equipment/armored_car.txt": {
+    "armored_car_at_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "steel": 2,
+        "tank_production": 1,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 1
+      }
+    },
+    "armored_car_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "steel": 2,
+        "tank_production": 1
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 1
+      }
+    },
+    "armored_car_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "steel": 2,
+        "tank_production": 1,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 1
+      }
+    },
+    "gw_armored_car_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "steel": 2,
+        "tank_production": 1
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 1
+      }
+    }
+  },
+  "common/units/equipment/artillery.txt": {
+    "artillery_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 2,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "artillery_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 2,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "artillery_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 3,
+        "steel": 3,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 3
+      }
+    },
+    "motorized_rocket_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "rubber": 1,
+        "steel": 1,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "rocket_artillery_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 1,
+        "steel": 1,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 1
+      }
+    },
+    "rocket_artillery_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 1,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "self_propelled_super_heavy_artillery_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 6,
+        "chromium": 1,
+        "steel": 4,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "artillery_production": 6
+      }
+    },
+    "super_heavy_artillery_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "artillery_production": 4,
+        "steel": 4,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 4
+      }
+    }
+  },
+  "common/units/equipment/mechanized.txt": {
+    "mechanized_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "rubber": 1,
+        "steel": 2,
+        "tank_production": 1
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 1
+      }
+    },
+    "mechanized_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "rubber": 1,
+        "steel": 3,
+        "tank_production": 1
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 1
+      }
+    },
+    "mechanized_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "rubber": 1,
+        "steel": 4,
+        "tank_production": 1
+      },
+      "pseudo": {
+        "engine_production": 2,
+        "tank_production": 1
+      }
+    }
+  },
+  "common/units/equipment/modules/00_plane_modules.txt": {
+    "air_air_radar_1": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "air_air_radar_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 3
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "air_ground_radar_1": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "air_ground_radar_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "aircraft_cannon_1_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "aircraft_cannon_1_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "aircraft_cannon_2_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "aircraft_cannon_2_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 3
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "airdropped_mines": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "armor_piercing_bomb_locks": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "armor_plate_large": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "armor_plate_medium": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "armor_plate_small": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "bomb_locks": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "bomb_sights_1": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "bomb_sights_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "cannon_defense_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "cannon_defense_turret_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 3
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "demining_coil": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "dive_brakes_small": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "drop_tanks": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "earthshaker_bomb_release": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 4
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "engine_1_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "engine_1_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 3
+      },
+      "pseudo": {
+        "engine_production": 3
+      }
+    },
+    "engine_1_3x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 5
+      },
+      "pseudo": {
+        "engine_production": 5
+      }
+    },
+    "engine_1_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 6
+      },
+      "pseudo": {
+        "engine_production": 6
+      }
+    },
+    "engine_1_6x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 9
+      },
+      "pseudo": {
+        "engine_production": 9
+      }
+    },
+    "engine_2_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "engine_2_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 4
+      },
+      "pseudo": {
+        "engine_production": 4
+      }
+    },
+    "engine_2_3x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 6
+      },
+      "pseudo": {
+        "engine_production": 6
+      }
+    },
+    "engine_2_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 7
+      },
+      "pseudo": {
+        "engine_production": 7
+      }
+    },
+    "engine_2_6x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 10
+      },
+      "pseudo": {
+        "engine_production": 10
+      }
+    },
+    "engine_3_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "engine_3_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 4
+      },
+      "pseudo": {
+        "engine_production": 4
+      }
+    },
+    "engine_3_3x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 6
+      },
+      "pseudo": {
+        "engine_production": 6
+      }
+    },
+    "engine_3_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 8
+      },
+      "pseudo": {
+        "engine_production": 8
+      }
+    },
+    "engine_3_6x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 12
+      },
+      "pseudo": {
+        "engine_production": 12
+      }
+    },
+    "engine_4_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 3
+      },
+      "pseudo": {
+        "engine_production": 3
+      }
+    },
+    "engine_4_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 5
+      },
+      "pseudo": {
+        "engine_production": 5
+      }
+    },
+    "engine_4_3x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 7
+      },
+      "pseudo": {
+        "engine_production": 7
+      }
+    },
+    "engine_4_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 9
+      },
+      "pseudo": {
+        "engine_production": 9
+      }
+    },
+    "engine_4_6x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 14
+      },
+      "pseudo": {
+        "engine_production": 14
+      }
+    },
+    "fixed_explosive_charge": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "floats": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "flying_boat_large": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "flying_boat_medium": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "fuel_tanks_large": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "fuel_tanks_medium": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "fuel_tanks_small": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "guided_anti_ship_missile": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 6
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "heavy_bomb_locks": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "heavy_mg_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "heavy_mg_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "hmg_defense_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "hmg_defense_turret_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "improved_rocket_propelled_bombs": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 6
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "jet_engine_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 1,
+        "engine_production": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "jet_engine_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 1,
+        "engine_production": 4
+      },
+      "pseudo": {
+        "engine_production": 4
+      }
+    },
+    "jet_engine_3x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 2,
+        "engine_production": 6
+      },
+      "pseudo": {
+        "engine_production": 6
+      }
+    },
+    "jet_engine_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 2,
+        "engine_production": 7
+      },
+      "pseudo": {
+        "engine_production": 7
+      }
+    },
+    "jet_engine_6x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 3,
+        "engine_production": 13
+      },
+      "pseudo": {
+        "engine_production": 13
+      }
+    },
+    "jet_engine_axial_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 1,
+        "engine_production": 3
+      },
+      "pseudo": {
+        "engine_production": 3
+      }
+    },
+    "jet_engine_axial_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 2,
+        "engine_production": 5
+      },
+      "pseudo": {
+        "engine_production": 5
+      }
+    },
+    "jet_engine_axial_3x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 2,
+        "engine_production": 8
+      },
+      "pseudo": {
+        "engine_production": 8
+      }
+    },
+    "jet_engine_axial_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 3,
+        "engine_production": 10
+      },
+      "pseudo": {
+        "engine_production": 10
+      }
+    },
+    "jet_engine_axial_6x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 4,
+        "engine_production": 15
+      },
+      "pseudo": {
+        "engine_production": 15
+      }
+    },
+    "large_aircraft_cannon_1x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "large_aircraft_cannon_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 3
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "large_bomb_bay": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 4
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "light_mg_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "light_mg_4x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "lmg_defense_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "lmg_defense_turret_2x": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "medium_bomb_bay": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 3
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "non_strategic_materials_large": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1,
+        "aluminium": "-3"
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "non_strategic_materials_medium": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1,
+        "aluminium": "-2"
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "non_strategic_materials_small": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1,
+        "aluminium": "-2"
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "recon_camera": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "rocket_engine_1": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "rocket_engine_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "rocket_engine_3": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "rocket_propelled_bombs": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 5
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "rocket_rails": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "self_sealing_fuel_tanks_large": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "self_sealing_fuel_tanks_medium": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "self_sealing_fuel_tanks_small": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 1,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 1
+      }
+    },
+    "small_bomb_bay": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "tank_buster_1": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "tank_buster_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 3
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "torpedo_mounting": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "torpedo_mounting_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "torpedo_mounting_3": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "air_production": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    }
+  },
+  "common/units/equipment/modules/00_tank_modules.txt": {
+    "NOR_rikstanken_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "NOR_tank_rikstanken_armor": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "additional_machine_guns": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "advanced_flamethrower": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "amphibious_drive": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "armor_skirts": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "auto_loader": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "dozer_blade": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "easy_maintenance": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "expanded_fuel_tank": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "extra_ammo_storage": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "flamethrower": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "secondary_turret_hmg": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "secondary_turret_small_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "sloped_armor": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "smoke_launchers": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "squeezebore_adaptor": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "stabilizer": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_anti_air_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 1
+      },
+      "pseudo": {
+        "artillery_production": 1
+      }
+    },
+    "tank_anti_air_cannon_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 2,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_anti_air_cannon_3": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 3,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_auto_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 1
+      },
+      "pseudo": {
+        "artillery_production": 1
+      }
+    },
+    "tank_auto_cannon_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 1
+      },
+      "pseudo": {
+        "artillery_production": 1
+      }
+    },
+    "tank_bogie_suspension": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_cast_armor": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_christie_suspension": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_close_support_gun": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_diesel_engine": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 1
+      },
+      "pseudo": {
+        "engine_production": 1
+      }
+    },
+    "tank_gas_turbine_engine": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 3
+      },
+      "pseudo": {
+        "engine_production": 3
+      }
+    },
+    "tank_gasoline_engine": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 1
+      },
+      "pseudo": {
+        "engine_production": 1
+      }
+    },
+    "tank_half_track_suspension": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_heavy_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 3,
+        "chromium": 1,
+        "steel": 2,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 3
+      }
+    },
+    "tank_heavy_cannon_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 3,
+        "chromium": 1,
+        "steel": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 3
+      }
+    },
+    "tank_heavy_cannon_3": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 3,
+        "chromium": 1,
+        "steel": 3,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "artillery_production": 3
+      }
+    },
+    "tank_heavy_fixed_superstructure_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 2
+      },
+      "pseudo": {
+        "tank_production": 2
+      }
+    },
+    "tank_heavy_howitzer": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 3,
+        "chromium": 1,
+        "steel": 3,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 3
+      }
+    },
+    "tank_heavy_machine_gun": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_heavy_three_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 2
+      },
+      "pseudo": {
+        "tank_production": 2
+      }
+    },
+    "tank_heavy_two_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 2
+      },
+      "pseudo": {
+        "tank_production": 2
+      }
+    },
+    "tank_high_velocity_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_high_velocity_cannon_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "chromium": 1,
+        "steel": 2,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_high_velocity_cannon_3": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 3,
+        "chromium": 1,
+        "steel": 3,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 3
+      }
+    },
+    "tank_interleaved_suspension": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_light_fixed_superstructure_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_light_one_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_light_three_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_light_two_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_medium_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 1,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_medium_cannon_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "chromium": 1,
+        "steel": 2,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_medium_fixed_superstructure_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_medium_howitzer": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 2,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_medium_howitzer_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "chromium": 1,
+        "steel": 3,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_medium_one_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_medium_three_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_medium_two_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_modern_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 3
+      },
+      "pseudo": {
+        "tank_production": 3
+      }
+    },
+    "tank_petrol_electric_engine": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "engine_production": 2
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "tank_riveted_armor": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_rocket_launcher": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 1,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_rocket_launcher_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2,
+        "steel": 1,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_small_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 1
+      },
+      "pseudo": {
+        "artillery_production": 1
+      }
+    },
+    "tank_small_cannon_2": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 2
+      },
+      "pseudo": {
+        "artillery_production": 2
+      }
+    },
+    "tank_super_heavy_cannon": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "artillery_production": 5,
+        "chromium": 2,
+        "tungsten": 5
+      },
+      "pseudo": {
+        "artillery_production": 5
+      }
+    },
+    "tank_super_heavy_four_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 5
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "tank_super_heavy_three_man_tank_turret": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "tank_torsion_bar_suspension": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_welded_armor": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "chromium": 1,
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "tank_wheeled_suspension": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    },
+    "wet_ammo_storage": {
+      "block": "build_cost_resources",
+      "full_fallback": {
+        "tank_production": 1
+      },
+      "pseudo": {
+        "tank_production": 1
+      }
+    }
+  },
+  "common/units/equipment/motorized.txt": {
+    "motorized_equipment_0": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 1,
+        "rubber": 1,
+        "steel": 1
+      },
+      "pseudo": {
+        "engine_production": 1
+      }
+    },
+    "motorized_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 1,
+        "rubber": 1,
+        "steel": 1
+      },
+      "pseudo": {
+        "engine_production": 1
+      }
+    }
+  },
+  "common/units/equipment/plane_airframes.txt": {
+    "cv_small_plane_airframe_0": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 2,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "cv_small_plane_airframe_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "cv_small_plane_airframe_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "cv_small_plane_airframe_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "cv_small_plane_airframe_4": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "large_plane_airframe_0": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 2,
+        "aluminium": 3,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "large_plane_airframe_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 3,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "large_plane_airframe_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 4,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    },
+    "large_plane_airframe_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 8,
+        "aluminium": 5,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 8
+      }
+    },
+    "large_plane_airframe_4": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 9,
+        "aluminium": 6,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 9
+      }
+    },
+    "medium_plane_airframe_0": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 2,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "medium_plane_airframe_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "medium_plane_airframe_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "medium_plane_airframe_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 5,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "medium_plane_airframe_4": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 5,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    },
+    "small_plane_airframe_0": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 2,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "small_plane_airframe_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "small_plane_airframe_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "small_plane_airframe_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "small_plane_airframe_4": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "small_plane_airframe_5": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 4,
+        "chromium": 4
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    }
+  },
+  "common/units/equipment/quad_engine_airframe.txt": {
+    "transport_plane_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 3,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "transport_plane_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "transport_plane_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    }
+  },
+  "common/units/equipment/tank_chassis.txt": {
+    "amphibious_tank_chassis_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "heavy_tank_chassis_0": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 2
+      },
+      "pseudo": {
+        "tank_production": 2
+      }
+    },
+    "heavy_tank_chassis_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 6
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "heavy_tank_chassis_2": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 1,
+        "steel": 1,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "heavy_tank_chassis_3": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 1,
+        "steel": 2,
+        "tank_production": 8
+      },
+      "pseudo": {
+        "tank_production": 8
+      }
+    },
+    "land_cruiser_chassis_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 8,
+        "tank_production": 12
+      },
+      "pseudo": {
+        "tank_production": 12
+      }
+    },
+    "light_tank_chassis_0": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 2
+      },
+      "pseudo": {
+        "tank_production": 2
+      }
+    },
+    "light_tank_chassis_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 3
+      },
+      "pseudo": {
+        "tank_production": 3
+      }
+    },
+    "light_tank_chassis_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "light_tank_chassis_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 5
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "medium_tank_chassis_0": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 2
+      },
+      "pseudo": {
+        "tank_production": 2
+      }
+    },
+    "medium_tank_chassis_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "medium_tank_chassis_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 1,
+        "tank_production": 5
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "medium_tank_chassis_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 6
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "modern_tank_chassis_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 1,
+        "steel": 2,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "super_heavy_tank_chassis_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 2,
+        "steel": 3,
+        "tank_production": 9
+      },
+      "pseudo": {
+        "tank_production": 9
+      }
+    }
+  },
+  "common/units/equipment/trains.txt": {
+    "train_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 3,
+        "steel": 1
+      },
+      "pseudo": {
+        "engine_production": 3
+      }
+    },
+    "train_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 2,
+        "steel": 1
+      },
+      "pseudo": {
+        "engine_production": 2
+      }
+    },
+    "train_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "engine_production": 3,
+        "steel": 2
+      },
+      "pseudo": {
+        "engine_production": 3
+      }
+    }
+  },
+  "common/units/equipment/x_plane_airframes.txt": {
+    "CAS_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "CAS_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "CAS_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "cv_CAS_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "cv_CAS_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "cv_CAS_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "cv_fighter_equipment_0": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 2,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "cv_fighter_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "cv_fighter_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "cv_fighter_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "cv_nav_bomber_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "cv_nav_bomber_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "cv_nav_bomber_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "fighter_equipment_0": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 2,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "fighter_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "fighter_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "fighter_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "heavy_fighter_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "heavy_fighter_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "heavy_fighter_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "jet_fighter_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 2,
+        "rubber": 1,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "jet_fighter_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 3,
+        "rubber": 1,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    },
+    "jet_strat_bomber_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 9,
+        "aluminium": 3,
+        "rubber": 1,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "air_production": 9
+      }
+    },
+    "jet_tac_bomber_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 2,
+        "rubber": 1,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    },
+    "jet_tac_bomber_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 3,
+        "rubber": 1,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    },
+    "nav_bomber_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 3,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 3
+      }
+    },
+    "nav_bomber_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "nav_bomber_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "rocket_interceptor_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "rocket_interceptor_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 3,
+        "rubber": 1,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "rocket_interceptor_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 3,
+        "rubber": 1,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "rocket_suicide_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 2,
+        "rubber": 1,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "scout_plane_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "scout_plane_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "strat_bomber_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 3,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    },
+    "strat_bomber_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 4,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    },
+    "strat_bomber_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 8,
+        "aluminium": 5,
+        "rubber": 2
+      },
+      "pseudo": {
+        "air_production": 8
+      }
+    },
+    "supersonic_fighter_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 7,
+        "aluminium": 4,
+        "chromium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 7
+      }
+    },
+    "tac_bomber_equipment_0": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 2,
+        "aluminium": 2,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 2
+      }
+    },
+    "tac_bomber_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 4,
+        "aluminium": 3,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 4
+      }
+    },
+    "tac_bomber_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 5,
+        "aluminium": 4,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 5
+      }
+    },
+    "tac_bomber_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "air_production": 6,
+        "aluminium": 5,
+        "rubber": 1
+      },
+      "pseudo": {
+        "air_production": 6
+      }
+    }
+  },
+  "common/units/equipment/x_tank_chassis.txt": {
+    "amphibious_tank_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "amphibious_tank_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 4,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "gw_tank_equipment": {
+      "block": "resources",
+      "full_fallback": {
+        "tank_production": 2
+      },
+      "pseudo": {
+        "tank_production": 2
+      }
+    },
+    "heavy_tank_aa_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 3,
+        "tank_production": 6
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "heavy_tank_aa_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 3,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "heavy_tank_aa_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 4,
+        "tank_production": 8
+      },
+      "pseudo": {
+        "tank_production": 8
+      }
+    },
+    "heavy_tank_artillery_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 3,
+        "tank_production": 6
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "heavy_tank_artillery_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 4,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "heavy_tank_artillery_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 5,
+        "tank_production": 8
+      },
+      "pseudo": {
+        "tank_production": 8
+      }
+    },
+    "heavy_tank_destroyer_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 3,
+        "tank_production": 6
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "heavy_tank_destroyer_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 4,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "heavy_tank_destroyer_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 4,
+        "tank_production": 8
+      },
+      "pseudo": {
+        "tank_production": 8
+      }
+    },
+    "heavy_tank_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 3,
+        "tank_production": 6
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "heavy_tank_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 3,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "heavy_tank_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 3,
+        "steel": 4,
+        "tank_production": 8
+      },
+      "pseudo": {
+        "tank_production": 8
+      }
+    },
+    "land_cruiser_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 8,
+        "steel": 20,
+        "tank_production": 12
+      },
+      "pseudo": {
+        "tank_production": 12
+      }
+    },
+    "light_tank_aa_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 3
+      },
+      "pseudo": {
+        "tank_production": 3
+      }
+    },
+    "light_tank_aa_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "light_tank_aa_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 5
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "light_tank_artillery_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 3,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "tank_production": 3
+      }
+    },
+    "light_tank_artillery_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 4,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "light_tank_artillery_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 5,
+        "tungsten": 1
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "light_tank_destroyer_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 3,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 3
+      }
+    },
+    "light_tank_destroyer_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 4,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "light_tank_destroyer_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 5,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "light_tank_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 3
+      },
+      "pseudo": {
+        "tank_production": 3
+      }
+    },
+    "light_tank_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "light_tank_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 5
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "medium_tank_aa_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 4,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "medium_tank_aa_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 5,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "medium_tank_aa_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 6,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "medium_tank_artillery_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 4,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "medium_tank_artillery_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 5,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "medium_tank_artillery_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 6,
+        "tungsten": 3
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "medium_tank_destroyer_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 4,
+        "tungsten": 4
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "medium_tank_destroyer_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 5,
+        "tungsten": 4
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "medium_tank_destroyer_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 6,
+        "tungsten": 4
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "medium_tank_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 2,
+        "tank_production": 4,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 4
+      }
+    },
+    "medium_tank_equipment_2": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 3,
+        "tank_production": 5,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 5
+      }
+    },
+    "medium_tank_equipment_3": {
+      "block": "resources",
+      "full_fallback": {
+        "steel": 4,
+        "tank_production": 6,
+        "tungsten": 2
+      },
+      "pseudo": {
+        "tank_production": 6
+      }
+    },
+    "modern_tank_aa_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "modern_tank_artillery_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "modern_tank_destroyer_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "modern_tank_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 7
+      },
+      "pseudo": {
+        "tank_production": 7
+      }
+    },
+    "super_heavy_tank_aa_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 9
+      },
+      "pseudo": {
+        "tank_production": 9
+      }
+    },
+    "super_heavy_tank_artillery_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 9
+      },
+      "pseudo": {
+        "tank_production": 9
+      }
+    },
+    "super_heavy_tank_destroyer_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 9
+      },
+      "pseudo": {
+        "tank_production": 9
+      }
+    },
+    "super_heavy_tank_equipment_1": {
+      "block": "resources",
+      "full_fallback": {
+        "chromium": 4,
+        "steel": 3,
+        "tank_production": 9
+      },
+      "pseudo": {
+        "tank_production": 9
+      }
+    }
+  }
+}

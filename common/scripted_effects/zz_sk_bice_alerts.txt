@@ -1,0 +1,13 @@
+# 黑冰 alert 体系在本子模组只保留燃油一条（军事 / 民生等 alert 未移植）。
+# 选自 ki\common\scripted_effects\alerts_scripted_effects.txt:210-214。
+#
+# 效果名不能加 zz_sk_ 前缀：顶栏的 alert 列表点击时会按 token 名直接调用同名效果
+# （ki\common\scripted_guis\BI_topbar.txt:373，`[X] = yes`，X = GetTokenKey），
+# 即 token:alert_fuel_deficit 必须对应一个叫 alert_fuel_deficit 的 scripted_effect。
+# zz_sk_update_lack_of_fuel 往 alerts 数组里塞的就是这个 token，alt 点击后由它展开惩罚明细。
+
+alert_fuel_deficit = {
+	custom_effect_tooltip = LACK_OF_FUEL_DELAYED
+	custom_effect_tooltip = alert_fuel_deficit_desc
+	ui_lack_of_fuel = yes
+}

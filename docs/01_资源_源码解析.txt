@@ -1,0 +1,313 @@
+# BI 资源表、资源常量与资源读取：源码摘录与解析
+# 本文件为阅读用解析脚本，不是可直接加载的 HOI4 脚本。
+# 下列片段保留源码关键语句，但省略外围作用域与无关分支；请勿直接覆盖源文件。
+# 源码路径均相对于 BICE 模组根目录（1851181613）。
+
+# 一、资源表：24 个槽位，10 个真资源 + 9 个占位 + 5 个伪资源
+# 来源：common/resources/00_resources.txt:1-99
+
+resources = {
+	oil = {
+		icon_frame = 1
+		cic = 0.0625
+		convoys = 0.06
+	}
+	aluminium = { icon_frame = 2  cic = 0.0625  convoys = 0.03 }
+	rubber    = { icon_frame = 3  cic = 0.1     convoys = 0.03 }
+	tungsten  = { icon_frame = 4  cic = 0.1     convoys = 0.03 }
+	steel     = { icon_frame = 5  cic = 0.0625  convoys = 0.04 }
+	chromium  = { icon_frame = 6  cic = 0.1     convoys = 0.03 }
+
+	bauxite = { cic = 0.03125  icon_frame = 7  convoys = 0.04 }
+	coal    = { cic = 0.025    icon_frame = 8  convoys = 0.05 }
+	iron    = { cic = 0.03125  icon_frame = 9  convoys = 0.05 }
+	food    = { cic = 0.04     icon_frame = 10 convoys = 0.07 }
+
+	placeholder_1 = { icon_frame = 11 cic = 10000 convoys = 0.06 }
+	placeholder_2 = { icon_frame = 12 cic = 10000 convoys = 0.06 }
+	placeholder_3 = { icon_frame = 13 cic = 10000 convoys = 0.06 }
+	placeholder_4 = { icon_frame = 14 cic = 10000 convoys = 0.06 }
+	placeholder_5 = { icon_frame = 15 cic = 10000 convoys = 0.06 }
+	placeholder_6 = { icon_frame = 16 cic = 10000 convoys = 0.06 }
+	placeholder_7 = { icon_frame = 17 cic = 10000 convoys = 0.06 }
+	placeholder_8 = { icon_frame = 18 cic = 10000 convoys = 0.06 }
+	placeholder_9 = { icon_frame = 19 cic = 10000 convoys = 0.06 }
+
+	tank_production      = { icon_frame = 20 cic = 10000 convoys = 1 }
+	air_production       = { icon_frame = 21 cic = 10000 convoys = 1 }
+	engine_production    = { icon_frame = 22 cic = 10000 convoys = 1 }
+	artillery_production = { icon_frame = 23 cic = 10000 convoys = 1 }
+	shipyard_capital     = { icon_frame = 24 cic = 10000 convoys = 1 }
+}
+
+# 解析：1-6 与原版同名同序号，所以原版的油/铝/橡胶/钨/钢/铬在 BICE 下图标与含义不变；
+# 7-10 是 BICE 真正新增的四种战略原料；11-19 是空壳占位（只占帧号）；
+# 20-24 是"伪资源"，只用于给装配类建筑和装备成本当产能标签（见本文件第九节）。
+# 资源表按 key 合并：不同文件可以各写一段 resources = { ... }，同名 key 后加载覆盖。
+# 因此子模组不需要整表复制，只写自己新增的 key 即可；但资源图标是整张条带，必须一起换（第四节）。
+
+# 二、cic 与 convoys：两个数值决定贸易与运输
+# 来源：common/resources/00_resources.txt:2-3 的注释
+
+#if you change cic = for anything here also change it in update_BI_common_modifiers
+#as well as script constant "resource_cost"
+
+# 解析：作者自己写明 cic 有三处副本——资源表、update_BI_common_modifiers、常量表 resource_cost。
+# cic 是每单位资源的民用工厂折算价，贸易/进口结算按它算"要花几座厂的产能"；
+# convoys 是每单位资源跨境运输占用的船队比例。
+# 两边不同步的表现不是报错，而是市场价与脚本算价对不上——AI 进口会买多或买空。
+
+# 三、占位资源为什么给 cic = 10000
+# 来源：common/resources/00_resources.txt:62-71
+
+placeholder_1 = { icon_frame = 11 cic = 10000 convoys = 0.06 }
+
+# 解析：cic 给到一万，任何"按 cic 折算成本"的公式都会得出天文数字，
+# 于是这些资源在贸易界面里等于不可交易，但它们仍然占着帧号 11-19。
+# 作用是把 20-24 号伪资源挤出可见列表的视觉中心，同时保留将来插队的空位。
+# 移植时若不需要，可以只写 7-10 号，帧号仍然对齐，不必保留占位。
+
+# 四、icon_frame 就是 resources_strip.dds 的帧号，贴图必须同步换
+# 来源：interface/general_stuff.gfx:275-285
+
+spriteType = {
+	name = "GFX_resources_strip"
+	texturefile = "gfx/interface/resources_strip.dds"
+	noOfFrames = 24
+}
+
+spriteType = {
+	name = "GFX_missing_resources_strip"
+	texturefile = "gfx/interface/missing_resources_strip.dds"
+	noOfFrames = 24
+}
+
+# 解析：BICE 自带的两张条带都是 70,112 字节、24 帧（gfx/interface/resources_strip.dds、
+# missing_resources_strip.dds），并附了一份 resources_strip.png（20,632 字节）方便对帧。
+# 原版同路径贴图只有约 7 帧大小（20,540 字节），所以：
+#   只加资源、不替换贴图 = 7 号以后全是错帧或问号；
+#   换了贴图、但有资源没写 icon_frame = 该资源显示成第一帧的石油图标。
+# missing_resources_strip 是"缺资源时"显示的灰版条带，必须与主条带同帧数，否则缺料时会跳图。
+
+# 五、常量表：五组数值，schema 是 1.14+ 的类型声明
+# 来源：common/script_constants/resource_constants.txt:2-27（energy）
+
+energy = {
+	schema = {
+		any_key = yes
+		data = {
+			{
+				any_key = yes
+				data = int
+			}
+		}
+	}
+	gain = {
+		base = 200
+		fuel = 50
+		coal = 20
+		hydro = 160
+		plant = 120
+	}
+	cost = {
+		civilian = 8
+		civilian_trade = 4
+		military = 10
+		naval = 30
+		assembly = 6
+		scalar = 5000
+	}
+}
+
+# 解析：schema 段声明"这一组下面是任意 key 的整数表"，删掉 schema 之后
+# constant:energy.gain.plant 会读不到值；data 的类型 int / fixed_point 决定取整方式。
+# energy 段是电力系统的全部输入参数：供给端 200 基础 + 电厂 120 + 水电 160 + 每单位煤 20 + 每单位燃料 50；
+# 需求端 每民厂 8、每职业介绍所式贸易民厂 4、每军厂 10、每船坞 30、每装配厂 6，
+# 再乘一个随工厂总数放大的 scalar（工厂总数 / 5000）——见 03 号文档。
+
+# 来源：common/script_constants/resource_constants.txt:71-103（recipe）
+
+recipe = {
+	steel = {
+		iron = 40
+		coal = 10
+		energy = 5
+		output = 28
+		chromium = 3
+		chromium_output = 7
+	}
+	aluminium = {
+		bauxite = 30
+		energy = 12
+		output = 16
+	}
+	rubber = {
+		energy = 30
+		output = 10
+	}
+	fuel = {
+		coal = 20
+		energy = 20
+		output = 60 #only TT, actual value on building "fuel_max_output"
+	}
+}
+
+# 解析：四条配方是全套冶炼的宪法。注意 fuel 的 output = 60 只用于提示文本，
+# 真正入账的燃料来自隐藏建筑 fuel_max_output 的 fuel_gain_from_states（见 02 号文档）。
+# rubber 没有任何输入资源，只吃电——所以合成橡胶只受电厂与建筑上限约束。
+
+# 来源：common/script_constants/resource_constants.txt:105-130（resource_cost、resource_storage）
+
+resource_cost = {
+	oil = 16
+	aluminium = 16
+	rubber = 10
+	tungsten = 10
+	steel = 16
+	chromium = 10
+	bauxite = 32
+	coal = 40
+	iron = 32
+	food = 25
+}
+
+resource_storage = {
+	storage_per_civ = 15
+	storage_mult = 150
+	storage_output_mult = 1.5
+}
+
+# 解析：resource_cost 被 AI 的进口脚本当单价用（common/scripted_effects/_ai_MISC_scripted_effects.txt:607、627、647
+# 分别乘 iron / coal / bauxite），原版六种资源必须一并写全，否则 AI 进口算价会缺失；
+# resource_storage 是"储存上限"系统的三个系数，被 pulse_effect.txt:467-481 与
+# 00_scripted_localisation.txt:640 读取，用于算每国民用工厂带来的库存上限。
+# 结论：这两个块要按整块抄，不要只补新增资源，避免整块覆盖导致原版条目丢失。
+
+# 六、州级资源写在 state 顶层，不在 history 里
+# 来源：history/states/10-Poland.txt:1-16
+
+state = {
+	resources = {
+		food = 22
+	}
+	id = 10
+	name = "STATE_10"
+	manpower = 3089000
+	local_supplies=0.0
+	state_category = large_city
+
+	history = {
+		owner = POL
+		buildings = {
+			infrastructure = 7
+			industrial_complex = 5
+			arms_factory = 2
+			anti_air_building = 2
+			air_base = 5
+			air_assembly = 2
+		}
+	}
+	provinces = { 402 467 524 3482 6511 9400 11385 11492 12562 }
+}
+
+# 解析：resources 与 id / manpower / state_category 同级，是州级静态属性；
+# history 里只放 owner、buildings、add_core_of、set_variable、victory_points。
+# 由此得出两条移植规则：
+#   1) 想在开局给某州铁/煤/铝土，最省事的是在 history/states 里写 resources（但这会覆盖原版州文件）；
+#   2) 不碰原版州文件的做法是开局用 add_resource 追加，值存在存档里，读档不会丢。
+# BICE 的矿业并不靠州 resources 一项，还叠了"矿建筑"来表示矿的完好程度（第八节）。
+
+# 七、引擎直接给量：resource_produced@ 系列，不需要自己遍历州累加
+# 来源：common/scripted_effects/_resources_scripted_effects.txt:5014-5038（煤）
+
+set_temp_variable = {
+	actual_resources_coal = {
+		value = resource_produced@coal
+		add = export_offset@coal
+		subtract = resource_production@coal
+		clamp = { min = 0 max = 999999 }
+	}
+}
+
+set_temp_variable = {
+	res_prod = {
+		value = modifier@coal_resource_factor
+		add = modifier@resources_factor
+		multiply = actual_resources_coal
+		round = yes
+	}
+}
+add_to_temp_variable = { actual_resources_coal = res_prod }
+
+# 解析：resource_produced@<类型> 是国家作用域的动态变量（1.14 起），直接读"本国产量"；
+# 同族还有 resource@<类型>（可用量）、resource_imported@、resource_exported@、export_offset@、
+# resource_consumed@。BICE 用它们把"自产 + 进口偏移 - 被别处吃掉 - 铁路用煤"算成可用量，
+# 再乘本国资源系数。脚本从来没有遍历州去累加产量——移植时不要自作聪明改写这段。
+# 这些名字写错不会报错，只会静默读成 0，表现为"产能突然全是 0"，排查时优先核对拼写。
+
+# 八、矿建筑不是产量来源，只是"矿藏损坏"的载体
+# 来源：common/buildings/00_buildings.txt:13-54
+
+iron_mine = {
+	show_on_map = 0
+	base_cost = 6000
+	icon_frame = 30
+	value = 1
+	damage_factor = 0
+	state_damage_modifier = { iron_damaged }
+	repair_speed_factor = 0.2
+	is_buildable = no
+
+	level_cap = {
+		state_max = 1
+	}
+}
+coal_mine = { ... state_damage_modifier = { coal_damaged } ... }
+bauxite_mine = { ... state_damage_modifier = { bauxite_damaged } ... }
+
+# 解析：三种矿都 is_buildable = no、每州最多 1 级、damage_factor = 0（不会被炸掉等级），
+# 但挂了一个 state_damage_modifier。它给出的是"矿被炸了"这个状态，配合 update_state_mechanics
+# 统计 num_*_damaged，再影响该州资源产出。所以：
+#   玩家不能建矿，矿藏强弱完全由州的历史数据决定；
+#   想给某个国家更多铁，只能改州 resources 或用 add_resource，不能靠建矿。
+# 这也解释了为什么 BICE 的 947 个州里几乎没有 iron_mine 的可建条目，而全是第 2 行的资源数值。
+
+# 九、资源进入生产链的三条路
+# 来源：common/units/equipment/amphibious_mechanized.txt:39（装备成本）
+
+resources = {
+	tank_production = 1
+	engine_production = 2
+	steel = 4
+	#oil = 1
+	rubber = 1
+}
+
+# 解析：装备用 resources 块声明所需资源，这里同时出现了真资源（steel / rubber）与伪资源
+# （tank_production / engine_production）。伪资源的意义是让"装配建筑等级"成为装备成本的一部分，
+# 而不是让玩家在地图上贸易它——所以它们的 cic 是 10000。
+# 三条路分别是：
+#   1) 装备生产消耗资源（本段）；
+#   2) 冶炼把一次资源变成二次资源（03 号文档）；
+#   3) AI 进口按 resource_cost 折算要花多少民厂（第五节）。
+# 移植顺序上，先只引入 iron / coal / bauxite 并让它们在冶炼里被消耗，不动装备的 resources 块，
+# 是最安全的起点：装备链完全不受影响，出现问题时只可能在冶炼脚本里。
+
+# 十、移植到 Kaiserreich 的落地做法与已知坑
+# KR 没有 common/resources 目录（见 mod 的 replace_path 清单），所以资源表必须自带。
+#
+# 推荐做法（加法式，不动 KR 任何文件）：
+#   1) common/resources/zz_sk_resources.txt：只写 bauxite / coal / iron（可选 food）四个 key，
+#      icon_frame 固定 7 / 8 / 9（煤 7 / 铝土 8 / 铁 9；本模组不做食物，10 号空出）；
+#   2) gfx/interface/resources_strip.dds 与 missing_resources_strip.dds：直接放 BICE 的 24 帧版；
+#   3) common/script_constants/zz_sk_constants.txt：整块抄 recipe、resource_cost、resource_storage，
+#      energy 段可按是否需要电力系统决定抄不抄；
+#   4) 州级数值不要改 KR 的 history/states，用开局脚本 add_resource 注入（见 02 号文档的做法）。
+#
+# 坑位清单：
+#   - icon_frame 与贴图帧数不匹配 → 问号/错图，且日志不报错；
+#   - resource_cost 只写新增三项 → 原版六种资源单价丢失，AI 进口算价异常；
+#   - resource_produced@ / resource@ 名字拼错 → 静默为 0，表现为"冶炼完全不产出"；
+#   - 把 iron / coal 写进装备的 resources 块却没有相应开采量 → 全国装备产量归零；
+#   - 只替换主条带不替换 missing_resources_strip → 缺料时掉帧；
+#   - 新增资源若同时出现在贸易界面，需要该资源的本地化键（见 03 号文档的本地化清单）。

@@ -1,0 +1,29 @@
+state = {
+	id = 440
+	name = "STATE_440"
+	manpower = 8715900
+	state_category = four
+
+	history = {
+		owner = RAJ
+		add_core_of = RAJ
+		add_claim_by = HND
+		add_claim_by = PRF
+		add_to_array = { state_victory_points = 10729 }
+		add_to_array = { state_victory_points = 12822 }
+
+		victory_points = { 12822 5 } #Amritsar
+		victory_points = { 10729 2 } #Ludhiana
+
+		buildings = {
+			infrastructure = 3
+			industrial_complex = 3
+			arms_factory = 1
+		}
+	}
+
+	provinces = {
+		2002 10729 10772 12822 13853
+	}
+}
+

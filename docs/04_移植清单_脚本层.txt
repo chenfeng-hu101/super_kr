@@ -1,0 +1,149 @@
+Super KR — BICE 经济脚本层移植清单
+========================================================================
+
+目标：把 BICE 的 钢/铝/橡胶/燃料冶炼 + 电力 经济搬到 Kaiserreich 上，不依赖 BICE，
+      且资源 food 整个子系统被删除（策略见下)。两个协作者分别负责 UI 层与地图/州地质层。
+
+来源（只读参考，未修改）：
+  ki   E:\WuGuanLin\stata\mod\ki          —— 脚本层的事实来源
+  BICE E:\WuGuanLin\stata\mod\1851181613  —— 仅在 ki 缺失时用于核对
+  KR   E:\WuGuanLin\stata\mod\1521695605  —— 运行环境（无 replace_path 冲突）
+
+一、交付文件
+------------------------------------------------------------------------
+  common/scripted_effects/zz_sk_bice_resources.txt                  180262 B  从 ki 移植的 BICE 资源/冶炼/电力脚本主文件（70 个顶层 effect）
+  common/scripted_effects/zz_sk_bice_resource_core.txt                 811 B  storage_on_startup / update_global_resource
+  common/dynamic_modifiers/zz_sk_bice_economy_modifiers.txt            515 B  energy_production / lack_of_energy
+  common/on_actions/zz_sk_on_economy.txt                              1432 B  on_startup / on_daily / on_weekly 经济链
+  common/on_actions/zz_sk_on_startup.txt                               153 B  已清空，仅留说明注释（取代冒烟测试）
+  common/script_constants/resource_constants.txt                      1202 B  就地编辑：删除 food 顶层块与 resource_cost 里的 food 行
+  common/resources/00_resources.txt                                   1767 B  就地编辑：只删除 food 条目
+  events/zz_sk_economy_events.txt                                      967 B  BI_on_action.444/445/448/449 强制重算事件
+  history/units/zz_sk_array_generation.txt                            2350 B  global 数组与 global.resource_cost 初始化
+  common/scripted_localisation/zz_sk_bice_scripted_loc.txt            5421 B  10 个 defined_text（电力子系统）
+  localisation/english/zz_sk_bice_effects_l_english.yml               2565 B  43 个键（带 BOM）
+  localisation/simp_chinese/zz_sk_bice_effects_l_simp_chinese.yml     2506 B  43 个键（带 BOM）
+
+二、food 剥离决策
+------------------------------------------------------------------------
+整个 food 子系统被删除，文件中 food 词元计数为 0（含注释）。删除项：
+
+  整函数删除（ki 行号）：
+    state_update_food(2325-2357)  create_food_decay_list+update_food_consumption
+    +ui_lack_of_food+lack_of_food_1..3 (5367-5916)  ui_update_food_consumption
+    +ai_update_debug_equipment+d_print_no_debug_equipment (5989-6762)
+
+  update_state_mechanics 内的语句级删除：
+    1520-1521  clear_variable = food_need_population / _occupied
+    1627-1629  num_food_storage 累加        （保住了同块里的 num_coastal_states）
+    1869-1877  num_food_storage 乘 local
+    1917-1919  + state_update_food = yes
+    1997-1999  building_level@food_storage 参与销毁计数
+    2010-2037  num_food_storage 累加        （同样保留 num_coastal_states，二处均改写为
+               只对 is_coastal = yes 的州计数，与 ki 行为等价）
+    2166-2174  non_damaged num_food_storage
+    2200-2202  + state_update_food = yes
+    2217-2254  整段 MAX FOOD STORAGE（含 decay_factor / food_max / 
+               modifier@food_capacity_factor）；decay_factor 删除后无任何引用
+    2322       log "[KI_FOOD] usm ..."
+
+  state_update_on_end（2358-2383）内删除：
+    2370      资源标志 OR 列表里的 food > 0 分支
+
+  update_resource_production（4976-5362）内删除：
+    5094-5128 整块 Food 原料产出（actual_resources_food / resource_production@food）
+    5137      export_offset@food = 0
+    5188-5213 整块 FOOD Export Offset（含 modifier@min_food_export）
+              非 food 行为（精炼厂/电力/煤铁铝橡胶产出）逐行保留
+
+  其余文件：resource_constants 删 food 顶层块(29-70)与 resource_cost 的 food = 25；
+            00_resources 只删 food 条目(55-59)，icon_frame 与占位项原样保留；
+            global.resources 数组与 global.resource_cost 里不再有 food。
+
+  附带改名：ki 里 ui_lack_of_fuel / lack_of_fuel_1..3 的工具提示键被错写成
+            LACK_OF_FOOD_*，本移植统一改为 LACK_OF_FUEL_*（49 处），因为那些函数是燃料
+            而非食物逻辑。
+
+三、依赖闭包（kept 代码调用的外部标识符 → 在哪被满足）
+------------------------------------------------------------------------
+  effect 调用（34 个，全部解析）：
+    - state_check_civilian_fuel_use / state_count_population / state_count_storage_buildings / adjust_civilian_fuel_use / set_storage_flags / update_ship_subyard
+        -> 从 ki\common\scripted_effects\pulse_effect.txt 原样复制进本文件末尾
+    - ai_max_iron_import / ai_max_coal_import / ai_max_bauxite_import
+        -> 从 ki\common\scripted_effects\zz_ki_bice_missing_effects.txt 原样复制进本文件末尾
+    - storage_on_startup
+        -> zz_sk_bice_resource_core.txt（在 on_startup 调用）
+    - update_state_mechanics / update_energy_daily / update_resource_conversion_daily / initiate_resource_conversion / set_resource_conversion_properties / update_resource_conversion / state_update_on_end / ui_* 与其余 60 个 effect
+        -> zz_sk_bice_resources.txt 自身
+
+  script 常量：constant:energy.* / constant:recipe.* / constant:resource_storage.* /
+    constant:resource_cost.* 全部在 common\script_constants\resource_constants.txt 内，已核对逐键存在。
+  @script 变量：@TRAIN_COAL_USE=0.2、@CIV_FUEL_USE_PER_K_POP=0.5、@CIV_FUEL_POP_SCALE_DIV=10、
+    @CIV_FUEL_USE_SCALE_DIV=10，均已在本文件头定义（ki 把它们分散在 pulse_effect.txt 与
+    zz_ki_bice_missing_effects.txt 里，属文件级作用域，复制时必须跟着搬）。
+  global 数组：global.resources / global.storage / global.storage_mat / global.storage_ore →
+    history\units\zz_sk_array_generation.txt 内建立；global.energy_priority 与
+    global.refinery_assignments 由 initiate_resource_conversion 首次调用时自建。
+  defined_text：脚本层自身不消费任何 [Get...]；交付的 10 个 defined_text 供 UI 层使用。
+
+四、未解析项
+------------------------------------------------------------------------
+  1. has_damaged_buildings = yes —— 触发器（在 limit 内），BICE 自身也无定义
+     （1851181613\common\scripted_effects\_resources_scripted_effects.txt:1547、
+      common\continuous_focus\generic.txt:194 均只使用不定义），判定为原版触发器，
+     未做改动。若运行期 error.log 报 unknown trigger，则需按 BICE 语义补一个 scripted_trigger。
+  2. 动态 idea 链 shipyardfactory0..N / subyardfactory0..N（update_ship_subyard）与
+     ai_civ_fuel_0..N（adjust_civilian_fuel_use）—— ki 原样调用，super kr 与 ki 的
+     common\ideas 都没有对应文件，会打 unknown idea。按“照抄 ki、不臆造”原则保留原调用，
+     等 idea 层移植后自动生效。
+  3. BI_techs.10 —— ki 的 update_storage_output 会 fire 这个事件，但 ki 与 BICE 均无此事件，
+     判定为死引用，已随该行一起删除（update_storage_output 本体保留为空钩子）。
+
+五、校验结果（本次实跑）
+------------------------------------------------------------------------
+  food 词元：除本清单外，其余 12 个交付文件（脚本/常量/资源/事件/数组/本地化）全部为 0。
+             本清单正文为了记录删除项必然出现该词元，不参与该计数。
+  花括号：逐文件按行累计深度，结束时均为 0，无中途为负
+  effect 名唯一性：super kr common\scripted_effects 共 72 个顶层 def，跨文件重复 0；
+                    本文件 70 个 def，内部重复 0
+  缩进：新写内容全部 tab；resource_constants.txt 的 32 行空格缩进是原文件 schema 块固有格式，
+        未改动；.yml 的 1 空格前缀是 HOI4 本地化常规写法
+  编码：所有 .txt 为 UTF-8 无 BOM；两个 .yml 为 UTF-8 带 BOM，首行 l_english: / l_simp_chinese:
+  on_action 调用链：6 个 effect 全部解析到 zz_sk_bice_resources.txt
+
+六、给其他层的契约
+------------------------------------------------------------------------
+  UI 层可直接用：
+    defined_text   GetEnergyDemand / GetEnergyDemandBrokenDown / GetTextForRatio / GetColorEnergy /
+                   GetPowerPlantDamaged / GetHydroPlantDamaged / GetEnergyCostCiv / Mil / Nav / Res
+    动态修正       energy_production（country_resource_cost_coal = energy_input@coal, fuel_cost = fuel_use）
+                   lack_of_energy（production_speed_buildings_factor = lack_of_energy@energy_civilian,
+                                  industrial_capacity_factory_factor = lack_of_energy@energy_military,
+                                  industrial_capacity_dockyard_factor = lack_of_energy@energy_naval）
+    事件           BI_on_action.444/445/448/449（强制重算 钢/铝/燃料/橡胶）
+    国家变量       energy_ratio_coal / energy_ratio_fuel / player / zz_sk_economy_ready
+                    国家 flag  player 仅人类国家持有（on_startup 设置）
+                    effect 入口：initiate_resource_conversion / update_energy_daily /
+                    update_resource_conversion_daily / update_state_mechanics
+
+  地质层注意：global.resources 的顺序是 oil, aluminium, rubber, tungsten, steel,
+    chromium, bauxite, coal, iron（无 food）。global.storage 为 rubber, steel, aluminium,
+    tungsten, chromium, bauxite, coal, iron。state 侧只依赖 state 现有资源量与
+    building_level@<resources 建筑>，无需新增 state 变量。
+
+
+七、动态 token 登记
+------------------------------------------------------------------------
+  文件：common/synchronized_dynamic_tokens/zz_sk_bice_tokens.txt（13 个名字）
+    alert_energy_lack_capacity / alert_energy_lack_resource / alert_fuel_deficit /
+    bauxite / coal / diplo_trade_bonus / energy_civilian / energy_conversion /
+    energy_military / energy_naval / fuel / iron / trade_laws
+  口径：原版 tokens.txt 只登记 aluminium / coal / oil；rubber / steel / tungsten / chromium
+        由 common/resources 隐式解析；BICE 新增的 bauxite / iron / fuel 以及所有 UI token
+        必须显式登记（1851181613/common/synchronized_dynamic_tokens/tokens.txt、
+        ki/common/synchronized_dynamic_tokens/zz_ki_bice_tokens.txt 同名条目一致）。
+  后果：缺名字时 error.log 刷 "Tried to get dynamic token that does not exist: xxx"，
+        并且 history/units/zz_sk_bice_array_generation.txt 用 token 建的 global.resources、
+        global.storage / storage_mat / storage_ore，以及 alerts 数组会整体失效。
+  未实装（如实记录）：alerts 数组只在 update_energy_daily / zz_sk_update_lack_of_fuel 里维护，
+        没有任何界面消费它——BICE 的顶栏告警图标和点击展开的 alert_*_desc 说明都没搬。

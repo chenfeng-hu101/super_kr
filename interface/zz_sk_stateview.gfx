@@ -1,0 +1,293 @@
+spriteTypes = {
+### GFX_tiled_window_transparent_transparent [core.gfx:163]
+	corneredTileSpriteType = {
+		name = "GFX_tiled_window_transparent_transparent"
+		size= { x=96 y=96 }
+		textureFile = "gfx/interface/tiles/tiled_window_transparent.dds"
+		borderSize = { x=32 y=32 }
+		tilingCenter = no
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+		alwaystransparent = yes
+	}
+### GFX_modifier_bg [countryarmyview.gfx:38]
+	spriteType = {
+		name = "GFX_modifier_bg"
+		textureFile = "gfx/interface/modifiers/MODIFIER_bg.dds"
+	}
+### GFX_diplo_countrylist_flag_frame [countrydiplomacyview.gfx:362]
+	spriteType = {
+		name = "GFX_diplo_countrylist_flag_frame"
+		textureFile = "gfx/interface/diplo_countrylist_flag_frame.dds"
+	}
+### GFX_idea_unknown [countrydiplomacyview.gfx:842]
+	spriteType = {
+		name = "GFX_idea_unknown"
+		textureFile = "gfx/interface/ideas/idea_unknown.dds"
+		legacy_lazy_load = no
+	}
+### GFX_occupation_state_select_law_button [countryoccupationview.gfx:75]
+	spriteType = {
+		name = "GFX_occupation_state_select_law_button"
+		textureFile = "gfx/interface/occupation/select_state_law_button.dds"
+	}
+### GFX_compliance_icon [countryoccupationview.gfx:151]
+	spriteType = {
+		name = "GFX_compliance_icon"
+		textureFile = "gfx/interface/occupation/compliance_icon.dds"
+	}
+### GFX_occupation_state_resistance_bar_bg [countryoccupationview.gfx:160]
+	spriteType = {
+		name = "GFX_occupation_state_resistance_bar_bg"
+		textureFile = "gfx/interface/occupation/resistance_bar_state_bg.dds"
+	}
+### GFX_occupation_state_compliance_bar [countryoccupationview.gfx:171]
+	progressbartype = {
+		name = "GFX_occupation_state_compliance_bar"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/occupation/compliance_bar_state.dds"
+		textureFile2 = "gfx/interface/occupation/state_bar_empty.dds"
+		size = { x = 81 y = 20 }
+		effectFile = "gfx/FX/progress.lua"
+	}
+### GFX_occupation_state_resistance_bar [countryoccupationview.gfx:181]
+	progressbartype = {
+		name = "GFX_occupation_state_resistance_bar"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/occupation/resistance_bar_state.dds"
+		textureFile2 = "gfx/interface/occupation/state_bar_empty.dds"
+		size = { x = 81 y = 20 }
+		effectFile = "gfx/FX/progress.lua"
+	}
+### GFX_occupation_policy_icon_strip [countryoccupationview.gfx:249]
+	spriteType = {
+		name = "GFX_occupation_policy_icon_strip"
+		textureFile = "gfx/interface/occupation/occupation_policy_icon_strip.dds"
+		noOfFrames = 17
+	}
+### GFX_cancel_conversion_button [countrystateview.gfx:26]
+	SpriteType = {
+		name = "GFX_cancel_conversion_button"
+		textureFile = "gfx/interface/cancel_conversion_button.dds"
+	}
+### GFX_victorypoint_stateview_bg [countrystateview.gfx:31]
+	spriteType = {
+		name = "GFX_victorypoint_stateview_bg"
+		textureFile = "gfx/interface/victorypoint_stateview_bg.dds"
+	}
+### GFX_resistance_icon [countrystateview.gfx:41]
+	spriteType = {
+		name = "GFX_resistance_icon"
+		textureFile = "gfx/interface/state_view/resistance_icon.dds"
+	}
+### GFX_population_icon [countrystateview.gfx:46]
+	spriteType = {
+		name = "GFX_population_icon"
+		textureFile = "gfx/interface/population_icon.dds"
+	}
+### GFX_province_header [countrystateview.gfx:56]
+	spriteType = {
+		name = "GFX_province_header"
+		textureFile = "gfx/interface/province_header.dds"
+	}
+### GFX_modifiers_weather_icons [countrystateview.gfx:61]
+	spriteType = {
+		name = "GFX_modifiers_weather_icons"
+		textureFile = "gfx/interface/modifiers_weather_icons.dds"
+		noOfFrames = 7
+	}
+### GFX_modifiers_mud_icon [countrystateview.gfx:73]
+	spriteType = {
+		name = "GFX_modifiers_mud_icon"
+		textureFile = "gfx/interface/modifiers_mud_icon.dds"
+	}
+### GFX_modifiers_snow_icons [countrystateview.gfx:83]
+	spriteType = {
+		name = "GFX_modifiers_snow_icons"
+		textureFile = "gfx/interface/modifiers_snow_icons.dds"
+		noOfFrames = 2
+	}
+### GFX_modifiers_flooded_icon [countrystateview.gfx:89]
+	spriteType = {
+		name = "GFX_modifiers_flooded_icon"
+		textureFile = "gfx/interface/modifiers_flooded_icon.dds"
+	}
+### GFX_modifiers_unplanned_offensive_icon [countrystateview.gfx:102]
+	spriteType = {
+		name = "GFX_modifiers_unplanned_offensive_icon"
+		textureFile = "gfx/interface/modifiers_unplanned_offensive_icon.dds"
+	}
+### GFX_impassable_icon [countrystateview.gfx:107]
+	spriteType = {
+		name = "GFX_impassable_icon"
+		textureFile = "gfx/interface/modifiers_impassable_icon.dds"
+	}
+### GFX_temperature_icons [countrystateview.gfx:112]
+	spriteType = {
+		name = "GFX_temperature_icons"
+		textureFile = "gfx/interface/temperature_icons.dds"
+		noOfFrames = 4
+	}
+### GFX_stateview_bg [countrystateview.gfx:138]
+	spriteType = {
+		name = "GFX_stateview_bg"
+		textureFile = "gfx/interface/state_view/stateview_bg.dds"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+### GFX_garrison_template_background [countrystateview.gfx:155]
+	spriteType = {
+		name = "GFX_garrison_template_background"
+		textureFile = "gfx/interface/state_view/garrison_template_bg.dds"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+### GFX_building_standing_entry_stateview [countrystateview.gfx:173]
+	spriteType = {
+		name = "GFX_building_standing_entry_stateview"
+		textureFile = "gfx/interface/state_view/building_standing_entry_stateview.dds"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+### GFX_building_standing_entry_stateview_wide [countrystateview.gfx:179]
+	spriteType = {
+		name = "GFX_building_standing_entry_stateview_wide"
+		textureFile = "gfx/interface/state_view/building_standing_entry_stateview_wide.dds"
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+### GFX_buildings_strip [countrystateview.gfx:226]
+	spriteType = {
+		name = "GFX_buildings_strip"
+		textureFile = "gfx/interface/buildings/building_icon_strip.dds"
+		noOfFrames = 51
+	}
+### GFX_build_slot_bg [countrystateview.gfx:237]
+	spriteType = {
+		name = "GFX_build_slot_bg"
+	 	textureFile = "gfx/interface/buildings/build_slot_bg.dds"
+	}
+### GFX_building_status_overlay [countrystateview.gfx:273]
+	spriteType = {
+		name = "GFX_building_status_overlay"
+		textureFile = "gfx/interface/buildings/building_status_overlay.dds"
+		noOfFrames = 3
+	}
+### GFX_terrain_default [countrystateview.gfx:287]
+	spriteType = {
+		name = "GFX_terrain_default"
+		textureFile = "gfx/interface/terrains/terrain_placeholder.dds"
+	}
+### GFX_required_rule [countrystateview.gfx:356]
+	spriteType = {
+		name = "GFX_required_rule"
+		textureFile = "gfx/interface/strait_canal_icon.dds"
+	}
+### GFX_damage_bar [countrystateview.gfx:743]
+	progressbartype = {
+		name = "GFX_damage_bar"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/building_damage_bar.dds"
+		textureFile2 = "gfx/interface/building_damage_bar_bg.dds"
+		size = { x = 38 y = 5 }
+		effectFile = "gfx/FX/progress_startend.lua"
+	}
+### GFX_shared_building_damage_bar [countrystateview.gfx:752]
+	progressbartype = {
+		name = "GFX_shared_building_damage_bar"
+		color = { 1.0 1.0 1.0 }
+		colortwo = { 1.0 1.0 1.0 }
+		textureFile1 = "gfx/interface/building_damage_bar.dds"
+		textureFile2 = "gfx/interface/building_damage_bar_bg.dds"
+		size = { x = 29 y = 4 }
+		effectFile = "gfx/FX/progress_startend.lua"
+	}
+### GFX_scorched_earth_state [countrystateview.gfx:782]
+	SpriteType = {
+		name = "GFX_scorched_earth_state"
+		texturefile = "gfx/interface/stateview/destroy_railway.dds"
+	}
+### GFX_tiled_plain_bg [countrytechtreeview.gfx:223]
+	corneredTileSpriteType = {
+		name = "GFX_tiled_plain_bg"
+		size= { x=192 y=192 }
+		textureFile = "gfx/interface/tiles/tiled_plain_bg.dds"
+		borderSize = { x=64 y=64 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+### GFX_tiled_plain_bg_no_corner [countrytechtreeview.gfx:241]
+	corneredTileSpriteType = {
+		name = "GFX_tiled_plain_bg_no_corner"
+		size= { x=48 y=48 }
+		textureFile = "gfx/interface/tiles/tiled_plain_bg_no_corner.dds"
+		borderSize = { x=16 y=16 }
+		tilingCenter = yes
+		effectFile = "gfx/FX/buttonstate_nodowneffect.lua"
+	}
+### GFX_locked_icon [divisiondesignerview.gfx:196]
+	spriteType = {
+		name = "GFX_locked_icon"
+		textureFile = "gfx/interface/locked_icon.dds"
+	}
+### GFX_generic_box_smallest_100 [general_stuff.gfx:159]
+	spriteType = {
+		name = "GFX_generic_box_smallest_100"
+		texturefile = "gfx/interface/generic_box_smallest_100px.dds"
+	}
+### GFX_generic_text_bg_50 [general_stuff.gfx:198]
+	spriteType = {
+		name = "GFX_generic_text_bg_50"
+		texturefile = "gfx/interface/generic_text_bg_50.dds"
+	}
+### GFX_resources_strip [general_stuff.gfx:275]
+	spriteType = {
+		name = "GFX_resources_strip"
+		texturefile = "gfx/interface/resources_strip.dds"
+		noOfFrames = 24
+	}
+### GFX_closebutton_small [general_stuff.gfx:321]
+	spriteType = {
+		name = "GFX_closebutton_small"
+		texturefile = "gfx/interface/closebutton_small.dds"
+		noOfFrames = 1
+		effectFile = "gfx/FX/buttonstate.shader"
+	}
+### GFX_small_flag_frame_thin [landcombat.gfx:121]
+	spriteType = {
+		name = "GFX_small_flag_frame_thin"
+		texturefile = "gfx/interface/small_flag_frame_thin.dds"
+	}
+### GFX_excavation1_medium [Technologies_unique.gfx:2186]
+	SpriteType = {
+		name = "GFX_excavation1_medium"
+		texturefile = "gfx/interface/technologies/excavation1.dds"
+	}
+### GFX_supply_texticon [texticons_modifiers.gfx:21]
+	spriteType = {
+		name = "GFX_supply_texticon"
+		texturefile = "gfx/texticons/supply_texticon.dds"
+		legacy_lazy_load = no
+	}
+### GFX_alerts_category [theatreselector.gfx:219]
+	spriteType = {
+		name = "GFX_alerts_category"
+		texturefile = "gfx/interface/alerts/alerts_category_placeholder.dds"
+		noOfFrames = 3
+	}
+### GFX_industrial_capacity_icon [topbar.gfx:237]
+	spriteType = {
+		name = "GFX_industrial_capacity_icon"
+		texturefile = "gfx/interface/industrial_capacity_icon.dds"
+		noOfFrames = 2
+	}
+### GFX_btn_slot_list [_BI_sidebar_scripted_gui.gfx:1667]
+	spriteType = {
+		name = "GFX_btn_slot_list"
+		textureFile = "gfx/interface/btn_slot_list.dds"
+	}
+### GFX_btn_slots [_BI_sidebar_scripted_gui.gfx:1671]
+	spriteType = {
+		name = "GFX_btn_slots"
+		textureFile = "gfx/interface/btn_slots.dds"
+	}
+
+}

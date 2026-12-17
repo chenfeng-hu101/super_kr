@@ -1,0 +1,12 @@
+﻿l_english:
+ ### Super KR - state category names missing from base game / KR localisation ###
+ small_town:0 "Lvl 3: §YUnderdeveloped Rural Region§!"
+ small_city:0 "Lvl 6: §YSmall Urban Region§!"
+ small_metropolis:0 "Lvl 9: §YSmall Metropolis Region§!"
+ small_megalopolis:0 "Lvl 12: §YSmall Megalopolis Region§!"
+ berlin:0 "Megalopolis Region"
+ STATE_CATEGORY_small_town:0 "$small_town$"
+ STATE_CATEGORY_small_city:0 "$small_city$"
+ STATE_CATEGORY_small_metropolis:0 "$small_metropolis$"
+ STATE_CATEGORY_small_megalopolis:0 "$small_megalopolis$"
+ STATE_CATEGORY_berlin:0 "$berlin$"

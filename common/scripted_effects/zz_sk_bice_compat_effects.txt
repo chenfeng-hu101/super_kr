@@ -1,0 +1,72 @@
+# Compatibility stubs and decoupled tech-bonus sync for Super KR.
+# No wrapper: HOI4 reads every top-level block of a common/scripted_effects file as one definition.
+
+MTT_get_resource_efficiency_modifiers = {
+	custom_effect_tooltip = SK_RESOURCE_EFFICIENCY_BASE_TT
+}
+
+# Grants Super KR's extra +0.20 global_building_slots_factor per industry tier (matching BICE 75-slot pacing)
+# and +2 tank_production_capacity on 1936 light chassis without overriding industry.txt or NSB_armor.txt.
+zz_sk_sync_tech_bonuses = {
+	if = {
+		limit = {
+			NOT = { has_tech = zz_sk_ind_slots_1 }
+			OR = {
+				has_tech = concentrated_industry
+				has_tech = dispersed_industry
+			}
+		}
+		set_technology = { zz_sk_ind_slots_1 = 1 popup = no }
+	}
+	if = {
+		limit = {
+			NOT = { has_tech = zz_sk_ind_slots_2 }
+			OR = {
+				has_tech = concentrated_industry2
+				has_tech = dispersed_industry2
+			}
+		}
+		set_technology = { zz_sk_ind_slots_2 = 1 popup = no }
+	}
+	if = {
+		limit = {
+			NOT = { has_tech = zz_sk_ind_slots_3 }
+			OR = {
+				has_tech = concentrated_industry3
+				has_tech = dispersed_industry3
+			}
+		}
+		set_technology = { zz_sk_ind_slots_3 = 1 popup = no }
+	}
+	if = {
+		limit = {
+			NOT = { has_tech = zz_sk_ind_slots_4 }
+			OR = {
+				has_tech = concentrated_industry4
+				has_tech = dispersed_industry4
+			}
+		}
+		set_technology = { zz_sk_ind_slots_4 = 1 popup = no }
+	}
+	if = {
+		limit = {
+			NOT = { has_tech = zz_sk_ind_slots_5 }
+			OR = {
+				has_tech = concentrated_industry5
+				has_tech = dispersed_industry5
+			}
+		}
+		set_technology = { zz_sk_ind_slots_5 = 1 popup = no }
+	}
+	if = {
+		limit = {
+			has_dlc = "No Step Back"
+			NOT = { has_tech = zz_sk_chassis_1936_cap }
+			meta_trigger = {
+				text = { has_tech = [TECH_KEY] }
+				TECH_KEY = "improved_light_tank_chassis"
+			}
+		}
+		set_technology = { zz_sk_chassis_1936_cap = 1 popup = no }
+	}
+}

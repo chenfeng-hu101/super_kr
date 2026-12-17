@@ -1,0 +1,767 @@
+# AI construction queue for the refinery and assembly types kept in Super KR,
+# runtime KRAI (3743040566) detection, and the AI main-factory count cap.
+# Supports three industrial stages:
+# - Stage 1 (pre-war <150): 60% civ / 20% mil / 15% smelting / 5% assembly (caps 1/1/1/2)
+# - Stage 2 (150-349 / war / >50% threat): 15% civ / 60% mil / 20% assembly / 5% smelting (+1 cap per 100 factories)
+# - Stage 3 (350+): 80% mil / 15% assembly / 5% civ infra+ports+radar / 0% smelting (<=25 assemblies total)
+# - Cap (min(600, scaled from GER=134->600), floored at 1936 baseline): sets zz_sk_ai_at_factory_cap and trims excess weekly.
+
+zz_sk_detect_krai = {
+	if = {
+		limit = {
+			NOT = { has_global_flag = zz_sk_krai_active }
+			OR = {
+				check_variable = { global.playersKXAI^num > 0 }
+				any_country = { has_country_flag = show_welcome_splash_KXAI }
+			}
+		}
+		set_global_flag = zz_sk_krai_active
+	}
+	set_global_flag = zz_sk_krai_checked
+}
+
+zz_sk_ai_compute_total_factories = {
+	set_temp_variable = { zz_sk_ai_total_factories = num_of_civilian_factories }
+	add_to_temp_variable = { zz_sk_ai_total_factories = num_of_military_factories }
+	add_to_temp_variable = { zz_sk_ai_total_factories = num_of_naval_factories }
+}
+
+zz_sk_ai_update_construction_queue = {
+	set_temp_variable = { num_ic = num_of_civilian_factories_available_for_projects }
+
+	if = {
+		limit = {
+			check_variable = { num_ic > 0 }
+		}
+
+		zz_sk_ai_construction_progress = yes
+		zz_sk_ai_construction_logic = yes
+
+		# do not queue in front of partially finished entries (same as BICE)
+		set_temp_variable = { ai_highest_construction_pending_index = ai_queue^num }
+		set_temp_variable = { ai_queue_break = 0 }
+		for_each_loop = {
+			array = ai_queue
+			break = ai_queue_break
+			if = {
+				limit = { check_variable = { ai_queue_progress^i = 0 } }
+				set_temp_variable = { ai_highest_construction_pending_index = i }
+				set_temp_variable = { ai_queue_break = 1 }
+			}
+		}
+
+		if = {
+			limit = { zz_sk_ai_is_stage_1 = yes }
+			# Stage 1 prioritizes foundational smelting (15%) ahead of limited assembly plants (5%)
+			zz_sk_ai_queue_synthetic_rubber_refinery = yes
+			zz_sk_ai_queue_aluminium_refinery = yes
+			zz_sk_ai_queue_steel_refinery = yes
+			zz_sk_ai_queue_tank_assembly = yes
+			zz_sk_ai_queue_artillery_assembly = yes
+			zz_sk_ai_queue_engine_assembly = yes
+			zz_sk_ai_queue_air_assembly = yes
+		}
+		else = {
+			# Stage 2/3 prioritize war-production assemblies (20%/15%) ahead of minor smelting (5%/0%)
+			zz_sk_ai_queue_artillery_assembly = yes
+			zz_sk_ai_queue_tank_assembly = yes
+			zz_sk_ai_queue_air_assembly = yes
+			zz_sk_ai_queue_engine_assembly = yes
+			zz_sk_ai_queue_synthetic_rubber_refinery = yes
+			zz_sk_ai_queue_aluminium_refinery = yes
+			zz_sk_ai_queue_steel_refinery = yes
+		}
+	}
+}
+
+zz_sk_ai_construction_logic = {
+	zz_sk_ai_compute_total_factories = yes
+
+	set_temp_variable = { zz_sk_total_assemblies = num_tank_assembly }
+	add_to_temp_variable = { zz_sk_total_assemblies = num_artillery_assembly }
+	add_to_temp_variable = { zz_sk_total_assemblies = num_engine_assembly }
+	add_to_temp_variable = { zz_sk_total_assemblies = num_air_assembly }
+	add_to_temp_variable = { zz_sk_total_assemblies = ai_queued@tank_assembly }
+	add_to_temp_variable = { zz_sk_total_assemblies = ai_queued@artillery_assembly }
+	add_to_temp_variable = { zz_sk_total_assemblies = ai_queued@engine_assembly }
+	add_to_temp_variable = { zz_sk_total_assemblies = ai_queued@air_assembly }
+
+	if = {
+		limit = { zz_sk_ai_is_stage_1 = yes }
+		# Stage 1: 15% smelting, 5% assemblies, hard caps 1/1/1/2
+		set_temp_variable = { ic_ratio/synthetic_rubber_refinery = 0.05 }
+		set_temp_variable = { ic_ratio/steel_refinery = 0.05 }
+		set_temp_variable = { ic_ratio/aluminium_refinery = 0.05 }
+		set_temp_variable = { ic_ratio/tank_assembly = 0.0125 }
+		set_temp_variable = { ic_ratio/artillery_assembly = 0.0125 }
+		set_temp_variable = { ic_ratio/engine_assembly = 0.0125 }
+		set_temp_variable = { ic_ratio/air_assembly = 0.0125 }
+
+		set_temp_variable = { zz_sk_cap_tank = 1 }
+		set_temp_variable = { zz_sk_cap_artillery = 1 }
+		set_temp_variable = { zz_sk_cap_engine = 1 }
+		set_temp_variable = { zz_sk_cap_air = 2 }
+	}
+	else_if = {
+		limit = { zz_sk_ai_is_stage_2 = yes }
+		# Stage 2: 5% smelting, 20% assemblies, +1 cap per 100 total factories (exact integer floor)
+		set_temp_variable = { zz_sk_rem = zz_sk_ai_total_factories }
+		modulo_temp_variable = { zz_sk_rem = 100 }
+		set_temp_variable = { zz_sk_stage2_bonus = zz_sk_ai_total_factories }
+		subtract_from_temp_variable = { zz_sk_stage2_bonus = zz_sk_rem }
+		divide_temp_variable = { zz_sk_stage2_bonus = 100 }
+
+		set_temp_variable = { ic_ratio/steel_refinery = 0.02 }
+		set_temp_variable = { ic_ratio/aluminium_refinery = 0.02 }
+		set_temp_variable = { ic_ratio/synthetic_rubber_refinery = 0.01 }
+		set_temp_variable = { ic_ratio/tank_assembly = 0.05 }
+		set_temp_variable = { ic_ratio/artillery_assembly = 0.05 }
+		set_temp_variable = { ic_ratio/engine_assembly = 0.05 }
+		set_temp_variable = { ic_ratio/air_assembly = 0.05 }
+
+		set_temp_variable = { zz_sk_cap_tank = 1 }
+		add_to_temp_variable = { zz_sk_cap_tank = zz_sk_stage2_bonus }
+		set_temp_variable = { zz_sk_cap_artillery = 1 }
+		add_to_temp_variable = { zz_sk_cap_artillery = zz_sk_stage2_bonus }
+		set_temp_variable = { zz_sk_cap_engine = 1 }
+		add_to_temp_variable = { zz_sk_cap_engine = zz_sk_stage2_bonus }
+		set_temp_variable = { zz_sk_cap_air = 2 }
+		add_to_temp_variable = { zz_sk_cap_air = zz_sk_stage2_bonus }
+	}
+	else = {
+		# Stage 3: 0% smelting, 15% assemblies, combined <= 25 (balanced 6/7/5/7 ceilings)
+		set_temp_variable = { ic_ratio/synthetic_rubber_refinery = 0 }
+		set_temp_variable = { ic_ratio/steel_refinery = 0 }
+		set_temp_variable = { ic_ratio/aluminium_refinery = 0 }
+		set_temp_variable = { ic_ratio/tank_assembly = 0.0375 }
+		set_temp_variable = { ic_ratio/artillery_assembly = 0.0375 }
+		set_temp_variable = { ic_ratio/engine_assembly = 0.0375 }
+		set_temp_variable = { ic_ratio/air_assembly = 0.0375 }
+
+		set_temp_variable = { zz_sk_cap_tank = 6 }
+		set_temp_variable = { zz_sk_cap_artillery = 7 }
+		set_temp_variable = { zz_sk_cap_engine = 5 }
+		set_temp_variable = { zz_sk_cap_air = 7 }
+	}
+}
+
+zz_sk_ai_construction_progress = {
+	clear_temp_array = finished_constructions
+
+	if = {
+		limit = {
+			check_variable = { num_ic > 23 }
+		}
+		set_temp_variable = { max_ic_entries = num_ic }
+		divide_temp_variable = { max_ic_entries = 24 }
+		round_temp_variable = max_ic_entries
+
+		set_temp_variable = { rest_ic_entry = num_ic }
+		modulo_temp_variable = { rest_ic_entry = 24 }
+	}
+	else = {
+		set_temp_variable = { max_ic_entries = 0 }
+		set_temp_variable = { rest_ic_entry = num_ic }
+	}
+
+	if = {
+		limit = {
+			check_variable = { ai_queue^num > 0 }
+		}
+
+		for_each_loop = {
+			array = ai_queue
+			value = building
+
+			if = {
+				limit = { check_variable = { max_ic_entries > i } }
+				add_to_variable = {
+					ai_queue_progress^i = {
+						value = 3.2
+						multiply = 7
+						multiply = 24
+						multiply = {
+							value = 1
+							add = modifier@production_speed_buildings_factor
+						}
+						add = ai_queue_overflow
+					}
+				}
+			}
+			else_if = {
+				limit = { check_variable = { max_ic_entries = i } }
+				add_to_variable = {
+					ai_queue_progress^i = {
+						value = 3.2
+						multiply = 7
+						multiply = rest_ic_entry
+						multiply = {
+							value = 1
+							add = modifier@production_speed_buildings_factor
+						}
+						add = ai_queue_overflow
+					}
+				}
+			}
+			else = {
+				set_temp_variable = { break = 1 }
+			}
+
+			clear_variable = ai_queue_overflow
+
+			if = {
+				limit = {
+					check_variable = { ai_queue_progress^i > ai_queue_cost^i }
+				}
+
+				set_variable = {
+					ai_queue_overflow = {
+						value = ai_queue_progress^i
+						subtract = ai_queue_cost^i
+					}
+				}
+
+				var:ai_queue_location^i = {
+					if = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							check_variable = { building = token:steel_refinery }
+						}
+						if = {
+							limit = {
+								free_building_slots = { building = steel_refinery size > 0 include_locked = no }
+							}
+							add_building_construction = { type = steel_refinery level = 1 instant_build = yes }
+						}
+					}
+					else_if = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							check_variable = { building = token:aluminium_refinery }
+						}
+						if = {
+							limit = {
+								free_building_slots = { building = aluminium_refinery size > 0 include_locked = no }
+							}
+							add_building_construction = { type = aluminium_refinery level = 1 instant_build = yes }
+						}
+					}
+					else_if = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							check_variable = { building = token:synthetic_rubber_refinery }
+						}
+						if = {
+							limit = {
+								free_building_slots = { building = synthetic_rubber_refinery size > 0 include_locked = no }
+							}
+							add_building_construction = { type = synthetic_rubber_refinery level = 1 instant_build = yes }
+						}
+					}
+					else_if = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							check_variable = { building = token:tank_assembly }
+						}
+						if = {
+							limit = {
+								free_building_slots = { building = tank_assembly size > 0 include_locked = no }
+							}
+							add_building_construction = { type = tank_assembly level = 1 instant_build = yes }
+							add_to_variable = { ROOT.num_tank_assembly = 1 }
+						}
+					}
+					else_if = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							check_variable = { building = token:artillery_assembly }
+						}
+						if = {
+							limit = {
+								free_building_slots = { building = artillery_assembly size > 0 include_locked = no }
+							}
+							add_building_construction = { type = artillery_assembly level = 1 instant_build = yes }
+							add_to_variable = { ROOT.num_artillery_assembly = 1 }
+						}
+					}
+					else_if = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							check_variable = { building = token:engine_assembly }
+						}
+						if = {
+							limit = {
+								free_building_slots = { building = engine_assembly size > 0 include_locked = no }
+							}
+							add_building_construction = { type = engine_assembly level = 1 instant_build = yes }
+							add_to_variable = { ROOT.num_engine_assembly = 1 }
+						}
+					}
+					else_if = {
+						limit = {
+							is_fully_controlled_by = ROOT
+							check_variable = { building = token:air_assembly }
+						}
+						if = {
+							limit = {
+								free_building_slots = { building = air_assembly size > 0 include_locked = no }
+							}
+							add_building_construction = { type = air_assembly level = 1 instant_build = yes }
+							add_to_variable = { ROOT.num_air_assembly = 1 }
+						}
+					}
+
+					subtract_from_variable = { ai_queue_num@var:building = 1 }
+					clamp_variable = { var = ai_queue_num@var:building min = 0 }
+					subtract_from_variable = { ROOT.ai_queued@var:building = 1 }
+					add_to_variable = { ROOT.ai_built@var:building = 1 }
+
+					if = {
+						limit = {
+							check_variable = { ai_queue_num@var:building < 1 }
+						}
+						clear_variable = ai_queue_num@var:building
+						add_to_temp_array = { array = finished_constructions index = 0 value = i }
+					}
+					else = {
+						set_variable = { ROOT.ai_queue_progress^i = 0 }
+					}
+				}
+
+				clamp_variable = { var = ai_queued@var:building min = 0 }
+			}
+		}
+
+		for_each_loop = {
+			array = finished_constructions
+			remove_from_array = { array = ai_queue index = v }
+			remove_from_array = { array = ai_queue_cost index = v }
+			remove_from_array = { array = ai_queue_progress index = v }
+			remove_from_array = { array = ai_queue_location index = v }
+		}
+	}
+}
+
+# ---- Shared queue-budget and state-push helpers ----
+# Expected inputs for zz_sk_ai_compute_refinery_budget:
+#   zz_sk_queue_building (token), zz_sk_queue_ratio
+# Outputs: queue_limit
+zz_sk_ai_compute_refinery_budget = {
+	set_temp_variable = { queue_limit = 0 }
+	if = {
+		limit = {
+			check_variable = { zz_sk_queue_ratio > 0 }
+		}
+		set_temp_variable = {
+			max_queue = {
+				value = num_ic
+				multiply = zz_sk_queue_ratio
+				divide = 24
+				add = 0.5
+				round = yes
+			}
+		}
+		if = {
+			limit = {
+				check_variable = { ai_queued@var:zz_sk_queue_building < max_queue }
+			}
+			set_temp_variable = { queue_limit = max_queue }
+			subtract_from_temp_variable = { queue_limit = ai_queued@var:zz_sk_queue_building }
+		}
+	}
+}
+
+# Expected inputs for zz_sk_ai_compute_asm_budget:
+#   zz_sk_queue_building (token), zz_sk_queue_ratio,
+#   zz_sk_asm_share, zz_sk_asm_cap, zz_sk_asm_existing
+# Outputs: queue_limit
+zz_sk_ai_compute_asm_budget = {
+	set_temp_variable = { queue_limit = 0 }
+	set_temp_variable = { zz_sk_asm_target = num_of_military_factories }
+	multiply_temp_variable = { zz_sk_asm_target = zz_sk_asm_share }
+	round_temp_variable = zz_sk_asm_target
+	if = {
+		limit = { check_variable = { zz_sk_asm_target > zz_sk_asm_cap } }
+		set_temp_variable = { zz_sk_asm_target = zz_sk_asm_cap }
+	}
+
+	if = {
+		limit = {
+			check_variable = { zz_sk_queue_ratio > 0 }
+			zz_sk_ai_can_build_assembly = yes
+		}
+		set_temp_variable = {
+			max_queue = {
+				value = num_ic
+				multiply = zz_sk_queue_ratio
+				divide = 24
+				add = 0.5
+				round = yes
+			}
+		}
+		if = {
+			limit = { check_variable = { ai_queued@var:zz_sk_queue_building < max_queue } }
+			set_temp_variable = { queue_limit = max_queue }
+			subtract_from_temp_variable = { queue_limit = ai_queued@var:zz_sk_queue_building }
+
+			set_temp_variable = { zz_sk_asm_headroom = zz_sk_asm_target }
+			subtract_from_temp_variable = { zz_sk_asm_headroom = zz_sk_asm_existing }
+			if = {
+				limit = { check_variable = { queue_limit > zz_sk_asm_headroom } }
+				set_temp_variable = { queue_limit = zz_sk_asm_headroom }
+			}
+
+			set_temp_variable = { zz_sk_global_room = 25 }
+			subtract_from_temp_variable = { zz_sk_global_room = zz_sk_total_assemblies }
+			if = {
+				limit = { check_variable = { queue_limit > zz_sk_global_room } }
+				set_temp_variable = { queue_limit = zz_sk_global_room }
+			}
+		}
+	}
+}
+
+# Runs inside state scope (THIS = state, ROOT = country).
+# Uses zz_sk_queue_building, zz_sk_building_cost, zz_sk_is_assembly.
+zz_sk_ai_push_state_queue = {
+	subtract_from_temp_variable = { queue_limit = 1 }
+	set_variable = { ai_queue_num@var:zz_sk_queue_building = 1 }
+
+	add_to_array = { array = ROOT.ai_queue index = ai_highest_construction_pending_index value = zz_sk_queue_building }
+	add_to_array = { array = ROOT.ai_queue_cost index = ai_highest_construction_pending_index value = zz_sk_building_cost }
+	add_to_array = { array = ROOT.ai_queue_progress index = ai_highest_construction_pending_index value = 0 }
+	add_to_array = { array = ROOT.ai_queue_location index = ai_highest_construction_pending_index value = THIS }
+
+	add_to_variable = { ROOT.ai_queued@var:zz_sk_queue_building = 1 }
+	add_to_temp_variable = { ai_highest_construction_pending_index = 1 }
+	if = {
+		limit = { check_variable = { zz_sk_is_assembly = 1 } }
+		add_to_temp_variable = { zz_sk_total_assemblies = 1 }
+	}
+}
+
+zz_sk_ai_queue_steel_refinery = {
+	if = {
+		limit = { zz_sk_ai_can_build_steel_refinery = yes }
+		set_temp_variable = { zz_sk_queue_building = token:steel_refinery }
+		set_temp_variable = { zz_sk_queue_ratio = ic_ratio/steel_refinery }
+		zz_sk_ai_compute_refinery_budget = yes
+
+		if = {
+			limit = { check_variable = { queue_limit > 0 } }
+			set_temp_variable = { zz_sk_is_assembly = 0 }
+			set_temp_variable = { zz_sk_building_cost = constant:building.cost.steel_refinery }
+			every_owned_state = {
+				limit = {
+					check_variable = { queue_limit > 0 }
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = steel_refinery size > 0 include_locked = no }
+					check_variable = { ai_queue_num@steel_refinery = 0 }
+				}
+				zz_sk_ai_push_state_queue = yes
+			}
+		}
+	}
+}
+
+zz_sk_ai_queue_aluminium_refinery = {
+	if = {
+		limit = { zz_sk_ai_can_build_aluminium_refinery = yes }
+		set_temp_variable = { zz_sk_queue_building = token:aluminium_refinery }
+		set_temp_variable = { zz_sk_queue_ratio = ic_ratio/aluminium_refinery }
+		zz_sk_ai_compute_refinery_budget = yes
+
+		if = {
+			limit = { check_variable = { queue_limit > 0 } }
+			set_temp_variable = { zz_sk_is_assembly = 0 }
+			set_temp_variable = { zz_sk_building_cost = constant:building.cost.aluminium_refinery }
+			every_owned_state = {
+				limit = {
+					check_variable = { queue_limit > 0 }
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = aluminium_refinery size > 0 include_locked = no }
+					check_variable = { ai_queue_num@aluminium_refinery = 0 }
+				}
+				zz_sk_ai_push_state_queue = yes
+			}
+		}
+	}
+}
+
+zz_sk_ai_queue_synthetic_rubber_refinery = {
+	if = {
+		limit = { zz_sk_ai_can_build_synthetic_rubber_refinery = yes }
+		set_temp_variable = { zz_sk_queue_building = token:synthetic_rubber_refinery }
+		set_temp_variable = { zz_sk_queue_ratio = ic_ratio/synthetic_rubber_refinery }
+		zz_sk_ai_compute_refinery_budget = yes
+
+		if = {
+			limit = { check_variable = { queue_limit > 0 } }
+			set_temp_variable = { zz_sk_is_assembly = 0 }
+			set_temp_variable = { zz_sk_building_cost = constant:building.cost.synthetic_rubber_refinery }
+			every_owned_state = {
+				limit = {
+					check_variable = { queue_limit > 0 }
+					is_fully_controlled_by = ROOT
+					free_building_slots = { building = synthetic_rubber_refinery size > 0 include_locked = no }
+					check_variable = { ai_queue_num@synthetic_rubber_refinery = 0 }
+				}
+				zz_sk_ai_push_state_queue = yes
+			}
+		}
+	}
+}
+
+# ---- Assembly plants (Stage 1: 1/1/1/2, Stage 2: +1 per 100 factories, Stage 3: <=25 combined) ----
+
+zz_sk_ai_queue_tank_assembly = {
+	set_temp_variable = { zz_sk_queue_building = token:tank_assembly }
+	set_temp_variable = { zz_sk_queue_ratio = ic_ratio/tank_assembly }
+	set_temp_variable = { zz_sk_asm_share = 0.1 }
+	set_temp_variable = { zz_sk_asm_cap = zz_sk_cap_tank }
+	set_temp_variable = { zz_sk_asm_existing = num_tank_assembly }
+	add_to_temp_variable = { zz_sk_asm_existing = ai_queued@tank_assembly }
+	zz_sk_ai_compute_asm_budget = yes
+
+	if = {
+		limit = { check_variable = { queue_limit > 0 } }
+		set_temp_variable = { zz_sk_is_assembly = 1 }
+		set_temp_variable = { zz_sk_building_cost = constant:building.cost.tank_assembly }
+		every_owned_state = {
+			limit = {
+				check_variable = { queue_limit > 0 }
+				is_fully_controlled_by = ROOT
+				free_building_slots = { building = tank_assembly size > 0 include_locked = no }
+				check_variable = { ai_queue_num@tank_assembly = 0 }
+			}
+			zz_sk_ai_push_state_queue = yes
+		}
+	}
+}
+
+zz_sk_ai_queue_artillery_assembly = {
+	set_temp_variable = { zz_sk_queue_building = token:artillery_assembly }
+	set_temp_variable = { zz_sk_queue_ratio = ic_ratio/artillery_assembly }
+	set_temp_variable = { zz_sk_asm_share = 0.15 }
+	set_temp_variable = { zz_sk_asm_cap = zz_sk_cap_artillery }
+	set_temp_variable = { zz_sk_asm_existing = num_artillery_assembly }
+	add_to_temp_variable = { zz_sk_asm_existing = ai_queued@artillery_assembly }
+	zz_sk_ai_compute_asm_budget = yes
+
+	if = {
+		limit = { check_variable = { queue_limit > 0 } }
+		set_temp_variable = { zz_sk_is_assembly = 1 }
+		set_temp_variable = { zz_sk_building_cost = constant:building.cost.artillery_assembly }
+		every_owned_state = {
+			limit = {
+				check_variable = { queue_limit > 0 }
+				is_fully_controlled_by = ROOT
+				free_building_slots = { building = artillery_assembly size > 0 include_locked = no }
+				check_variable = { ai_queue_num@artillery_assembly = 0 }
+			}
+			zz_sk_ai_push_state_queue = yes
+		}
+	}
+}
+
+zz_sk_ai_queue_engine_assembly = {
+	set_temp_variable = { zz_sk_queue_building = token:engine_assembly }
+	set_temp_variable = { zz_sk_queue_ratio = ic_ratio/engine_assembly }
+	set_temp_variable = { zz_sk_asm_share = 0.1 }
+	set_temp_variable = { zz_sk_asm_cap = zz_sk_cap_engine }
+	set_temp_variable = { zz_sk_asm_existing = num_engine_assembly }
+	add_to_temp_variable = { zz_sk_asm_existing = ai_queued@engine_assembly }
+	zz_sk_ai_compute_asm_budget = yes
+
+	if = {
+		limit = { check_variable = { queue_limit > 0 } }
+		set_temp_variable = { zz_sk_is_assembly = 1 }
+		set_temp_variable = { zz_sk_building_cost = constant:building.cost.engine_assembly }
+		every_owned_state = {
+			limit = {
+				check_variable = { queue_limit > 0 }
+				is_fully_controlled_by = ROOT
+				free_building_slots = { building = engine_assembly size > 0 include_locked = no }
+				check_variable = { ai_queue_num@engine_assembly = 0 }
+			}
+			zz_sk_ai_push_state_queue = yes
+		}
+	}
+}
+
+zz_sk_ai_queue_air_assembly = {
+	set_temp_variable = { zz_sk_queue_building = token:air_assembly }
+	set_temp_variable = { zz_sk_queue_ratio = ic_ratio/air_assembly }
+	set_temp_variable = { zz_sk_asm_share = 0.1 }
+	set_temp_variable = { zz_sk_asm_cap = zz_sk_cap_air }
+	set_temp_variable = { zz_sk_asm_existing = num_air_assembly }
+	add_to_temp_variable = { zz_sk_asm_existing = ai_queued@air_assembly }
+	zz_sk_ai_compute_asm_budget = yes
+
+	if = {
+		limit = { check_variable = { queue_limit > 0 } }
+		set_temp_variable = { zz_sk_is_assembly = 1 }
+		set_temp_variable = { zz_sk_building_cost = constant:building.cost.air_assembly }
+		every_owned_state = {
+			limit = {
+				check_variable = { queue_limit > 0 }
+				is_fully_controlled_by = ROOT
+				free_building_slots = { building = air_assembly size > 0 include_locked = no }
+				check_variable = { ai_queue_num@air_assembly = 0 }
+			}
+			zz_sk_ai_push_state_queue = yes
+		}
+	}
+}
+
+# ---- AI main factory cap ----
+# Total main factories (industrial_complex + arms_factory + dockyard) per AI
+# country are scaled from its 1936 baseline using Germany (134 -> 600) and
+# globally capped at 600 (never below the country's own 1936 baseline).
+# Reaching the cap sets zz_sk_ai_at_factory_cap (activating negative building_target
+# weights in ai_strategy) instead of letting engine AI fight weekly trims.
+
+zz_sk_ai_enforce_factory_cap = {
+	zz_sk_ai_compute_total_factories = yes
+
+	if = {
+		limit = { NOT = { has_country_flag = zz_sk_ai_cap_baseline_set } }
+		set_country_flag = zz_sk_ai_cap_baseline_set
+		set_variable = { zz_sk_ai_base_total = zz_sk_ai_total_factories }
+	}
+
+	if = {
+		limit = { NOT = { has_country_flag = zz_sk_ai_cap_v2_set } }
+		set_country_flag = zz_sk_ai_cap_v2_set
+
+		set_temp_variable = { zz_sk_ai_cap_calc = zz_sk_ai_base_total }
+		multiply_temp_variable = { zz_sk_ai_cap_calc = 600 }
+		set_temp_variable = { zz_sk_ai_ger_base = 134 }
+		divide_temp_variable = { zz_sk_ai_cap_calc = zz_sk_ai_ger_base }
+		round_temp_variable = zz_sk_ai_cap_calc
+
+		if = {
+			limit = { check_variable = { zz_sk_ai_cap_calc > 600 } }
+			set_temp_variable = { zz_sk_ai_cap_calc = 600 }
+		}
+
+		if = {
+			limit = { check_variable = { zz_sk_ai_cap_calc < zz_sk_ai_base_total } }
+			set_variable = { zz_sk_ai_cap_total = zz_sk_ai_base_total }
+		}
+		else = {
+			set_variable = { zz_sk_ai_cap_total = zz_sk_ai_cap_calc }
+		}
+	}
+
+	set_temp_variable = { zz_sk_ai_excess = zz_sk_ai_total_factories }
+	subtract_from_temp_variable = { zz_sk_ai_excess = zz_sk_ai_cap_total }
+
+	if = {
+		limit = { NOT = { check_variable = { zz_sk_ai_excess < 0 } } }
+		set_country_flag = zz_sk_ai_at_factory_cap
+	}
+	else_if = {
+		limit = { has_country_flag = zz_sk_ai_at_factory_cap }
+		clr_country_flag = zz_sk_ai_at_factory_cap
+	}
+
+	if = {
+		limit = { check_variable = { zz_sk_ai_excess > 0 } }
+		zz_sk_ai_trim_excess_factories = yes
+		zz_sk_ai_trim_excess_factories = yes
+		zz_sk_ai_trim_excess_factories = yes
+		zz_sk_ai_trim_excess_factories = yes
+	}
+}
+
+zz_sk_ai_trim_excess_factories = {
+	if = {
+		limit = { check_variable = { zz_sk_ai_excess > 0 } }
+		set_temp_variable = { zz_sk_ai_trim_ic = num_of_civilian_factories }
+		set_temp_variable = { zz_sk_ai_trim_mil = num_of_military_factories }
+		set_temp_variable = { zz_sk_ai_trim_dock = num_of_naval_factories }
+
+		if = {
+			limit = {
+				check_variable = { zz_sk_ai_trim_ic > 0 }
+				NOT = { check_variable = { zz_sk_ai_trim_ic < zz_sk_ai_trim_mil } }
+				NOT = { check_variable = { zz_sk_ai_trim_ic < zz_sk_ai_trim_dock } }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					industrial_complex > 0
+				}
+				remove_building = {
+					type = industrial_complex
+					level = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { zz_sk_ai_trim_mil > 0 }
+				NOT = { check_variable = { zz_sk_ai_trim_mil < zz_sk_ai_trim_ic } }
+				NOT = { check_variable = { zz_sk_ai_trim_mil < zz_sk_ai_trim_dock } }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					arms_factory > 0
+				}
+				remove_building = {
+					type = arms_factory
+					level = 1
+				}
+			}
+		}
+		else_if = {
+			limit = {
+				check_variable = { zz_sk_ai_trim_dock > 0 }
+				NOT = { check_variable = { zz_sk_ai_trim_dock < zz_sk_ai_trim_ic } }
+				NOT = { check_variable = { zz_sk_ai_trim_dock < zz_sk_ai_trim_mil } }
+			}
+			random_owned_controlled_state = {
+				limit = {
+					is_fully_controlled_by = ROOT
+					dockyard > 0
+				}
+				remove_building = {
+					type = dockyard
+					level = 1
+				}
+			}
+		}
+
+		subtract_from_temp_variable = { zz_sk_ai_excess = 1 }
+	}
+}
+
+# Lightweight weekly/startup telemetry for GER/FRA/RUS factory benchmark tool (reads game.log).
+zz_sk_log_bench_stats = {
+	if = {
+		limit = {
+			OR = {
+				tag = GER
+				tag = FRA
+				tag = RUS
+			}
+		}
+		set_temp_variable = { zz_sk_bench_stage = 3 }
+		if = {
+			limit = { zz_sk_ai_is_stage_1 = yes }
+			set_temp_variable = { zz_sk_bench_stage = 1 }
+		}
+		else_if = {
+			limit = { zz_sk_ai_is_stage_2 = yes }
+			set_temp_variable = { zz_sk_bench_stage = 2 }
+		}
+		set_temp_variable = { zz_sk_bench_krai = 0 }
+		if = {
+			limit = { has_global_flag = zz_sk_krai_active }
+			set_temp_variable = { zz_sk_bench_krai = 1 }
+		}
+		log = "SK_BENCH|[?global.year|0]|[GetDateText]|[THIS.GetTag]|[?num_of_civilian_factories|0]|[?num_of_military_factories|0]|[?num_of_naval_factories|0]|[?zz_sk_ai_cap_total|0]|[?zz_sk_bench_stage|0]|[?zz_sk_bench_krai|0]|[?num_tank_assembly|0]|[?num_artillery_assembly|0]|[?num_engine_assembly|0]|[?num_air_assembly|0]|[?num_refinery@steel|0]|[?num_refinery@aluminium|0]|[?num_refinery@rubber|0]"
+	}
+}

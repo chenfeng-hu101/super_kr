@@ -1,0 +1,18 @@
+# Stops AI aircraft production once deployed air force exceeds the cap (lag prevention).
+zz_sk_ai_air_cap = {
+	enable = {
+		has_deployed_air_force_size = { size > 4000 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = equipment_production_factor id = fighter value = -100 }
+	ai_strategy = { type = equipment_production_factor id = heavy_fighter value = -100 }
+	ai_strategy = { type = equipment_production_factor id = interceptor value = -100 }
+	ai_strategy = { type = equipment_production_factor id = tactical_bomber value = -100 }
+	ai_strategy = { type = equipment_production_factor id = strategic_bomber value = -100 }
+	ai_strategy = { type = equipment_production_factor id = cas value = -100 }
+	ai_strategy = { type = equipment_production_factor id = naval_bomber value = -100 }
+	ai_strategy = { type = equipment_production_factor id = scout_plane value = -100 }
+	ai_strategy = { type = equipment_production_factor id = maritime_patrol_plane value = -100 }
+	ai_strategy = { type = equipment_production_factor id = air_transport value = -100 }
+}

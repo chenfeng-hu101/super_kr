@@ -1,0 +1,51 @@
+state = {
+	id = 529
+	name = "STATE_529"
+	manpower = 3137563
+	state_category = eight
+	resources = {
+		iron = 200
+	}
+
+
+	history = {
+		owner = JAP
+		add_core_of = JAP
+
+		add_to_array = { state_victory_points = 1092 }
+		victory_points = { 1092 20 } #Hiroshima
+
+		add_to_array = { state_victory_points = 7212 }
+		victory_points = { 7212 10 } #Okayama
+
+		buildings = {
+			air_assembly = 1
+			artillery_assembly = 2
+			tank_assembly = 2
+			infrastructure = 4
+			air_base = 3
+			dockyard = 4
+			arms_factory = 1
+			industrial_complex = 9
+			fuel_silo = 1
+			1092 = {
+				naval_base = 10
+				naval_facility = 1 #Kure Naval Arsenal
+				naval_headquarters = {
+					level = 1
+					allowed = { has_dlc = "No Compromise, No Surrender" }
+				}
+			}
+			9968 = {
+				dam = 1 #Taishakugawa Dam
+			}
+			7212 = {
+				landmark_okayama_castle = 1
+			}
+		}
+	}
+
+	provinces = {
+		1092 4197 7212 9968 11946
+	}
+}

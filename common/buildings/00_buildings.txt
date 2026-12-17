@@ -1,0 +1,1480 @@
+# ============================================================================
+# Super KR - 建筑定义（移植自 Black ICE，workshop 1851181613）
+# 整份覆盖 Kaiserreich 的 common/buildings/00_buildings.txt。
+# ----------------------------------------------------------------------------
+# 已注释掉的 BICE 假建筑（原本给 BICE 的 UI 做建筑分类/占槽，不改 UI 就必须停用）：
+#   radar_station_fake
+#   air_base_fake
+#   shared_slot
+#   concentric_cirle
+#   security_branch
+#   pl4
+#   pl5
+#   p155
+#   pl6
+#   pl11
+#   p156
+#   dummy
+#   dummy_1
+#   dummy_3
+# 文件末尾追加了 KR 独有建筑，并启用了 dam_spawn / locks_spawn，
+# 否则 KR 的国策、州历史与地图模型会引用到不存在的键。
+# ============================================================================
+
+buildings = {
+
+	# show_on_map:
+	#    if provincial = yes, then show_on_map = X is amount per each province
+	#    if provincial = no, then show_on_map = X is amount per state
+	
+	
+	## IMPORTANT!!! -> If you change building costs, also change them common/script_constants/building_constants.txt
+	
+	## EVEN MORE IMPORTANT!!! If you change properties of buildings, make sure to update their tooltip!
+	# NOT ALL BUILDINGS HAVE A DYNAMICALLY CREATED TOOLTIP!!!
+	
+	iron_mine = {
+		show_on_map = 0
+		base_cost = 6000
+		icon_frame = 30
+		value = 1
+		damage_factor = 0
+		state_damage_modifier = { iron_damaged }
+		repair_speed_factor = 0.2
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	coal_mine = {
+		show_on_map = 0
+		base_cost = 6000
+		icon_frame = 30
+		value = 1
+		damage_factor = 0
+		state_damage_modifier = { coal_damaged }
+		repair_speed_factor = 0.2
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	bauxite_mine = {
+		show_on_map = 0
+		base_cost = 6000
+		icon_frame = 30
+		value = 1
+		damage_factor = 0
+		state_damage_modifier = { bauxite_damaged }
+		repair_speed_factor = 0.2
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	oil_refinery = {
+		show_on_map = 0
+		base_cost = 6000
+		icon_frame = 30
+		value = 1
+		damage_factor = 0
+		state_damage_modifier = { oil_damaged }
+		repair_speed_factor = 0.2
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	operation_oil_refinery = {
+		show_on_map = 0
+		base_cost = 6000
+		icon_frame = 30
+		value = 1
+		damage_factor = 0
+		state_damage_modifier = { operation_oil_damaged }
+		repair_speed_factor = 0.2
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	
+#---- disabled fake building: radar_station_fake ----
+#	radar_station_fake = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = -1
+#		is_buildable = no
+#		
+#		level_cap = {
+#			state_max = 5
+#			group_by = radar_station
+#		}
+#	}
+
+#---- disabled fake building: air_base_fake ----
+#	air_base_fake = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = -1
+#		is_buildable = no
+#		
+#		level_cap = {
+#			state_max = 15
+#			group_by = air_base
+#		}
+#	}
+
+	aluminium_max_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		local_resources_aluminium = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 30
+		}
+	}
+	aluminium_rest_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		local_resources_aluminium = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	steel_max_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		local_resources_steel = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 30
+		}
+	}
+	steel_rest_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		local_resources_steel = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	rubber_max_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		local_resources_rubber = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 30
+		}
+	}
+	rubber_rest_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		local_resources_rubber = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	fuel_max_output = {
+		show_on_map = 0
+		base_cost = 1
+		icon_frame = 30
+		value = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		country_modifiers = {
+			modifiers = {
+				fuel_gain_from_states = 2.5
+			}
+		}
+		level_cap = {
+			state_max = 30
+		}
+	}
+#	front_region_and_nearby = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = -1
+#		
+#		level_cap = {
+#			state_max = 1
+#		}
+#	}
+	
+	# State buildings
+	infrastructure = {
+		show_on_map = 0
+		base_cost = 4000
+		icon_frame = 1
+		infrastructure = yes
+		value = 10
+		affects_energy = yes
+		damage_factor = 0.5
+		show_modifier = yes
+		per_level_extra_cost = 1000
+		allied_build = yes
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			state_max = 10
+		}
+		country_modifiers = {
+			modifiers = {
+				max_fuel_building = 0.6 #k
+			}
+		}
+	}
+	air_base = {
+		show_on_map = 1
+		base_cost = 600
+		per_level_extra_cost = 300
+		icon_frame = 2
+		air_base = yes
+		value = 3
+		damage_factor = 0.3
+		allied_build = yes
+		
+		level_cap = {
+			state_max = 15
+			group_by = air_base
+		}
+	}
+	anti_air_building = {
+		show_on_map = 3
+		base_cost = 3500
+		per_level_extra_cost = 1000
+		icon_frame = 3
+		anti_air = yes
+		disabled_in_dmz = yes
+		air_defence = 1
+		damage_factor = 0.1
+		value = 2
+		
+		level_cap = {
+			state_max = 6
+		}
+	}
+	radar_station = {
+		show_on_map = 1
+		base_cost = 4000
+		per_level_extra_cost = 3000
+		icon_frame = 4
+		radar = yes
+		damage_factor = 0.5
+		value = 4
+		allied_build = yes
+		
+		level_cap = {
+			state_max = 5
+			group_by = radar_station
+		}
+	}
+	research_centre = {
+		show_on_map = 0
+		base_cost = 7200
+		#per_controlled_building_extra_cost = 800
+		icon_frame = 31
+		value = 0
+		damage_factor = -1
+		is_buildable = no
+		
+		level_cap = {
+			state_max = 1
+		}
+	}
+	
+	# Shared buildings
+	industrial_complex = {
+		show_on_map = 6
+		base_cost = 8000
+		base_cost_conversion = 4800
+		general_production = 1
+		icon_frame = 8
+		value = 12
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 40
+		}
+	}
+	arms_factory = {
+		show_on_map = 6
+		base_cost = 8000
+		base_cost_conversion = 4800
+		military_production = 1
+		icon_frame = 9
+		value = 9
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 40
+		}
+	}
+	dockyard = {
+		show_on_map = 1
+		show_on_map_meshes = 3
+		base_cost = 24000
+		only_costal = yes
+		naval_production = 1
+		icon_frame = 5
+		value = 6
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 20
+		}
+	}
+	
+	shipyard = {
+		show_on_map = 0
+		base_cost = 12500
+		icon_frame = 26
+		only_costal = yes
+		value = 2
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 4
+		}
+	}
+	subyard = {
+		show_on_map = 0
+		base_cost = 7500
+		icon_frame = 27
+		only_costal = yes
+		value = 2
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 4
+		}
+	}
+
+	# Assemblies
+	artillery_assembly = {
+		show_on_map = 0
+		base_cost = 5000
+		icon_frame = 20
+		#local_resources_artillery_production = 7
+		value = 10
+		infrastructure_construction_effect = yes
+		tags = { assembly }
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 24
+		}
+	}
+	engine_assembly = {
+		show_on_map = 0
+		base_cost = 7500
+		icon_frame = 19
+		#local_resources_engine_production = 7
+		value = 10
+		infrastructure_construction_effect = yes
+		tags = { assembly }
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 24
+		}
+	}
+	tank_assembly = {
+		show_on_map = 0
+		base_cost = 10000
+		icon_frame = 18
+		#local_resources_tank_production = 6
+		value = 10
+		infrastructure_construction_effect = yes
+		tags = { assembly }
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 16
+		}
+	}
+	air_assembly = {
+		show_on_map = 0
+		base_cost = 10000
+		icon_frame = 24
+		#local_resources_air_production = 6
+		value = 10
+		infrastructure_construction_effect = yes
+		tags = { assembly }
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 16
+		}
+	}
+
+
+#---- disabled fake building: shared_slot ----
+#	shared_slot = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+#---- disabled fake building: concentric_cirle ----
+#	concentric_cirle = {
+#		show_on_map = 0
+#		base_cost = 999999
+#		base_cost_conversion = 999999
+#		icon_frame = 30
+#		value = 1
+#		general_production = 1
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+	
+	#pl1 = {
+	#	show_on_map = 0
+	#	base_cost = 1
+	#	icon_frame = 30
+	#	value = 0
+	#	shares_slots = yes
+	#}
+#---- disabled fake building: security_branch ----
+#	security_branch = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+	
+#---- disabled fake building: pl4 ----
+#	pl4 = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+#---- disabled fake building: pl5 ----
+#	pl5 = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+#---- disabled fake building: p155 ----
+#	p155 = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+	
+	steel_refinery = {
+		show_on_map = 0
+		base_cost = 4400
+		icon_frame = 14
+		refinery = yes
+		value = 6
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 30
+		}
+	}
+	aluminium_refinery = {
+		show_on_map = 0
+		base_cost = 4400
+		icon_frame = 15
+		refinery = yes
+		value = 6
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 25
+		}
+	}
+	synthetic_refinery = {
+		show_on_map = 1
+		base_cost = 25000
+		icon_frame = 11
+		refinery = yes
+		value = 6
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 4
+		}
+	}
+	synthetic_rubber_refinery = {
+		show_on_map = 0
+		base_cost = 27000
+		icon_frame = 13
+		refinery = yes
+		value = 6
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 4
+		}
+	}
+
+
+	#---- from BICE: power_plant / hydro_power (electricity circuit removed, effect = construction speed) ----
+	power_plant = {
+		show_on_map = 0
+		base_cost = 8000
+		icon_frame = 21
+		value = 4
+		infrastructure_construction_effect = yes
+
+		show_modifier = yes
+		state_modifiers = {
+			state_production_speed_buildings_factor = 0.05
+			local_factory_energy_consumption = -0.05
+		}
+
+		level_cap = {
+			shares_slots = yes
+			state_max = 30
+		}
+	}
+
+	hydro_power = {
+		show_on_map = 0
+		base_cost = 7000
+		icon_frame = 22
+		value = 6
+		repair_speed_factor = 0.2
+
+		show_modifier = yes
+		state_modifiers = {
+			state_production_speed_buildings_factor = 0.15
+		}
+
+		level_cap = {
+			shares_slots = yes
+			state_max = 20
+		}
+	}
+
+	#---- KR keystone: kept as inert trigger-satisfier (KR decisions test energy_infrastructure = yes)
+	energy_infrastructure = {
+		base_cost = 12000
+		icon_frame = 30
+		value = 1
+		affects_energy = yes
+
+		show_modifier = yes
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+			group_by = infrastructure_keystone
+		}
+		state_modifiers = {
+			local_factory_energy_consumption_per_infrastructure = -0.075
+		}
+	}
+
+#---- disabled fake building: p156 ----
+#	p156 = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+	
+	fuel_silo = {
+		show_on_map = 1
+		base_cost = 14400
+		icon_frame = 12
+		value = 5
+		damage_factor = 0.5
+		infrastructure_construction_effect = yes
+		fuel_silo = yes
+		show_modifier = yes
+		
+		country_modifiers = {
+			modifiers = {
+				max_fuel_building = 75.0 #k
+			}
+		}
+		level_cap = {
+			shares_slots = yes
+		}
+	}
+	storage = {
+		show_on_map = 0
+		base_cost = 10000
+		icon_frame = 25
+		fuel_silo = yes
+		value = 1
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 1
+		}
+	}
+	
+#---- disabled fake building: pl6 ----
+#	pl6 = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+#---- disabled fake building: dummy ----
+#	dummy = { 
+#		show_on_map = 0
+#		base_cost = 90000
+#		base_cost_conversion = 100000
+#		military_production = 0
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 20
+#		}
+#	}
+
+#---- disabled fake building: dummy_1 ----
+#	dummy_1 = { 
+#		show_on_map = 0
+#		base_cost = 90000
+#		base_cost_conversion = 100000
+#		military_production = 0
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 20
+#		}
+#	}
+
+#---- disabled fake building: dummy_3 ----
+#	dummy_3 = { #Equipment Factories
+#		show_on_map = 0
+#		base_cost = 90000
+#		base_cost_conversion = 100000
+#		military_production = 0
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+#---- disabled fake building: pl11 ----
+#	pl11 = {
+#		show_on_map = 0
+#		base_cost = 1
+#		icon_frame = 30
+#		value = 0
+#		damage_factor = 0.001
+#		
+#		level_cap = {
+#			shares_slots = yes
+#			state_max = 1
+#		}
+#	}
+
+	
+	nuclear_reactor = {
+		show_on_map = 1
+		missing_tech_loc = { 
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = sp_nuclear_reactor
+		}
+		base_cost = 100000
+		icon_frame = 17
+		nuclear_reactor = yes
+		value = 6
+		spawn_point = nuclear_reactor_spawn
+		tags = { specialization_nuclear }
+		infrastructure_construction_effect = yes
+		
+		country_modifiers = {
+			modifiers = {
+				nuclear_production_factor = 3
+				specialization_nuclear_speed_factor = 0.05
+				thermonuclear_production_factor = 2
+			}
+		}
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 2
+			group_by = reactors
+		}
+	}
+	
+	nuclear_reactor_heavy_water = {
+		show_on_map = 1
+		missing_tech_loc = { 
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = sp_nuclear_reactor
+		}
+		base_cost = 80000
+		icon_frame = 37
+		nuclear_reactor = yes
+		value = 6
+		spawn_point = nuclear_reactor_spawn
+		tags = { specialization_nuclear }
+		infrastructure_construction_effect = yes
+		
+		country_modifiers = {
+			modifiers = {
+				nuclear_production_factor = 2
+				specialization_nuclear_speed_factor = 0.05
+				thermonuclear_production_factor = 1
+			}
+		}
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 2
+			group_by = reactors
+		}
+	}
+	
+	recruitment_building = {
+		show_on_map = 0
+		base_cost = 6400
+		icon_frame = 43
+		disabled_in_dmz = yes
+		value = 0
+		infrastructure_construction_effect = no
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 1
+		}
+		show_modifier = yes
+		state_modifiers = {
+			local_manpower = 0.1
+			local_non_core_manpower = 0.03
+		}
+	}
+	police_station = {
+		show_on_map = 0
+		base_cost = 7600
+		icon_frame = 40
+		value = 0
+		infrastructure_construction_effect = no
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 1
+		}
+		show_modifier = yes
+		state_modifiers = {
+			resistance_growth = -0.1
+			required_garrison_factor = -0.05
+		}
+	}
+	nuclear_facility = {
+		show_on_map = 1
+		base_cost = 40000
+		per_controlled_building_extra_cost = 20000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 36
+		value = 1
+		spawn_point = special_project_facility_spawn
+		specialization = { specialization_nuclear }
+		need_supply = yes
+		need_detection = yes
+		detecting_intel_type = civilian
+		tags = { facility }
+		disabled_in_dmz = yes
+		special_icon = GFX_specialization_nuclear
+		infrastructure_construction_effect = yes
+		#state_damage_modifier = { conscription_exemptions_granted }
+		#construction_speed_factor = {
+		#	trigger = {
+		#		OR = {
+		#			state = 56
+		#			state = 59
+		#			state = 64
+		#		}
+		#	}
+		#	factor = 10
+		#}
+		level_cap = {
+			province_max = 1
+			state_max = 1
+			group_by = special_project_facility
+		}
+	}
+
+	electronics_facility = {
+		show_on_map = 1
+		base_cost = 25000
+		per_controlled_building_extra_cost = 12500
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 47
+		value = 1
+		spawn_point = special_project_facility_spawn 
+		specialization = { specialization_electronics }
+		tags = { facility }
+		need_supply = yes
+		need_detection = yes
+		detecting_intel_type = civilian
+		disabled_in_dmz = yes
+		special_icon = GFX_specialization_electronics
+		infrastructure_construction_effect = yes
+		level_cap = {
+			province_max = 1
+			state_max = 1
+			group_by = special_project_facility
+		}
+	}
+
+	air_facility = {
+		show_on_map = 1
+		base_cost = 30000
+		per_controlled_building_extra_cost = 15000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 33
+		value = 1
+		spawn_point = special_project_facility_spawn 
+		specialization = { specialization_air }
+		tags = { facility }
+		need_supply = yes
+		need_detection = yes
+		detecting_intel_type = airforce
+		disabled_in_dmz = yes
+		special_icon = GFX_specialization_air
+		infrastructure_construction_effect = yes
+		level_cap = {
+			province_max = 1
+			state_max = 1
+			group_by = special_project_facility
+		}
+	}
+
+	land_facility = {
+		show_on_map = 1
+		base_cost = 30000
+		per_controlled_building_extra_cost = 15000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 35
+		value = 1
+		spawn_point = special_project_facility_spawn 
+		specialization = { specialization_land }
+		tags = { facility }
+		disabled_in_dmz = yes
+		need_supply = yes
+		need_detection = yes
+		detecting_intel_type = army
+		special_icon = GFX_specialization_land
+		infrastructure_construction_effect = yes
+		level_cap = {
+			province_max = 1
+			state_max = 1
+			group_by = special_project_facility
+		}
+	}
+	
+	naval_facility = {
+		show_on_map = 1
+		base_cost = 30000
+		per_controlled_building_extra_cost = 15000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 34
+		value = 1
+		spawn_point = naval_base_spawn 
+		specialization = { specialization_naval }
+		tags = { facility }
+		disabled_in_dmz = yes
+		need_supply = yes
+		need_detection = yes
+		detecting_intel_type = navy
+		special_icon = GFX_specialization_naval
+		infrastructure_construction_effect = yes
+		level_cap = {
+			province_max = 1
+			state_max = 1
+			group_by = special_project_facility
+		}
+		only_costal = yes
+	}
+	
+	# Province buildings
+	supply_node = {
+		show_on_map = 1
+		base_cost = 32000
+		disabled_in_dmz = yes
+		icon_frame = 45
+		value = 10
+		centered = yes
+		supply_node = yes
+		damage_factor = 0.1
+		allied_build = yes
+		always_shown = yes
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			province_max = 1
+		}
+	}	
+	naval_base = {
+		show_on_map = 1
+		show_on_map_meshes = 3
+		always_shown = yes
+		base_cost = 10000
+		per_level_extra_cost = -250
+		spawn_point = naval_base_spawn 
+		only_costal = yes
+		is_port = yes
+		damage_factor = 0.5
+		icon_frame = 10
+		value = 4
+		allied_build = yes
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			province_max = 10
+		}
+	}
+	bunker = {
+		show_on_map = 1
+		has_destroyed_mesh = yes
+		base_cost = 4500
+		per_level_extra_cost = 2500
+		disabled_in_dmz = yes
+		icon_frame = 6
+		land_fort = 1
+		value = 4
+		damage_factor = 0.05
+		spawn_point = fort_spawn
+		
+		level_cap = {
+			province_max = 12
+		}
+	}
+	pillbox = {
+		show_on_map = 1
+		has_destroyed_mesh = yes
+		base_cost = 3000
+		disabled_in_dmz = yes
+		icon_frame = 28
+		land_fort = 1
+		value = 4
+		damage_factor = 0.05
+		allied_build = yes
+		spawn_point = fort_spawn
+		
+		level_cap = {
+			province_max = 1
+		}
+	}
+	coastal_bunker = {
+		show_on_map = 1
+		has_destroyed_mesh = yes
+		base_cost = 7000
+		per_level_extra_cost = 3500
+		disabled_in_dmz = yes
+		only_costal = yes
+		icon_frame = 7
+		naval_fort = 1
+		value = 4
+		damage_factor = 0.05
+		
+		level_cap = {
+			province_max = 10
+		}
+	}
+	rail_way = {
+		base_cost = 2000
+		per_level_extra_cost = 400
+		disabled_in_dmz = no
+		icon_frame = 46
+		value = 3
+		damage_factor = 0.25
+		infrastructure_construction_effect = yes
+		
+		level_cap = {
+			province_max = 5
+		}
+	}
+	
+
+	stronghold_network = { #needs to be last as it gives boni to bunkers
+		show_on_map = 1
+		missing_tech_loc = { 
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = sp_land_stronghold_network
+		}
+		has_destroyed_mesh = yes
+		base_cost = 20000
+		disabled_in_dmz = yes
+		icon_frame = 29
+		value = 1
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+		}
+		show_modifier = yes
+		state_modifiers = {
+			state_bunker_max_level_terrain_limit = 2
+			state_coastal_bunker_max_level_terrain_limit = 2
+			
+			#local_supplies_for_controller = 0.1
+			enemy_attrition = 0.1
+			
+			land_bunker_effectiveness_factor = 0.25
+			coastal_bunker_effectiveness_factor = 0.25
+		}
+		country_modifiers = {
+			modifiers = {
+				cas_damage_reduction = 0.15
+			}
+		}		
+	}
+	rocket_site = {
+		show_on_map = 1
+		base_cost = 12800
+		icon_frame = 16
+		rocket_production = 0
+		rocket_launch_capacity = 1
+		value = 2
+		tags = { specialization_rockets }
+		infrastructure_construction_effect = yes
+		disabled_in_dmz = yes
+		spawn_point = rocket_site_spawn
+		
+		show_modifier = yes
+		country_modifiers = {
+			modifiers = {
+				sp_tag_rocket_speed_factor = 0.05
+			}
+		}
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 5
+			exclusive_with = mega_gun_emplacement
+		}
+	}
+	mega_gun_emplacement = {
+		missing_tech_loc = { 
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = sp_land_multi_charge_large_caliber_gun
+		}
+		dlc_allowed = { has_dlc = Gotterdammerung }
+		show_on_map = 1
+		base_cost = 60000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 32
+		value = 1
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		gun_emplacement = yes
+		spawn_point = rocket_site_spawn
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+			exclusive_with = rocket_site
+		}
+	}
+	
+
+	shipyard_capital_building = {
+		show_on_map = 0
+		base_cost = 500000
+		icon_frame = 44
+		only_costal = yes
+		#local_resources_shipyard_capital = 15
+		value = 10
+		infrastructure_construction_effect = no
+		is_buildable = no
+		damage_factor = 0
+		
+		level_cap = {
+			shares_slots = yes
+			state_max = 10
+		}
+	}
+	naval_supply_hub = {
+		show_on_map = 1
+		base_cost = 18000
+		icon_frame = 50
+		disabled_in_dmz = yes
+		naval_supply_hub = yes
+		infrastructure_construction_effect = yes
+		only_costal = yes
+		tags = { naval_buildings_tag }
+		building_prerequisite = {
+			building_dependency = {
+				building = naval_base
+				level = 6
+			}
+		}
+		level_cap = {
+			province_max = 1
+		}
+	}
+	
+	naval_headquarters = {
+		dlc_allowed = { has_dlc = "No Compromise, No Surrender" }
+		show_on_map = 1
+		base_cost = 15000
+		per_controlled_building_extra_cost = 7500
+		icon_frame = 51
+		value = 1
+		naval_headquarter = yes
+		disabled_in_dmz = yes
+		infrastructure_construction_effect = yes
+		only_costal = yes
+		tags = { naval_buildings_tag }
+		building_prerequisite = {
+			building_dependency = {
+				building = naval_base
+				level = 6
+			}
+		}
+		level_cap = {
+			province_max = 1
+		}
+		modules = {
+			naval_leader_module
+		}
+	}
+# ============================================================
+# Kaiserreich 独有建筑（BICE 没有这些键）。
+# 原文照抄自 Kaiserreich common/buildings/00_buildings.txt:465-728，未改数值。
+# ============================================================
+#---- from KR: commercial_nuclear_reactor ----
+	commercial_nuclear_reactor = {
+		dlc_allowed = { has_dlc = Gotterdammerung }
+		hide_if_missing_tech = yes
+		missing_tech_loc = {
+			localization_key = SP_BUILDING_MISSING_PROJECT
+			PROJECT = sp_commercial_nuclear_reactor
+		}
+		spawn_point = nuclear_reactor_spawn
+		show_on_map = 1
+		base_cost = 35000
+		icon_frame = 27
+		nuclear_reactor = yes
+		affects_energy = yes
+		value = 10
+		infrastructure_construction_effect = yes
+
+		country_modifiers = {
+			modifiers = {
+				nuclear_production_factor = 3
+				thermonuclear_production_factor = 2
+			}
+		}
+
+		state_modifiers = {
+			state_production_speed_buildings_factor = 0.15
+			local_building_slots_factor = 0.15
+			state_resources_factor = 0.1
+			local_factory_energy_consumption = -0.50
+		}
+
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+			group_by = reactors
+		}
+	}
+
+#---- from KR: dam ----
+	dam = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 26
+		affects_energy = yes
+		value = 5
+		tags = { dam_building }
+		spawn_point = dam_spawn
+		is_buildable = no
+		need_detection = yes
+		detecting_intel_type = civilian
+		province_damage_modifiers = { flooded }
+		only_display_if_exists = yes
+		special_icon = GFX_dam_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		show_modifier = yes
+		state_modifiers = {
+			state_production_speed_buildings_factor = 0.15
+			local_building_slots_factor = 0.15
+			state_resources_factor = 0.1
+			local_factory_energy_consumption = -0.65
+		}
+	}
+
+#---- from KR: dam_mountain ----
+	dam_mountain = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 26
+		affects_energy = yes
+		value = 5
+		tags = { dam_building }
+		spawn_point = dam_spawn
+		is_buildable = no
+		need_detection = yes
+		detecting_intel_type = civilian
+		province_damage_modifiers = { flooded }
+		only_display_if_exists = yes
+		special_icon = GFX_dam_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		show_modifier = yes
+		state_modifiers = {
+			state_production_speed_buildings_factor = 0.15
+			local_building_slots_factor = 0.15
+			state_resources_factor = 0.1
+			local_factory_energy_consumption = -0.65
+		}
+	}
+
+#---- from KR: cataract_dam_mountain ----
+	cataract_dam_mountain = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 26
+		affects_energy = yes
+		value = 5
+		tags = { dam_building }
+		spawn_point = dam_spawn
+		is_buildable = no
+		need_detection = yes
+		detecting_intel_type = civilian
+		province_damage_modifiers = { flooded }
+		only_display_if_exists = yes
+		special_icon = GFX_dam_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		show_modifier = yes
+		state_modifiers = {
+			state_production_speed_buildings_factor = 0.15
+			local_building_slots_factor = 0.15
+			state_resources_factor = 0.1
+			local_factory_energy_consumption = -0.65
+		}
+	}
+
+#---- from KR: canal_kiel ----
+	canal_kiel = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 25
+		value = 5
+		tags = { locks_building }
+		spawn_point = locks_spawn
+		is_buildable = no
+		always_shown = yes
+		state_damage_modifier = { kiel_canal_damaged_modifier }
+		only_display_if_exists = yes
+		special_icon = GFX_canal_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		show_modifier = yes
+	}
+
+#---- from KR: canal_panama ----
+	canal_panama = {
+		show_on_map = 1
+		base_cost = 20000
+		damage_factor = 0 # This building can't be damaged by regular strat bombing
+		icon_frame = 1
+		value = 5
+		tags = { locks_building }
+		spawn_point = locks_spawn
+		is_buildable = no
+		always_shown = yes
+		state_damage_modifier = { panama_canal_damaged_modifier }
+		only_display_if_exists = yes
+		special_icon = GFX_canal_icon_small
+		level_cap = {
+			province_max = 1
+		}
+		show_modifier = yes
+	}
+
+
+#---- from KR: industrial_infrastructure ----
+	industrial_infrastructure = {
+		base_cost = 12000
+		icon_frame = 31
+		value = 1
+
+		show_modifier = yes
+
+		infrastructure_construction_effect = yes
+		level_cap = {
+			state_max = 1
+			shares_slots = yes
+			group_by = infrastructure_keystone
+		}
+		state_modifiers = {
+			local_resource_gain_efficiency_per_infrastructure = 0.10
+		}
+	}
+
+	
+	
+}
+
+spawn_points = {
+	nuclear_reactor_spawn = {
+		type = state
+		max = 1
+	}
+
+	special_project_facility_spawn = {
+		type = province
+		max = 1
+	}
+
+	rocket_site_spawn = {
+		type = state
+		max = 1
+	}
+
+	naval_base_spawn = {
+		type = province
+		max = 1
+		only_costal = yes
+	}
+	
+	fort_spawn = {
+		type = province
+		max = 1
+	}
+
+	dam_spawn = {
+		type = province
+		max = 1
+		disable_auto_nudging = yes
+	}
+
+	locks_spawn = {
+		type = province
+		max = 1
+		disable_auto_nudging = yes
+	}
+}
+### EOF ###

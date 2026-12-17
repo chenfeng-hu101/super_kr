@@ -1,0 +1,15 @@
+add_namespace = superkr
+
+# 冒烟测试：只由 zz_sk_on_startup.txt 在开局第 2 天触发。
+# 看到这个事件说明 descriptor / on_actions / events / localisation 四层都通了，可以删。
+country_event = {
+	id = superkr.1
+	title = superkr.1.t
+	desc = superkr.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = superkr.1.a
+		ai_chance = { base = 100 }
+	}
+}

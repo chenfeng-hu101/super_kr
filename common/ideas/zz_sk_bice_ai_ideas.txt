@@ -1,0 +1,34 @@
+ideas = {
+	hidden_ideas = {
+		ai_force_update_steel_imports = {
+			allowed = { always = no }
+			name = "Force Update Steel Import"
+
+			modifier = {
+				country_resource_cost_steel = -2000
+			}
+		}
+
+		ai_force_update_aluminium_imports = {
+			allowed = { always = no }
+			name = "Force Update Aluminium Import"
+
+			modifier = {
+				country_resource_cost_aluminium = -2000
+			}
+		}
+
+		zz_sk_assembly_ai_cheat = {
+			allowed = { always = no }
+			name = "ZZ SK Assembly AI Cheat"
+
+			modifier = {
+				country_resource_cost_shipyard_capital = -8000
+				country_resource_cost_air_production = -8000
+				country_resource_cost_tank_production = -8000
+				country_resource_cost_artillery_production = -8000
+				country_resource_cost_engine_production = -8000
+			}
+		}
+	}
+}
