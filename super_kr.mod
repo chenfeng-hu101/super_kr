@@ -10,4 +10,4 @@ dependencies={
 	"Kaiserreich(CN.Ver)"
 	"krai"
 }
-path="394360/super_kr"
+path="mod/super_kr"
