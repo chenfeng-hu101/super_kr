@@ -1,0 +1,37 @@
+guiTypes = {
+	containerWindowType = {
+		name = "zz_sk_coal_display_window"
+		position = { x = 0 y = 0 }
+		size = { width = 70 height = 31 }
+
+		instantTextBoxType = {
+			name = "coal_value"
+			position = { x = 20 y = 6 }
+			font = "hoi_16mbs"
+			text = "[GetCoalCurrent]"
+			maxWidth = 50
+			maxHeight = 18
+			format = right
+			pdx_tooltip = COAL_OVERVIEW_TOOLTIP
+			pdx_tooltip_delayed = coal_desc
+		}
+	}
+
+	containerWindowType = {
+		name = "zz_sk_construction_coal_display_window"
+		position = { x = 0 y = 0 }
+		size = { width = 70 height = 31 }
+
+		instantTextBoxType = {
+			name = "coal_value"
+			position = { x = 20 y = 6 }
+			font = "hoi_16mbs"
+			text = "[GetCoalCurrent]"
+			maxWidth = 50
+			maxHeight = 18
+			format = right
+			pdx_tooltip = COAL_OVERVIEW_TOOLTIP
+			pdx_tooltip_delayed = coal_desc
+		}
+	}
+}

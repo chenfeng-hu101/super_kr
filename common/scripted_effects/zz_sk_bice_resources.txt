@@ -3842,7 +3842,7 @@ update_resource_production = {
 	# EXPORT OFFSET for ORES
 	if = {
 		limit = {
-			check_variable = { modifier@min_export = 0 } # avoids division by zero if closed market. Dont set only one at 0% export please.
+			check_variable = { modifier@min_export < 0.01 } # avoids division by zero or sign flips if closed market / negative modifiers.
 		}
 		set_variable = { export_offset@coal = 0 } 
 		set_variable = { export_offset@iron = 0 } 
@@ -3854,23 +3854,22 @@ update_resource_production = {
 		
 		if = {
 			limit = {
-				NOT = { check_variable = { modifier@min_ore_export = modifier@min_export } }
+				check_variable = { modifier@min_ore_export < 0.01 }
 			}
-			#set_temp_variable = { export_off = modifier@min_ore_export }
-			#clamp_temp_variable = { var = export_off min = 0.01 }
-			#divide_temp_variable = { export_off = modifier@min_export }
-			#subtract_from_temp_variable = { export_off = 1 }
-			#multiply_temp_variable = { export_off = -1 }
-			
-			set_temp_variable = {
-				export_off = {
-					value = modifier@min_ore_export
-					clamp = { min = 0.01 max = 9999999 }
-					divide = modifier@min_export
-					subtract = 1
-					multiply = -1
-				}
+			set_temp_variable = { export_off = modifier@min_export }
+		}
+		else = {
+			set_temp_variable = { export_off = modifier@min_ore_export }
+		}
+		
+		if = {
+			limit = {
+				NOT = { check_variable = { export_off = modifier@min_export } }
 			}
+			clamp_temp_variable = { var = export_off min = 0.01 max = 9999999 }
+			divide_temp_variable = { export_off = modifier@min_export }
+			subtract_from_temp_variable = { export_off = 1 }
+			multiply_temp_variable = { export_off = -1 }
 			
 			multiply_temp_variable = { actual_resources_coal = export_off }
 			multiply_temp_variable = { actual_resources_iron = export_off }

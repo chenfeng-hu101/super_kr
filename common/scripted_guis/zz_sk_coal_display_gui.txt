@@ -1,0 +1,19 @@
+scripted_gui = {
+	zz_sk_coal_display = {
+		context_type = player_context
+		window_name = "zz_sk_coal_display_window"
+		parent_window_name = "coal_extra_slot"
+		visible = {
+			is_ai = no
+		}
+	}
+
+	zz_sk_construction_coal_display = {
+		context_type = player_context
+		window_name = "zz_sk_construction_coal_display_window"
+		parent_window_name = "coal_const_slot"
+		visible = {
+			is_ai = no
+		}
+	}
+}
