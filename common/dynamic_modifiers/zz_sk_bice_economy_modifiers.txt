@@ -60,3 +60,14 @@ lack_of_fuel = {
 	industrial_capacity_dockyard_factor = lofu_prodn
 	production_speed_buildings_factor = lofu_construction
 }
+
+assembly_construction_speed = {
+	#icon = "GFX_idea_unknown"
+	enable = {
+		always = yes
+	}
+	production_speed_artillery_assembly_factor = asm_construction_speed
+	production_speed_engine_assembly_factor = asm_construction_speed
+	production_speed_tank_assembly_factor = asm_construction_speed
+	production_speed_air_assembly_factor = asm_construction_speed
+}

@@ -1,38 +1,11 @@
-# super kr: assembly plant capacity base values & decoupled industry/chassis companion bonuses.
-# Keeping these in hidden zz_sk_* technologies avoids full-file overrides of industry.txt and NSB_armor.txt.
+# super kr: assembly plant capacity base values (hidden, granted to every country by zz_sk_on_economy.txt)
 technologies = {
 	zz_sk_building_tech = {
 		allow = { always = no }
 
-		tank_production_capacity = 6
-		air_production_capacity = 6
-		artillery_production_capacity = 7
-		engine_production_capacity = 7
-	}
-
-	zz_sk_ind_slots_1 = {
-		allow = { always = no }
-		global_building_slots_factor = 0.20
-	}
-	zz_sk_ind_slots_2 = {
-		allow = { always = no }
-		global_building_slots_factor = 0.20
-	}
-	zz_sk_ind_slots_3 = {
-		allow = { always = no }
-		global_building_slots_factor = 0.20
-	}
-	zz_sk_ind_slots_4 = {
-		allow = { always = no }
-		global_building_slots_factor = 0.20
-	}
-	zz_sk_ind_slots_5 = {
-		allow = { always = no }
-		global_building_slots_factor = 0.20
-	}
-
-	zz_sk_chassis_1936_cap = {
-		allow = { always = no }
-		tank_production_capacity = 2
+		tank_production_capacity = 12
+		air_production_capacity = 12
+		artillery_production_capacity = 12
+		engine_production_capacity = 12
 	}
 }

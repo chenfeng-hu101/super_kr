@@ -1,0 +1,7 @@
+update_assembly_construction_speed = {
+	set_variable = { asm_construction_speed = modifier@production_speed_buildings_factor }
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = assembly_construction_speed } } }
+		add_dynamic_modifier = { modifier = assembly_construction_speed }
+	}
+}
