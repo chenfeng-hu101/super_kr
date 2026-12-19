@@ -6,7 +6,7 @@ MTT_get_resource_efficiency_modifiers = {
 }
 
 # Grants Super KR's extra +0.20 global_building_slots_factor per industry tier (matching BICE 75-slot pacing)
-# and +2 tank_production_capacity on 1936 light chassis without overriding industry.txt or NSB_armor.txt.
+# without overriding industry.txt (1936 light chassis +2 tank capacity is handled directly in NSB_armor.txt).
 zz_sk_sync_tech_bonuses = {
 	if = {
 		limit = {
@@ -57,16 +57,5 @@ zz_sk_sync_tech_bonuses = {
 			}
 		}
 		set_technology = { zz_sk_ind_slots_5 = 1 popup = no }
-	}
-	if = {
-		limit = {
-			has_dlc = "No Step Back"
-			NOT = { has_tech = zz_sk_chassis_1936_cap }
-			meta_trigger = {
-				text = { has_tech = [TECH_KEY] }
-				TECH_KEY = "improved_light_tank_chassis"
-			}
-		}
-		set_technology = { zz_sk_chassis_1936_cap = 1 popup = no }
 	}
 }

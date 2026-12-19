@@ -1,4 +1,5 @@
-# super kr: assembly plant capacity base values (hidden, granted to every country by zz_sk_on_economy.txt)
+# super kr: assembly plant capacity base values & decoupled industry companion bonuses.
+# Keeping industry slot bonuses in hidden zz_sk_* technologies avoids overriding industry.txt.
 technologies = {
 	zz_sk_building_tech = {
 		allow = { always = no }
@@ -7,5 +8,26 @@ technologies = {
 		air_production_capacity = 12
 		artillery_production_capacity = 12
 		engine_production_capacity = 12
+	}
+
+	zz_sk_ind_slots_1 = {
+		allow = { always = no }
+		global_building_slots_factor = 0.20
+	}
+	zz_sk_ind_slots_2 = {
+		allow = { always = no }
+		global_building_slots_factor = 0.20
+	}
+	zz_sk_ind_slots_3 = {
+		allow = { always = no }
+		global_building_slots_factor = 0.20
+	}
+	zz_sk_ind_slots_4 = {
+		allow = { always = no }
+		global_building_slots_factor = 0.20
+	}
+	zz_sk_ind_slots_5 = {
+		allow = { always = no }
+		global_building_slots_factor = 0.20
 	}
 }

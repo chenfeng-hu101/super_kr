@@ -4,7 +4,7 @@ state = {
 	manpower = 19800
 	state_category = wasteland
 	resources = {
-		iron = 240
+		iron = 48
 	}
 
 

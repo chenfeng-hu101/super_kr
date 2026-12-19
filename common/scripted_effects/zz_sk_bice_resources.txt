@@ -13,6 +13,8 @@ set_resource_conversion_properties = {
 set_steel_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- IRON + COAL -> STEEL --------------------------------------------------------------#
+	clear_temp_array = conversion_@steel
+	clear_temp_array = conversion_weight_@steel
 	
 	add_to_temp_array = { conversion_@steel = token:iron }
 	set_temp_variable = {
@@ -44,6 +46,8 @@ set_steel_recipe = {
 set_aluminium_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- BAUXITE -> ALUMINIUM --------------------------------------------------------------#
+	clear_temp_array = conversion_@aluminium
+	clear_temp_array = conversion_weight_@aluminium
 	
 	add_to_temp_array = { conversion_@aluminium = token:bauxite }
 	set_temp_variable = {
@@ -75,6 +79,8 @@ set_aluminium_recipe = {
 set_rubber_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- COAL -> RUBBER --------------------------------------------------------------#
+	clear_temp_array = conversion_@rubber
+	clear_temp_array = conversion_weight_@rubber
 	
 	add_to_temp_array = { conversion_@rubber = token:coal }
 	set_temp_variable = {
@@ -97,6 +103,8 @@ set_rubber_recipe = {
 set_fuel_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- COAL -> FUEL --------------------------------------------------------------#
+	clear_temp_array = conversion_@fuel
+	clear_temp_array = conversion_weight_@fuel
 	
 	add_to_temp_array = { conversion_@fuel = token:coal }
 	set_temp_variable = {
@@ -1096,6 +1104,17 @@ update_state_mechanics = {
 	clear_array = refinery_states@aluminium
 	clear_array = refinery_states@fuel
 	clear_array = refinery_states@rubber
+
+	# Clear per-call temp accumulators so sequential calls in an outer loop (e.g. on_startup) never leak across countries
+	clear_temp_variable = num_refinery_new@steel
+	clear_temp_variable = num_refinery_new@aluminium
+	clear_temp_variable = num_refinery_new@fuel
+	clear_temp_variable = num_refinery_new@rubber
+	clear_temp_variable = num_infra
+	clear_temp_array = refinery_states_new@steel
+	clear_temp_array = refinery_states_new@aluminium
+	clear_temp_array = refinery_states_new@fuel
+	clear_temp_array = refinery_states_new@rubber
 	
 	clear_variable = assign_storage
 	clear_array = assign_storage_state
@@ -1106,13 +1125,7 @@ update_state_mechanics = {
 		}
 		set_country_flag = has_damaged_buildings
 		
-		every_collection_element = {
-			input = {
-				input = game:scope
-				operators = { 
-					controlled_states 
-				}
-			}
+		every_controlled_state = {
 			
 			if = {
 				limit = {
@@ -1205,14 +1218,14 @@ update_state_mechanics = {
 				}
 					
 				add_to_variable = { 
-					ROOT.num_owned_civilian_factories = {
+					PREV.num_owned_civilian_factories = {
 						value = building_level@industrial_complex
 						multiply = local
 					}
 				}
 				
 				add_to_variable = { 
-					ROOT.num_owned_military_factories = {
+					PREV.num_owned_military_factories = {
 						value = building_level@arms_factory
 						multiply = local
 					}
@@ -1221,56 +1234,56 @@ update_state_mechanics = {
 				## assemblies
 				
 				add_to_variable = { 
-					ROOT.num_air_assembly = {
+					PREV.num_air_assembly = {
 						value = building_level@air_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_tank_assembly = {
+					PREV.num_tank_assembly = {
 						value = building_level@tank_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_artillery_assembly = {
+					PREV.num_artillery_assembly = {
 						value = building_level@artillery_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_engine_assembly = {
+					PREV.num_engine_assembly = {
 						value = building_level@engine_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_capital_shipyard = {
+					PREV.num_capital_shipyard = {
 						value = building_level@shipyard_capital_building
 						multiply = local
 					}
 				}
 				
 				add_to_variable = { 
-					ROOT.num_air_assembly_damaged = {
+					PREV.num_air_assembly_damaged = {
 						value = damaged_building_level@air_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_tank_assembly_damaged = {
+					PREV.num_tank_assembly_damaged = {
 						value = damaged_building_level@tank_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_artillery_assembly_damaged = {
+					PREV.num_artillery_assembly_damaged = {
 						value = damaged_building_level@artillery_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_engine_assembly_damaged = {
+					PREV.num_engine_assembly_damaged = {
 						value = damaged_building_level@engine_assembly
 						multiply = local
 					}
@@ -1418,13 +1431,7 @@ update_state_mechanics = {
 	else = {
 		clr_country_flag = has_damaged_buildings
 		
-		every_collection_element = {
-			input = {
-				input = game:scope
-				operators = { 
-					controlled_states 
-				}
-			}
+		every_controlled_state = {
 		
 			if = {
 				limit = {
@@ -1502,14 +1509,14 @@ update_state_mechanics = {
 				}
 					
 				add_to_variable = { 
-					ROOT.num_owned_civilian_factories = {
+					PREV.num_owned_civilian_factories = {
 						value = building_level@industrial_complex
 						multiply = local
 					}
 				}
 				
 				add_to_variable = { 
-					ROOT.num_owned_military_factories = {
+					PREV.num_owned_military_factories = {
 						value = building_level@arms_factory
 						multiply = local
 					}
@@ -1518,31 +1525,31 @@ update_state_mechanics = {
 				## assemblies
 				
 				add_to_variable = { 
-					ROOT.num_air_assembly = {
+					PREV.num_air_assembly = {
 						value = building_level@air_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_tank_assembly = {
+					PREV.num_tank_assembly = {
 						value = building_level@tank_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_artillery_assembly = {
+					PREV.num_artillery_assembly = {
 						value = building_level@artillery_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_engine_assembly = {
+					PREV.num_engine_assembly = {
 						value = building_level@engine_assembly
 						multiply = local
 					}
 				}
 				add_to_variable = { 
-					ROOT.num_capital_shipyard = {
+					PREV.num_capital_shipyard = {
 						value = building_level@shipyard_capital_building
 						multiply = local
 					}
@@ -1737,6 +1744,10 @@ state_update_on_end = { #runs in update_state_mechanics, in state scope, after a
 update_resource_conversion_daily = {
 	update_train_coal_use = yes
 	
+	clear_temp_array = conversion_steel
+	clear_temp_array = conversion_aluminium
+	clear_temp_array = conversion_fuel
+	clear_temp_array = conversion_rubber
 	add_to_temp_array = { conversion_steel = token:steel }
 	add_to_temp_array = { conversion_aluminium = token:aluminium }
 	add_to_temp_array = { conversion_fuel = token:fuel }
@@ -1931,6 +1942,10 @@ ai_update_resource_conversion = {
 }
 
 ai_update_resource_conversion_event = {
+	clear_temp_array = conversion_steel
+	clear_temp_array = conversion_aluminium
+	clear_temp_array = conversion_fuel
+	clear_temp_array = conversion_rubber
 	add_to_temp_array = { conversion_steel = token:steel }
 	add_to_temp_array = { conversion_aluminium = token:aluminium }
 	add_to_temp_array = { conversion_fuel = token:fuel }
@@ -1941,6 +1956,7 @@ ai_update_resource_conversion_event = {
 }
 		
 update_resource_conversion = {
+	set_temp_variable = { has_reset_alert = 0 }
 	update_train_coal_use = yes
 	
 	update_steel_conversion = yes
@@ -3377,22 +3393,26 @@ score_refinery_states_steel = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@steel
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@steel
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@steel index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@steel value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@steel value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@steel index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 }
 score_refinery_states_aluminium = {
@@ -3405,22 +3425,26 @@ score_refinery_states_aluminium = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@aluminium
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@aluminium
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@aluminium index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@aluminium value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@aluminium value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@aluminium index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 	
 }
@@ -3434,22 +3458,26 @@ score_refinery_states_fuel = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@fuel
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@fuel
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@fuel index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@fuel value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@fuel value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@fuel index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 }
 score_refinery_states_rubber = {
@@ -3462,30 +3490,35 @@ score_refinery_states_rubber = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@rubber
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@rubber
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@rubber index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@rubber value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@rubber value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@rubber index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 }
 
 update_resource_assembly = {
 
 	#Prepare
-	set_temp_variable = {production_share = 1}
-	subtract_from_temp_variable = {production_share = Root.modifier@min_export}
+	set_temp_variable = { ap = 0 }
+	set_temp_variable = { production_share = 1 }
+	subtract_from_temp_variable = { production_share = modifier@min_export }
 
 	#Air assembly
 	if = {
@@ -3517,7 +3550,7 @@ update_resource_assembly = {
 				}
 				round = yes
 				multiply = {
-					value = Root.modifier@air_production_capacity
+					value = modifier@air_production_capacity
 					clamp = { min = 0 max = 999999 }
 				}
 				divide = production_share
@@ -3564,7 +3597,7 @@ update_resource_assembly = {
 				}
 				round = yes
 				multiply = {
-					value = Root.modifier@tank_production_capacity
+					value = modifier@tank_production_capacity
 					clamp = { min = 0 max = 999999 }
 				}
 				divide = production_share
@@ -3609,7 +3642,7 @@ update_resource_assembly = {
 				}
 				round = yes
 				multiply = {
-					value = Root.modifier@artillery_production_capacity
+					value = modifier@artillery_production_capacity
 					clamp = { min = 0 max = 999999 }
 				}
 				divide = production_share
@@ -3654,7 +3687,7 @@ update_resource_assembly = {
 				}
 				round = yes
 				multiply = {
-					value = Root.modifier@engine_production_capacity
+					value = modifier@engine_production_capacity
 					clamp = { min = 0 max = 999999 }
 				}
 				divide = production_share
@@ -3683,7 +3716,7 @@ update_resource_assembly = {
 				value = num_capital_shipyard
 				round = yes
 				multiply = {
-					value = Root.modifier@shipyard_capital_capacity
+					value = modifier@shipyard_capital_capacity
 					clamp = { min = 0 max = 999999 }
 				}
 				divide = production_share
@@ -4416,16 +4449,16 @@ update_storage_building_output = {
 state_count_population = {
 	if = { 
 		limit = {
-			is_core_of = ROOT
+			is_core_of = PREV
 		}
-		add_to_variable = { Root.num_controlled_core_states = 1 }
+		add_to_variable = { PREV.num_controlled_core_states = 1 }
 		if = {
 			limit = {
-				is_owned_by = ROOT
+				is_owned_by = PREV
 			}
-			add_to_variable = { Root.num_owned_core_states = 1 }
+			add_to_variable = { PREV.num_owned_core_states = 1 }
 		}
-		add_to_variable = { Root.core_population_k = state_population_k }
+		add_to_variable = { PREV.core_population_k = state_population_k }
 	}			
 }
 
@@ -4439,7 +4472,7 @@ state_count_storage_buildings = {
 		for_each_loop = {
 			array = global.storage
 			 
-			add_to_variable = { ROOT.num_storage@var:v = storage@var:v }
+			add_to_variable = { PREV.num_storage@var:v = storage@var:v }
 			add_to_temp_variable = { check = storage@var:v }
 		}
 		
@@ -4450,9 +4483,9 @@ state_count_storage_buildings = {
 			set_variable = { assign_storage = building_level@storage }
 			subtract_from_variable = { assign_storage = check }
 			
-			add_to_array = { ROOT.assign_storage_state = THIS }
+			add_to_array = { PREV.assign_storage_state = THIS }
 			
-			add_to_variable = { ROOT.assign_storage = assign_storage }
+			add_to_variable = { PREV.assign_storage = assign_storage }
 		}
 		else = {
 			log = "Warning! There is more assigned storage than actual storage in [This.GetName]"
@@ -4546,7 +4579,7 @@ set_storage_flags = {
 	if = {
 		limit = {
 			capital_scope = {
-				is_controlled_by = ROOT
+				is_controlled_by = PREV
 			}
 		}
 		add_to_temp_variable = { base_storage = 250 }
@@ -4563,7 +4596,7 @@ set_storage_flags = {
 			max_storage@var:v = {
 				value = num_storage@var:v
 				multiply = {
-					value = ROOT.modifier@max_resource_storage_factor
+					value = modifier@max_resource_storage_factor
 					add = 1
 					multiply = global.storage_capacity_mult@var:v
 				}

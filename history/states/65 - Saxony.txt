@@ -6,9 +6,9 @@ state = {
 
 	resources = {
 		steel = 67
-		coal = 65
-		iron = 220
-		bauxite = 180
+		coal = 56
+		iron = 44
+		bauxite = 36
 	}
 
 	history = {

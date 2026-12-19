@@ -5,8 +5,8 @@ state = {
 	state_category = four
 
 	resources = {
-		coal = 115
-		iron = 690
+		coal = 129
+		iron = 138
 	}
 
 	history = {

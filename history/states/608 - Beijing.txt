@@ -7,7 +7,7 @@ state = {
 
 	resources = {
 		steel = 8
-		coal = 5 #The 1913 atlas suggests some coal reserves around this area so it gets a little.
+		coal = 6 #The 1913 atlas suggests some coal reserves around this area so it gets a little.
 	}
 
 	history = {

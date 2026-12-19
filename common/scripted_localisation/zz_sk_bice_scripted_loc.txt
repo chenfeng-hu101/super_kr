@@ -1904,10 +1904,8 @@ defined_text = { # Country
 					add = export_offset@coal
 					subtract = resource_exported@coal
 					add = resource_imported@coal
-					#subtract = conversion_use_@coal
+					subtract = resource_consumed@coal
 					subtract = train_use@coal
-					#add = conversion_use_@coal
-					add = conversion_use_@fuel
 				}
 			}
 			set_temp_variable = {
@@ -1943,17 +1941,7 @@ defined_text = { # Country
 				}
 			}
 			subtract_from_temp_variable = { t = train_use@coal }
-			#clamp_temp_variable = { var = t min = 0 }
-			
-			#set_temp_variable = { p = energy_input@coal }
-			#subtract_from_temp_variable = { p = energy_input_real@coal }
-			set_temp_variable = {
-				p = {
-					value = energy_input@coal
-					subtract = energy_input_real@coal
-				}
-			}
-			add_to_temp_variable = { t = p }
+			subtract_from_temp_variable = { t = resource_consumed@coal }
 		}
 		localization_key = t07996
 	}
@@ -1988,6 +1976,7 @@ defined_text = {
 					subtract = conversion_use_@coal
 					subtract = conversion_use_aluminium@coal
 					subtract = train_use@coal
+					subtract = resource_consumed@coal
 				}
 			}
 			
@@ -2018,7 +2007,8 @@ defined_text = { # Country
 			
 			set_temp_variable = {
 				t = {
-					value = conversion_use_@coal
+					value = resource_consumed@coal
+					add = conversion_use_@coal
 					add = train_use@coal
 					add = conversion_use_fuel@coal
 					add = conversion_use_aluminium@coal
@@ -2033,7 +2023,8 @@ defined_text = { # Country
 			
 			set_temp_variable = {
 				coal_need_max = {
-					value = conversion_actual_use_@coal
+					value = resource_consumed@coal
+					add = conversion_actual_use_@coal
 					add = conversion_actual_use_fuel@coal
 					add = train_use_target@coal
 					add = conversion_actual_use_aluminium@coal

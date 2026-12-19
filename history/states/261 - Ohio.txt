@@ -9,8 +9,8 @@ state = {
 		oil = 3
 		aluminium = 12
 		steel = 36
-		coal = 65
-		iron = 970
+		coal = 60
+		iron = 194
 	}
 
 	history = {

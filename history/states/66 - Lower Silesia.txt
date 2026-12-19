@@ -8,7 +8,7 @@ state = {
 	resources = {
 		aluminium = 29
 		steel = 85
-		coal = 60
+		coal = 52
 	}
 
 	history = {

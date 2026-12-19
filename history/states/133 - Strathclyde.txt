@@ -7,7 +7,7 @@ state = {
 	resources = {
 		oil = 6
 		steel = 27
-		coal = 145
+		coal = 134
 	}
 
 	history = {
