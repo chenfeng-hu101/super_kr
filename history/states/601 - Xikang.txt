@@ -8,7 +8,7 @@ state = {
 	resources = {
 		oil = 2
 		steel = 5
-		coal = 5 #Putting 1 coal here so Tibet has a way to get coal even if kinda fringe. There were legit reserves here according to the 1913 atlas
+		coal = 6 #Putting 1 coal here so Tibet has a way to get coal even if kinda fringe. There were legit reserves here according to the 1913 atlas
 	}
 
 	history = {

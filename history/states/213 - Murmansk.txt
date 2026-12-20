@@ -8,7 +8,7 @@ state = {
 	resources = {
 		steel = 13
 		chromium = 11
-		iron = 580
+		iron = 116
 	}
 
 	history = {

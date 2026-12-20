@@ -1150,7 +1150,7 @@ guiTypes = {
 
 			iconType = {
 				name = "oil_icon"
-				position = { x = -1000 y = -1000 }
+				position = { x = 0 y = 2 }
 				spriteType = "GFX_resources_strip"
 				frame = 1
 				#pdx_tooltip = "PRODUCTION_MATERIALS_OIL"
@@ -1158,7 +1158,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "oil_checkbox"
-				position = { x = -1000 y = -1000 }
+				position = { x = 26 y = 1 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				Orientation = "UPPER_LEFT"
 				clicksound = click_checkbox
@@ -1166,7 +1166,7 @@ guiTypes = {
 
 			iconType = {
 				name = "rubber_icon"
-				position = { x = 0 y = 2 }
+				position = { x = 60 y = 2 }
 				spriteType = "GFX_resources_strip"
 				frame = 3
 				#pdx_tooltip = "PRODUCTION_MATERIALS_RUBBER"
@@ -1174,7 +1174,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "rubber_checkbox"
-				position = { x = 25 y = 1 }
+				position = { x = 86 y = 1 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				Orientation = "UPPER_LEFT"
 				clicksound = click_checkbox
@@ -1182,7 +1182,7 @@ guiTypes = {
 
 			iconType = {
 				name = "steel_icon"
-				position = { x = 50 y = 2 }
+				position = { x = 120 y = 2 }
 				spriteType = "GFX_resources_strip"
 				frame = 5
 				#pdx_tooltip = "PRODUCTION_MATERIALS_STEEL"
@@ -1190,7 +1190,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "steel_checkbox"
-				position = { x = 75 y = 1 }
+				position = { x = 146 y = 1 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				Orientation = "UPPER_LEFT"
 				clicksound = click_checkbox
@@ -1198,7 +1198,7 @@ guiTypes = {
 
 			iconType = {
 				name = "aluminium_icon"
-				position = { x = 100 y = 2 }
+				position = { x = 180 y = 2 }
 				spriteType = "GFX_resources_strip"
 				frame = 2
 				#pdx_tooltip = "PRODUCTION_MATERIALS_ALUMINIUM"
@@ -1206,7 +1206,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "aluminium_checkbox"
-				position = { x = 125 y = 1 }
+				position = { x = 206 y = 1 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				Orientation = "UPPER_LEFT"
 				clicksound = click_checkbox
@@ -1214,7 +1214,7 @@ guiTypes = {
 
 			iconType = {
 				name = "tungsten_icon"
-				position = { x = 150 y = 2 }
+				position = { x = 240 y = 2 }
 				spriteType = "GFX_resources_strip"
 				frame = 4
 				#pdx_tooltip = "PRODUCTION_MATERIALS_TUNGSTEN"
@@ -1222,7 +1222,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "tungsten_checkbox"
-				position = { x = 175 y = 1 }
+				position = { x = 266 y = 1 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				Orientation = "UPPER_LEFT"
 				clicksound = click_checkbox
@@ -1230,7 +1230,7 @@ guiTypes = {
 
 			iconType = {
 				name = "chromium_icon"
-				position = { x = 200 y = 2 }
+				position = { x = 300 y = 2 }
 				spriteType = "GFX_resources_strip"
 				frame = 6
 				#pdx_tooltip = "PRODUCTION_MATERIALS_CHROMIUM"
@@ -1238,7 +1238,7 @@ guiTypes = {
 
 			buttonType = {
 				name = "chromium_checkbox"
-				position = { x = 225 y = 1 }
+				position = { x = 326 y = 1 }
 				quadTextureSprite ="GFX_generic_checkbox"
 				Orientation = "UPPER_LEFT"
 				clicksound = click_checkbox

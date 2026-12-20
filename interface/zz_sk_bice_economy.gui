@@ -397,7 +397,7 @@ guiTypes = {
 			}
 			containerWindowType = { 
 				name = "bauxite"
-				position = { x = -36 y = -153 }
+				position = { x = 33 y = -153 }
 			
 				buttonType ={
 					name ="resources_icon"
@@ -462,7 +462,7 @@ guiTypes = {
 			}
 			containerWindowType = { 
 				name = "coal"
-				position = { x = 33 y = -153 }
+				position = { x = -36 y = -153 }
 			
 				buttonType ={
 					name ="resources_icon"

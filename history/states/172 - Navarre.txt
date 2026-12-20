@@ -4,7 +4,7 @@ state = {
 	manpower = 359880
 	state_category = one
 	resources = {
-		iron = 280
+		iron = 56
 	}
 
 	local_supplies = 4.0

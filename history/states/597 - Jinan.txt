@@ -7,8 +7,8 @@ state = { #Jinan
 
 	resources = {
 		steel = 3
-		coal = 5 #Shandong should have about 3 coal - Qingdao has 7 though so our projections might be a bit off. Still, gonna put 1 coal in each of Shandong's states since that's what the map appears like.
-		bauxite = 150
+		coal = 6 #Shandong should have about 3 coal - Qingdao has 7 though so our projections might be a bit off. Still, gonna put 1 coal in each of Shandong's states since that's what the map appears like.
+		bauxite = 30
 	}
 
 	history = {

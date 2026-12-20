@@ -7,7 +7,7 @@ state = {
 
 	resources = {
 		tungsten = 6
-		coal = 5 #Gets 1 coal to represent Guangdong production + apparently some major reserves here on the 1913 atlas
+		coal = 6 #Gets 1 coal to represent Guangdong production + apparently some major reserves here on the 1913 atlas
 	}
 
 	history = {

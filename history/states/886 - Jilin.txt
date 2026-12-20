@@ -20,7 +20,7 @@ state = {
 	}
 
 	resources = {
-		coal = 5 #Jilin also gets 1 coal, both it and Songjiang state have a ton of mountains but decided to go with the capital
+		coal = 6 #Jilin also gets 1 coal, both it and Songjiang state have a ton of mountains but decided to go with the capital
 	}
 
 	provinces = {

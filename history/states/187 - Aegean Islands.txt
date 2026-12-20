@@ -4,7 +4,7 @@ state = {
 	manpower = 218108
 	state_category = one_island
 	resources = {
-		bauxite = 90
+		bauxite = 18
 	}
 
 	local_supplies = 9.0

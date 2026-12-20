@@ -6,7 +6,7 @@ state = {
 
 	resources = {
 		tungsten = 6
-		iron = 25
+		iron = 5
 	}
 
 	history = {

@@ -10,15 +10,12 @@
 
 zz_sk_update_lack_of_fuel = {
 
-	set_variable = {
-		fuel_min = {
-			value = civilian_fuel_use
-			multiply = 24
-			multiply = 90
-			divide = 1000
-			clamp = { min = 0 max = max_fuel_k }
-		}
-	}
+	set_temp_variable = { _sk_m0 = civilian_fuel_use }
+	multiply_temp_variable = { _sk_m0 = 24 }
+	multiply_temp_variable = { _sk_m0 = 90 }
+	divide_temp_variable = { _sk_m0 = 1000 }
+	clamp_temp_variable = { var = _sk_m0 min = 0 max = max_fuel_k }
+	set_variable = { fuel_min = _sk_m0 }
 
 	if = {
 		limit = {
