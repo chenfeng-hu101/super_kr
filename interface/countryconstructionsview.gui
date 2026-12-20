@@ -192,7 +192,7 @@ guiTypes = {
 							name = "coal_const_icon"
 							spriteType = "GFX_resources_strip"
 							frame = 7
-							position = { x = 5 y = 2 }
+							position = { x = 4 y = 2 }
 						}
 					}
 				}
