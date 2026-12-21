@@ -116,7 +116,8 @@ guiTypes = {
 
 					containerWindowType = {
 						name = "coal_extra_slot"
-						position = { x = 475 y = 1 }
+						orientation = "CENTER_UP"
+						position = { x = 180 y = 1 }
 						size = { width = 70 height = 31 }
 
 						iconType = {
@@ -129,7 +130,7 @@ guiTypes = {
 							name = "coal_extra_icon"
 							spriteType = "GFX_resources_strip"
 							frame = 7
-							position = { x = 5 y = 2 }
+							position = { x = 4 y = 2 }
 						}
 					}
 				}

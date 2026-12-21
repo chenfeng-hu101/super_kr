@@ -8,8 +8,8 @@ state = {
 		aluminium = 36
 		steel = 2
 		oil = 1
-		coal = 40
-		bauxite = 2060
+		coal = 12
+		bauxite = 412
 	}
 
 	history = {

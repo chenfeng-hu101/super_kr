@@ -26,9 +26,9 @@ state = {
 	}
 
 	resources = {
-		coal = 40
-		iron = 360
-		bauxite = 200
+		coal = 37
+		iron = 72
+		bauxite = 40
 	}
 
 	provinces = {

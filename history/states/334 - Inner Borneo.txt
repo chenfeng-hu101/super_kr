@@ -4,7 +4,7 @@ state = {
 	manpower = 5000
 	state_category = wasteland
 	resources = {
-		bauxite = 360
+		bauxite = 72
 	}
 
 	impassable = yes

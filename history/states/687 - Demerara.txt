@@ -7,7 +7,7 @@ state = {
 
 	resources = {
 		aluminium = 97
-		bauxite = 530
+		bauxite = 106
 	}
 
 	history = {

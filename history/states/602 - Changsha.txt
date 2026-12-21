@@ -8,8 +8,8 @@ state = {
 		tungsten = 24
 		steel = 7
 		chromium = 7
-		coal = 10 #The 1913 atlas shows most of the coal reserves in this part of Hunan.
-		iron = 50
+		coal = 11 #The 1913 atlas shows most of the coal reserves in this part of Hunan.
+		iron = 10
 	}
 
 	history = {

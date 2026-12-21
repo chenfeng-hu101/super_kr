@@ -13,109 +13,86 @@ set_resource_conversion_properties = {
 set_steel_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- IRON + COAL -> STEEL --------------------------------------------------------------#
+	clear_temp_array = conversion_@steel
+	clear_temp_array = conversion_weight_@steel
 	
 	add_to_temp_array = { conversion_@steel = token:iron }
-	set_temp_variable = {
-		iron_input = {
-			value = constant:recipe.steel.iron
-			add = modifier@conversion_iron_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.steel.iron }
+	add_to_temp_variable = { _sk_m0 = modifier@conversion_iron_input }
+	set_temp_variable = { iron_input = _sk_m0 }
 	add_to_temp_array = { conversion_weight_@steel = iron_input } #how much is required for 1 conversion
 	
 	add_to_temp_array = { conversion_@steel = token:coal }
-	set_temp_variable = {
-		coal_input = {
-			value = constant:recipe.steel.coal
-			add = modifier@conversion_coal_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.steel.coal }
+	add_to_temp_variable = { _sk_m0 = modifier@conversion_coal_input }
+	set_temp_variable = { coal_input = _sk_m0 }
 	add_to_temp_array = { conversion_weight_@steel = coal_input } 
 	
-	set_temp_variable = {
-		steel_output = {
-			value = constant:recipe.steel.output
-			add = modifier@steel_conversion_output
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.steel.output }
+	add_to_temp_variable = { _sk_m0 = modifier@steel_conversion_output }
+	set_temp_variable = { steel_output = _sk_m0 }
 	set_temp_variable = { conversion_output_@steel = steel_output } #how much is gained from 1 conversion
 	
 } 
 set_aluminium_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- BAUXITE -> ALUMINIUM --------------------------------------------------------------#
+	clear_temp_array = conversion_@aluminium
+	clear_temp_array = conversion_weight_@aluminium
 	
 	add_to_temp_array = { conversion_@aluminium = token:bauxite }
-	set_temp_variable = {
-		bauxite_input = {
-			value = constant:recipe.aluminium.bauxite
-			add = modifier@conversion_bauxite_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.aluminium.bauxite }
+	add_to_temp_variable = { _sk_m0 = modifier@conversion_bauxite_input }
+	set_temp_variable = { bauxite_input = _sk_m0 }
 	add_to_temp_array = { conversion_weight_@aluminium = bauxite_input } 
 	
 	add_to_temp_array = { conversion_@aluminium = token:coal }
-	set_temp_variable = {
-		aluminium_coal_input = {
-			value = constant:recipe.aluminium.coal
-			add = modifier@conversion_coal_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.aluminium.coal }
+	add_to_temp_variable = { _sk_m0 = modifier@conversion_coal_input }
+	set_temp_variable = { aluminium_coal_input = _sk_m0 }
 	add_to_temp_array = { conversion_weight_@aluminium = aluminium_coal_input }
 	
-	set_temp_variable = {
-		aluminium_output = {
-			value = constant:recipe.aluminium.output
-			add = modifier@aluminium_conversion_output
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.aluminium.output }
+	add_to_temp_variable = { _sk_m0 = modifier@aluminium_conversion_output }
+	set_temp_variable = { aluminium_output = _sk_m0 }
 	set_temp_variable = { conversion_output_@aluminium = aluminium_output }
 	
 } 
 set_rubber_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- COAL -> RUBBER --------------------------------------------------------------#
+	clear_temp_array = conversion_@rubber
+	clear_temp_array = conversion_weight_@rubber
 	
 	add_to_temp_array = { conversion_@rubber = token:coal }
-	set_temp_variable = {
-		rubber_coal_input = {
-			value = constant:recipe.rubber.coal
-			add = modifier@conversion_coal_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.rubber.coal }
+	add_to_temp_variable = { _sk_m0 = modifier@conversion_coal_input }
+	set_temp_variable = { rubber_coal_input = _sk_m0 }
 	add_to_temp_array = { conversion_weight_@rubber = rubber_coal_input } 
 	
-	set_temp_variable = {
-		rubber_output = {
-			value = constant:recipe.rubber.output
-			add = modifier@rubber_conversion_output
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.rubber.output }
+	add_to_temp_variable = { _sk_m0 = modifier@rubber_conversion_output }
+	set_temp_variable = { rubber_output = _sk_m0 }
 	set_temp_variable = { conversion_output_@rubber = rubber_output }
 }
 
 set_fuel_recipe = {
 	#---------------------------------------------------------------------------------------#
 	##-- COAL -> FUEL --------------------------------------------------------------#
+	clear_temp_array = conversion_@fuel
+	clear_temp_array = conversion_weight_@fuel
 	
 	add_to_temp_array = { conversion_@fuel = token:coal }
-	set_temp_variable = {
-		fuel_coal_input = {
-			value = constant:recipe.fuel.coal
-			add = modifier@conversion_fuel_coal_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.fuel.coal }
+	add_to_temp_variable = { _sk_m0 = modifier@conversion_fuel_coal_input }
+	set_temp_variable = { fuel_coal_input = _sk_m0 }
 	add_to_temp_array = { conversion_weight_@fuel = fuel_coal_input } 
 	
-	set_temp_variable = {
-		fuel_output = {
-			value = constant:recipe.fuel.output
-			multiply = {
-				value = modifier@fuel_gain_factor_from_states
-				add = 1
-			}
-		}
-	}
+	set_temp_variable = { _sk_m0 = constant:recipe.fuel.output }
+	set_temp_variable = { _sk_m1 = modifier@fuel_gain_factor_from_states }
+	add_to_temp_variable = { _sk_m1 = 1 }
+	multiply_temp_variable = { _sk_m0 = _sk_m1 }
+	set_temp_variable = { fuel_output = _sk_m0 }
 	set_temp_variable = { conversion_output_@fuel = fuel_output } #fuel output cant be modified with this, its only TT
 	
 }
@@ -246,12 +223,9 @@ ui_assign_aluminium_refinery_tooltip_delayed = {
 	#set_temp_variable = { t_entry = i }
 	#multiply_temp_variable = { t_entry = ui_aluminium_x?1 }
 	
-	set_temp_variable = {
-		t_entry = {
-			value = i
-			multiply = ui_aluminium_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	multiply_temp_variable = { _sk_m0 = ui_aluminium_x?1 }
+	set_temp_variable = { t_entry = _sk_m0 }
 	
 	if = {
 		limit = {
@@ -269,12 +243,9 @@ ui_assign_aluminium_refinery_tooltip_delayed = {
 				#divide_temp_variable = { trig = ui_aluminium_x?1 }
 				#check_variable = { trig < t }
 				
-				set_temp_variable = {
-					t = {
-						value = i
-						add = 1
-					}
-				}
+				set_temp_variable = { _sk_m0 = i }
+				add_to_temp_variable = { _sk_m0 = 1 }
+				set_temp_variable = { t = _sk_m0 }
 				
 				check_expr = {
 					value = ROOT.num_active_refinery@aluminium
@@ -296,19 +267,13 @@ ui_assign_aluminium_refinery_tooltip_delayed = {
 			#set_temp_variable = { eff = t }
 			#divide_temp_variable = { eff = ui_aluminium_x?1 }
 			
-			set_temp_variable = {
-				eff = {
-					value = num_active_refinery@aluminium
-					multiply = 100
-					round = yes
-				}
-			}
-			set_temp_variable = {
-				t2 = {
-					value = ui_aluminium_x?1
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_active_refinery@aluminium }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			round_temp_variable = _sk_m0
+			set_temp_variable = { eff = _sk_m0 }
+			set_temp_variable = { _sk_m0 = ui_aluminium_x?1 }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t2 = _sk_m0 }
 			modulo_temp_variable = { eff = t2 }
 			multiply_temp_variable = { eff = 0.01 }
 			divide_temp_variable = { eff = ui_aluminium_x?1 }
@@ -369,25 +334,19 @@ ui_assign_aluminium_refinery_tooltip = {
 	#add_to_temp_variable = { entry = 1 } 
 	#multiply_temp_variable = { entry = ui_aluminium_x?1 }
 	
-	set_temp_variable = {
-		entry = {
-			value = i
-			add = 1
-			multiply = ui_aluminium_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	add_to_temp_variable = { _sk_m0 = 1 }
+	multiply_temp_variable = { _sk_m0 = ui_aluminium_x?1 }
+	set_temp_variable = { entry = _sk_m0 }
 	
 	#log = "Refinery Index+1: [?entry] "
 	### Get Bauxite Need + Remain
 	#set_temp_variable = { bauxite_need = entry }
 	#multiply_temp_variable = { bauxite_need = bauxite_input }
 	
-	set_temp_variable = {
-		bauxite_need = {
-			value = entry
-			multiply = bauxite_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = bauxite_input }
+	set_temp_variable = { bauxite_need = _sk_m0 }
 	
 	#set_temp_variable = { bauxite_left = resource_produced@bauxite }
 	#add_to_temp_variable = { bauxite_left = export_offset@bauxite }
@@ -396,26 +355,20 @@ ui_assign_aluminium_refinery_tooltip = {
 	#
 	#subtract_from_temp_variable = { bauxite_left = bauxite_need }
 	
-	set_temp_variable = {
-		bauxite_left = {
-			value = resource_produced@bauxite
-			add = export_offset@bauxite
-			subtract = resource_exported@bauxite
-			add = resource_imported@bauxite
-			subtract = bauxite_need
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@bauxite }
+	add_to_temp_variable = { _sk_m0 = export_offset@bauxite }
+	subtract_from_temp_variable = { _sk_m0 = resource_exported@bauxite }
+	add_to_temp_variable = { _sk_m0 = resource_imported@bauxite }
+	subtract_from_temp_variable = { _sk_m0 = bauxite_need }
+	set_temp_variable = { bauxite_left = _sk_m0 }
 	
 	### Get Alu Output
 	#set_temp_variable = { aluminium_output = entry }
 	#multiply_temp_variable = { aluminium_output = conversion_output_@aluminium }
 	
-	set_temp_variable = {
-		aluminium_output = {
-			value = entry
-			multiply = conversion_output_@aluminium
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = conversion_output_@aluminium }
+	set_temp_variable = { aluminium_output = _sk_m0 }
 	
 	custom_effect_tooltip = ALUMINIUM_REFINERY_ENTRY_TITLE_TOOLTIP
 }
@@ -458,12 +411,9 @@ ui_assign_aluminium_refinery = {
 ### STEEL 
 
 ui_assign_steel_refinery_tooltip_delayed = {
-	set_temp_variable = {
-		t_entry = {
-			value = i
-			multiply = ui_steel_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	multiply_temp_variable = { _sk_m0 = ui_steel_x?1 }
+	set_temp_variable = { t_entry = _sk_m0 }
 	if = {
 		limit = {
 			check_variable = { ROOT.num_refinery_assigned@steel > t_entry }
@@ -479,12 +429,9 @@ ui_assign_steel_refinery_tooltip_delayed = {
 				#divide_temp_variable = { trig = ui_steel_x?1 }
 				#check_variable = { trig < t }
 				
-				set_temp_variable = {
-					t = {
-						value = i
-						add = 1
-					}
-				}
+				set_temp_variable = { _sk_m0 = i }
+				add_to_temp_variable = { _sk_m0 = 1 }
+				set_temp_variable = { t = _sk_m0 }
 				
 				check_expr = {
 					value = ROOT.num_active_refinery@steel
@@ -506,19 +453,13 @@ ui_assign_steel_refinery_tooltip_delayed = {
 			#set_temp_variable = { eff = t }
 			#divide_temp_variable = { eff = ui_steel_x?1 }
 			
-			set_temp_variable = {
-				eff = {
-					value = num_active_refinery@steel
-					multiply = 100
-					round = yes
-				}
-			}
-			set_temp_variable = {
-				t2 = {
-					value = ui_steel_x?1
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_active_refinery@steel }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			round_temp_variable = _sk_m0
+			set_temp_variable = { eff = _sk_m0 }
+			set_temp_variable = { _sk_m0 = ui_steel_x?1 }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t2 = _sk_m0 }
 			modulo_temp_variable = { eff = t2 }
 			multiply_temp_variable = { eff = 0.01 }
 			divide_temp_variable = { eff = ui_steel_x?1 }
@@ -579,13 +520,10 @@ ui_assign_steel_refinery_tooltip = {
 	#add_to_temp_variable = { entry = 1 } 
 	#multiply_temp_variable = { entry = ui_steel_x?1 }
 	
-	set_temp_variable = {
-		entry = {
-			value = i
-			add = 1
-			multiply = ui_steel_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	add_to_temp_variable = { _sk_m0 = 1 }
+	multiply_temp_variable = { _sk_m0 = ui_steel_x?1 }
+	set_temp_variable = { entry = _sk_m0 }
 	
 	#log = "Refinery Index+1: [?entry] "
 	
@@ -593,12 +531,9 @@ ui_assign_steel_refinery_tooltip = {
 	#set_temp_variable = { iron_need = entry }
 	#multiply_temp_variable = { iron_need = iron_input }
 	
-	set_temp_variable = {
-		iron_need = {
-			value = entry
-			multiply = iron_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = iron_input }
+	set_temp_variable = { iron_need = _sk_m0 }
 	
 	#set_temp_variable = { iron_left = resource_produced@iron }
 	#add_to_temp_variable = { iron_left = export_offset@iron }
@@ -607,26 +542,20 @@ ui_assign_steel_refinery_tooltip = {
 	#
 	#subtract_from_temp_variable = { iron_left = iron_need }
 	
-	set_temp_variable = {
-		iron_left = {
-			value = resource_produced@iron
-			add = export_offset@iron
-			subtract = resource_exported@iron
-			add = resource_imported@iron
-			subtract = iron_need
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@iron }
+	add_to_temp_variable = { _sk_m0 = export_offset@iron }
+	subtract_from_temp_variable = { _sk_m0 = resource_exported@iron }
+	add_to_temp_variable = { _sk_m0 = resource_imported@iron }
+	subtract_from_temp_variable = { _sk_m0 = iron_need }
+	set_temp_variable = { iron_left = _sk_m0 }
 	
 	### Get Coal Need + Remain
 	#set_temp_variable = { coal_need = entry }
 	#multiply_temp_variable = { coal_need = coal_input }
 	
-	set_temp_variable = {
-		coal_need = {
-			value = entry
-			multiply = coal_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = coal_input }
+	set_temp_variable = { coal_need = _sk_m0 }
 	
 	#set_temp_variable = { coal_left = resource_produced@coal }
 	#add_to_temp_variable = { coal_left = export_offset@coal }
@@ -636,27 +565,21 @@ ui_assign_steel_refinery_tooltip = {
 	#
 	#subtract_from_temp_variable = { coal_left = coal_need }
 	
-	set_temp_variable = {
-		coal_left = {
-			value = resource_produced@coal
-			add = export_offset@coal
-			subtract = resource_exported@coal
-			add = resource_imported@coal
-			subtract = train_use@coal
-			subtract = coal_need
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@coal }
+	add_to_temp_variable = { _sk_m0 = export_offset@coal }
+	subtract_from_temp_variable = { _sk_m0 = resource_exported@coal }
+	add_to_temp_variable = { _sk_m0 = resource_imported@coal }
+	subtract_from_temp_variable = { _sk_m0 = train_use@coal }
+	subtract_from_temp_variable = { _sk_m0 = coal_need }
+	set_temp_variable = { coal_left = _sk_m0 }
 	
 	### Get Alu Output
 	#set_temp_variable = { steel_output = entry }
 	#multiply_temp_variable = { steel_output = conversion_output_@steel }
 	
-	set_temp_variable = {
-		steel_output = {
-			value = entry
-			multiply = conversion_output_@steel
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = conversion_output_@steel }
+	set_temp_variable = { steel_output = _sk_m0 }
 	
 	custom_effect_tooltip = STEEL_REFINERY_ENTRY_TITLE_TOOLTIP
 }
@@ -699,12 +622,9 @@ ui_assign_steel_refinery = {
 # RUBBER 
 
 ui_assign_rubber_refinery_tooltip_delayed = {
-	set_temp_variable = {
-		t_entry = {
-			value = i
-			multiply = ui_rubber_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	multiply_temp_variable = { _sk_m0 = ui_rubber_x?1 }
+	set_temp_variable = { t_entry = _sk_m0 }
 	if = {
 		limit = {
 			check_variable = { ROOT.num_refinery_assigned@rubber > t_entry }
@@ -721,12 +641,9 @@ ui_assign_rubber_refinery_tooltip_delayed = {
 				#divide_temp_variable = { trig = ui_rubber_x?1 }
 				#check_variable = { trig < t }
 				
-				set_temp_variable = {
-					t = {
-						value = i
-						add = 1
-					}
-				}
+				set_temp_variable = { _sk_m0 = i }
+				add_to_temp_variable = { _sk_m0 = 1 }
+				set_temp_variable = { t = _sk_m0 }
 				
 				check_expr = {
 					value = ROOT.num_active_refinery@rubber
@@ -748,19 +665,13 @@ ui_assign_rubber_refinery_tooltip_delayed = {
 			#set_temp_variable = { eff = t }
 			#divide_temp_variable = { eff = ui_rubber_x?1 }
 			
-			set_temp_variable = {
-				eff = {
-					value = num_active_refinery@rubber
-					multiply = 100
-					round = yes
-				}
-			}
-			set_temp_variable = {
-				t2 = {
-					value = ui_rubber_x?1
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_active_refinery@rubber }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			round_temp_variable = _sk_m0
+			set_temp_variable = { eff = _sk_m0 }
+			set_temp_variable = { _sk_m0 = ui_rubber_x?1 }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t2 = _sk_m0 }
 			modulo_temp_variable = { eff = t2 }
 			multiply_temp_variable = { eff = 0.01 }
 			divide_temp_variable = { eff = ui_rubber_x?1 }
@@ -822,13 +733,10 @@ ui_assign_rubber_refinery_tooltip = {
 	#add_to_temp_variable = { entry = 1 } 
 	#multiply_temp_variable = { entry = ui_rubber_x?1 }
 	
-	set_temp_variable = {
-		entry = {
-			value = i
-			add = 1
-			multiply = ui_rubber_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	add_to_temp_variable = { _sk_m0 = 1 }
+	multiply_temp_variable = { _sk_m0 = ui_rubber_x?1 }
+	set_temp_variable = { entry = _sk_m0 }
 	
 	#log = "Refinery Index+1: [?entry] "
 	
@@ -836,12 +744,9 @@ ui_assign_rubber_refinery_tooltip = {
 	#set_temp_variable = { rubber_output = entry }
 	#multiply_temp_variable = { rubber_output = conversion_output_@rubber }
 	
-	set_temp_variable = {
-		rubber_output = {
-			value = entry
-			multiply = conversion_output_@rubber
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = conversion_output_@rubber }
+	set_temp_variable = { rubber_output = _sk_m0 }
 	
 	custom_effect_tooltip = RUBBER_REFINERY_ENTRY_TITLE_TOOLTIP
 }
@@ -883,12 +788,9 @@ ui_assign_rubber_refinery = {
 # FUEL
 
 ui_assign_fuel_refinery_tooltip_delayed = {
-	set_temp_variable = {
-		t_entry = {
-			value = i
-			multiply = ui_fuel_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	multiply_temp_variable = { _sk_m0 = ui_fuel_x?1 }
+	set_temp_variable = { t_entry = _sk_m0 }
 	if = {
 		limit = {
 			check_variable = { ROOT.num_refinery_assigned@fuel > t_entry }
@@ -938,13 +840,10 @@ ui_assign_fuel_refinery_tooltip = {
 	#add_to_temp_variable = { entry = 1 } 
 	#multiply_temp_variable = { entry = ui_fuel_x?1 }
 	
-	set_temp_variable = {
-		entry = {
-			value = i
-			add = 1
-			multiply = ui_fuel_x?1
-		}
-	}
+	set_temp_variable = { _sk_m0 = i }
+	add_to_temp_variable = { _sk_m0 = 1 }
+	multiply_temp_variable = { _sk_m0 = ui_fuel_x?1 }
+	set_temp_variable = { entry = _sk_m0 }
 	
 	#log = "Refinery Index+1: [?entry] "
 	
@@ -952,12 +851,9 @@ ui_assign_fuel_refinery_tooltip = {
 	#set_temp_variable = { actual_assign = entry } 
 	#clamp_temp_variable = { var = actual_assign max = ROOT.num_refinery@fuel }
 	
-	set_temp_variable = {
-		actual_assign = {
-			value = entry
-			clamp = { min = 0 max = ROOT.num_refinery@fuel }
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	clamp_temp_variable = { var = _sk_m0 min = 0 max = ROOT.num_refinery@fuel }
+	set_temp_variable = { actual_assign = _sk_m0 }
 	
 	### Get Bauxite Need + Remain
 	#set_temp_variable = { fuel_coal_need = actual_assign }
@@ -966,12 +862,9 @@ ui_assign_fuel_refinery_tooltip = {
 	#set_temp_variable = { fuel_coal_need = entry }
 	#multiply_temp_variable = { fuel_coal_need = coal_input }
 	
-	set_temp_variable = {
-		fuel_coal_need = {
-			value = entry
-			multiply = fuel_coal_input
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = fuel_coal_input }
+	set_temp_variable = { fuel_coal_need = _sk_m0 }
 	#set_temp_variable = { fuel_coal_left = resource_produced@coal }
 	#add_to_temp_variable = { fuel_coal_left = export_offset@coal }
 	#subtract_from_temp_variable = { fuel_coal_left = resource_exported@coal }
@@ -981,29 +874,23 @@ ui_assign_fuel_refinery_tooltip = {
 	#
 	#subtract_from_temp_variable = { fuel_coal_left = fuel_coal_need }
 	
-	set_temp_variable = {
-		fuel_coal_left = {
-			value = resource_produced@coal
-			add = export_offset@coal
-			subtract = resource_exported@coal
-			add = resource_imported@coal
-			subtract = conversion_use_@coal
-			subtract = conversion_use_aluminium@coal
-			subtract = train_use@coal
-			subtract = fuel_coal_need
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@coal }
+	add_to_temp_variable = { _sk_m0 = export_offset@coal }
+	subtract_from_temp_variable = { _sk_m0 = resource_exported@coal }
+	add_to_temp_variable = { _sk_m0 = resource_imported@coal }
+	subtract_from_temp_variable = { _sk_m0 = conversion_use_@coal }
+	subtract_from_temp_variable = { _sk_m0 = conversion_use_aluminium@coal }
+	subtract_from_temp_variable = { _sk_m0 = train_use@coal }
+	subtract_from_temp_variable = { _sk_m0 = fuel_coal_need }
+	set_temp_variable = { fuel_coal_left = _sk_m0 }
 	
 	### Get Alu Output
 	#set_temp_variable = { fuel_output = actual_assign }
 	#multiply_temp_variable = { fuel_output = conversion_output_@fuel }
 	
-	set_temp_variable = {
-		fuel_output = {
-			value = entry
-			multiply = conversion_output_@fuel
-		}
-	}
+	set_temp_variable = { _sk_m0 = entry }
+	multiply_temp_variable = { _sk_m0 = conversion_output_@fuel }
+	set_temp_variable = { fuel_output = _sk_m0 }
 	
 	custom_effect_tooltip = FUEL_REFINERY_ENTRY_TITLE_TOOLTIP
 }
@@ -1096,6 +983,17 @@ update_state_mechanics = {
 	clear_array = refinery_states@aluminium
 	clear_array = refinery_states@fuel
 	clear_array = refinery_states@rubber
+
+	# Clear per-call temp accumulators so sequential calls in an outer loop (e.g. on_startup) never leak across countries
+	set_temp_variable = { num_refinery_new@steel = 0 }
+	set_temp_variable = { num_refinery_new@aluminium = 0 }
+	set_temp_variable = { num_refinery_new@fuel = 0 }
+	set_temp_variable = { num_refinery_new@rubber = 0 }
+	set_temp_variable = { num_infra = 0 }
+	clear_temp_array = refinery_states_new@steel
+	clear_temp_array = refinery_states_new@aluminium
+	clear_temp_array = refinery_states_new@fuel
+	clear_temp_array = refinery_states_new@rubber
 	
 	clear_variable = assign_storage
 	clear_array = assign_storage_state
@@ -1106,13 +1004,7 @@ update_state_mechanics = {
 		}
 		set_country_flag = has_damaged_buildings
 		
-		every_collection_element = {
-			input = {
-				input = game:scope
-				operators = { 
-					controlled_states 
-				}
-			}
+		every_controlled_state = {
 			
 			if = {
 				limit = {
@@ -1197,84 +1089,48 @@ update_state_mechanics = {
 			}
 			else = {
 			
-				set_temp_variable = {
-					local = {
-						value = modifier@local_factories
-						add = 1
-					}
-				}
+				set_temp_variable = { _sk_m0 = modifier@local_factories }
+				add_to_temp_variable = { _sk_m0 = 1 }
+				set_temp_variable = { local = _sk_m0 }
 					
-				add_to_variable = { 
-					ROOT.num_owned_civilian_factories = {
-						value = building_level@industrial_complex
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@industrial_complex }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_owned_civilian_factories = _sk_m0 }
 				
-				add_to_variable = { 
-					ROOT.num_owned_military_factories = {
-						value = building_level@arms_factory
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@arms_factory }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_owned_military_factories = _sk_m0 }
 				
 				## assemblies
 				
-				add_to_variable = { 
-					ROOT.num_air_assembly = {
-						value = building_level@air_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_tank_assembly = {
-						value = building_level@tank_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_artillery_assembly = {
-						value = building_level@artillery_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_engine_assembly = {
-						value = building_level@engine_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_capital_shipyard = {
-						value = building_level@shipyard_capital_building
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@air_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_air_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@tank_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_tank_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@artillery_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_artillery_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@engine_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_engine_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@shipyard_capital_building }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_capital_shipyard = _sk_m0 }
 				
-				add_to_variable = { 
-					ROOT.num_air_assembly_damaged = {
-						value = damaged_building_level@air_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_tank_assembly_damaged = {
-						value = damaged_building_level@tank_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_artillery_assembly_damaged = {
-						value = damaged_building_level@artillery_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_engine_assembly_damaged = {
-						value = damaged_building_level@engine_assembly
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = damaged_building_level@air_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_air_assembly_damaged = _sk_m0 }
+				set_temp_variable = { _sk_m0 = damaged_building_level@tank_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_tank_assembly_damaged = _sk_m0 }
+				set_temp_variable = { _sk_m0 = damaged_building_level@artillery_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_artillery_assembly_damaged = _sk_m0 }
+				set_temp_variable = { _sk_m0 = damaged_building_level@engine_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_engine_assembly_damaged = _sk_m0 }
 				
 				## refineries
 			
@@ -1284,19 +1140,13 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@steel = THIS }
 						
-					add_to_temp_variable = {
-						num_refinery_new@steel = {
-							value = building_level@steel_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@steel_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@steel = _sk_m0 }
 						
-					add_to_variable = {
-						PREV.num_refinery_damaged@steel = {
-							value = damaged_building_level@steel_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = damaged_building_level@steel_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_variable = { PREV.num_refinery_damaged@steel = _sk_m0 }
 					
 				}
 				if = {
@@ -1305,19 +1155,13 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@aluminium = THIS }
 					
-					add_to_temp_variable = {
-						num_refinery_new@aluminium = {
-							value = building_level@aluminium_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@aluminium_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@aluminium = _sk_m0 }
 						
-					add_to_variable = {
-						PREV.num_refinery_damaged@aluminium = {
-							value = damaged_building_level@aluminium_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = damaged_building_level@aluminium_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_variable = { PREV.num_refinery_damaged@aluminium = _sk_m0 }
 					
 				}
 				if = {
@@ -1326,19 +1170,13 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@fuel = THIS }
 					
-					add_to_temp_variable = {
-						num_refinery_new@fuel = {
-							value = building_level@synthetic_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@synthetic_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@fuel = _sk_m0 }
 						
-					add_to_variable = {
-						PREV.num_refinery_damaged@fuel = {
-							value = damaged_building_level@synthetic_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = damaged_building_level@synthetic_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_variable = { PREV.num_refinery_damaged@fuel = _sk_m0 }
 					
 				}
 				if = {
@@ -1347,60 +1185,39 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@rubber = THIS }
 					
-					add_to_temp_variable = {
-						num_refinery_new@rubber = {
-							value = building_level@synthetic_rubber_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@synthetic_rubber_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@rubber = _sk_m0 }
 						
-					add_to_variable = {
-						PREV.num_refinery_damaged@rubber = {
-							value = damaged_building_level@synthetic_rubber_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = damaged_building_level@synthetic_rubber_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_variable = { PREV.num_refinery_damaged@rubber = _sk_m0 }
 					
 				}
 				
 				## dock / subyards
 					
-				add_to_variable = { 
-					PREV.num_shipyard = {
-						value = building_level@shipyard
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@shipyard }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_shipyard = _sk_m0 }
 			
-				add_to_variable = { 
-					PREV.num_subyard = {
-						value = building_level@subyard
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@subyard }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_subyard = _sk_m0 }
 
-				add_to_variable = { 
-					PREV.num_shipyard_damaged = {
-						value = damaged_building_level@shipyard
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = damaged_building_level@shipyard }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_shipyard_damaged = _sk_m0 }
 
-				add_to_variable = { 
-					PREV.num_subyard_damaged = {
-						value = damaged_building_level@subyard
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = damaged_building_level@subyard }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_subyard_damaged = _sk_m0 }
 
 				## infra
 
-				add_to_temp_variable = { 
-					num_infra = {
-						value = building_level@infrastructure
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@infrastructure }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_temp_variable = { num_infra = _sk_m0 }
 
 			}
 			
@@ -1418,13 +1235,7 @@ update_state_mechanics = {
 	else = {
 		clr_country_flag = has_damaged_buildings
 		
-		every_collection_element = {
-			input = {
-				input = game:scope
-				operators = { 
-					controlled_states 
-				}
-			}
+		every_controlled_state = {
 		
 			if = {
 				limit = {
@@ -1494,59 +1305,35 @@ update_state_mechanics = {
 
 			}
 			else = {	
-				set_temp_variable = {
-					local = {
-						value = modifier@local_factories
-						add = 1
-					}
-				}
+				set_temp_variable = { _sk_m0 = modifier@local_factories }
+				add_to_temp_variable = { _sk_m0 = 1 }
+				set_temp_variable = { local = _sk_m0 }
 					
-				add_to_variable = { 
-					ROOT.num_owned_civilian_factories = {
-						value = building_level@industrial_complex
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@industrial_complex }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_owned_civilian_factories = _sk_m0 }
 				
-				add_to_variable = { 
-					ROOT.num_owned_military_factories = {
-						value = building_level@arms_factory
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@arms_factory }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_owned_military_factories = _sk_m0 }
 				
 				## assemblies
 				
-				add_to_variable = { 
-					ROOT.num_air_assembly = {
-						value = building_level@air_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_tank_assembly = {
-						value = building_level@tank_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_artillery_assembly = {
-						value = building_level@artillery_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_engine_assembly = {
-						value = building_level@engine_assembly
-						multiply = local
-					}
-				}
-				add_to_variable = { 
-					ROOT.num_capital_shipyard = {
-						value = building_level@shipyard_capital_building
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@air_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_air_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@tank_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_tank_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@artillery_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_artillery_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@engine_assembly }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_engine_assembly = _sk_m0 }
+				set_temp_variable = { _sk_m0 = building_level@shipyard_capital_building }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_capital_shipyard = _sk_m0 }
 				
 				## refineries
 			
@@ -1556,12 +1343,9 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@steel = THIS }
 						
-					add_to_temp_variable = {
-						num_refinery_new@steel = {
-							value = building_level@steel_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@steel_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@steel = _sk_m0 }
 				}
 				if = {
 					limit = {
@@ -1569,12 +1353,9 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@aluminium = THIS }
 					
-					add_to_temp_variable = {
-						num_refinery_new@aluminium = {
-							value = building_level@aluminium_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@aluminium_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@aluminium = _sk_m0 }
 				}
 				if = {
 					limit = {
@@ -1582,12 +1363,9 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@fuel = THIS }
 					
-					add_to_temp_variable = {
-						num_refinery_new@fuel = {
-							value = building_level@synthetic_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@synthetic_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@fuel = _sk_m0 }
 				}
 				if = {
 					limit = {
@@ -1595,38 +1373,26 @@ update_state_mechanics = {
 					}
 					add_to_temp_array = { refinery_states_new@rubber = THIS }
 					
-					add_to_temp_variable = {
-						num_refinery_new@rubber = {
-							value = building_level@synthetic_rubber_refinery
-							multiply = local
-						}
-					}
+					set_temp_variable = { _sk_m0 = building_level@synthetic_rubber_refinery }
+					multiply_temp_variable = { _sk_m0 = local }
+					add_to_temp_variable = { num_refinery_new@rubber = _sk_m0 }
 				}
 				
 				## dock / subyards
 					
-				add_to_variable = { 
-					PREV.num_shipyard = {
-						value = building_level@shipyard
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@shipyard }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_shipyard = _sk_m0 }
 			
-				add_to_variable = { 
-					PREV.num_subyard = {
-						value = building_level@subyard
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@subyard }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_variable = { PREV.num_subyard = _sk_m0 }
 
 				## infra
 
-				add_to_temp_variable = { 
-					num_infra = {
-						value = building_level@infrastructure
-						multiply = local
-					}
-				}
+				set_temp_variable = { _sk_m0 = building_level@infrastructure }
+				multiply_temp_variable = { _sk_m0 = local }
+				add_to_temp_variable = { num_infra = _sk_m0 }
 
 			}
 			
@@ -1737,6 +1503,10 @@ state_update_on_end = { #runs in update_state_mechanics, in state scope, after a
 update_resource_conversion_daily = {
 	update_train_coal_use = yes
 	
+	clear_temp_array = conversion_steel
+	clear_temp_array = conversion_aluminium
+	clear_temp_array = conversion_fuel
+	clear_temp_array = conversion_rubber
 	add_to_temp_array = { conversion_steel = token:steel }
 	add_to_temp_array = { conversion_aluminium = token:aluminium }
 	add_to_temp_array = { conversion_fuel = token:fuel }
@@ -1931,6 +1701,10 @@ ai_update_resource_conversion = {
 }
 
 ai_update_resource_conversion_event = {
+	clear_temp_array = conversion_steel
+	clear_temp_array = conversion_aluminium
+	clear_temp_array = conversion_fuel
+	clear_temp_array = conversion_rubber
 	add_to_temp_array = { conversion_steel = token:steel }
 	add_to_temp_array = { conversion_aluminium = token:aluminium }
 	add_to_temp_array = { conversion_fuel = token:fuel }
@@ -1941,6 +1715,7 @@ ai_update_resource_conversion_event = {
 }
 		
 update_resource_conversion = {
+	set_temp_variable = { has_reset_alert = 0 }
 	update_train_coal_use = yes
 	
 	update_steel_conversion = yes
@@ -1979,19 +1754,14 @@ update_steel_conversion = {
 		#set_temp_variable = { max_output = num_refinery@var:resource }
 		#subtract_from_temp_variable = { max_output = damaged }
 		
-		set_temp_variable = {
-			max_output = {
-				value = num_refinery@var:resource
-				subtract = {
-					value = num_refinery_damaged@var:resource
-					multiply = {
-						value = 1
-						subtract = modifier@refinery_resilience
-						clamp = { min = 0.5 max = 999999 }
-					}
-				}
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_refinery@var:resource }
+		set_temp_variable = { _sk_m1 = num_refinery_damaged@var:resource }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@refinery_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 999999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		set_temp_variable = { max_output = _sk_m0 }
 		
 		if = {
 			limit = {
@@ -2025,12 +1795,9 @@ update_steel_conversion = {
 				#set_temp_variable = { max_resource_convertable = max_output }
 				#multiply_temp_variable = { max_resource_convertable = conversion_weight_@var:resource^i }
 				
-				set_temp_variable = {
-					max_resource_convertable = {
-						value = max_output
-						multiply = conversion_weight_@var:resource^i
-					}
-				}
+				set_temp_variable = { _sk_m0 = max_output }
+				multiply_temp_variable = { _sk_m0 = conversion_weight_@var:resource^i }
+				set_temp_variable = { max_resource_convertable = _sk_m0 }
 				#set_temp_variable = { max_value = resource_produced@var:v }
 				#add_to_temp_variable = { max_value = export_offset@var:v } #TODO
 				#subtract_from_temp_variable = { max_value = resource_exported@var:v }
@@ -2038,18 +1805,15 @@ update_steel_conversion = {
 				#subtract_from_temp_variable = { max_value = train_use@var:v }
 				#round_temp_variable = max_value
 				
-				set_temp_variable = {
-					max_value = {
-						value = resource_produced@var:v
-						subtract = resource_consumed@var:v
-						add = export_offset@var:v
-						subtract = resource_exported@var:v
-						add = resource_imported@var:v
-						subtract = train_use@var:v
-						clamp = { min = 0 max = 999999 }
-						round = yes
-					}
-				}
+				set_temp_variable = { _sk_m0 = resource_produced@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_consumed@var:v }
+				add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_exported@var:v }
+				add_to_temp_variable = { _sk_m0 = resource_imported@var:v }
+				subtract_from_temp_variable = { _sk_m0 = train_use@var:v }
+				clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+				round_temp_variable = _sk_m0
+				set_temp_variable = { max_value = _sk_m0 }
 				
 				if = {
 					limit = {
@@ -2062,13 +1826,10 @@ update_steel_conversion = {
 					#subtract_from_temp_variable = { unused_resource_input@var:v = max_resource_convertable }
 					#divide_temp_variable = { unused_resource_input@var:v = conversion_weight_@var:resource^i }
 					
-					set_temp_variable = {
-						unused_resource_input@var:v = {
-							value = max_value
-							subtract = max_resource_convertable
-							divide = conversion_weight_@var:resource^i
-						}
-					}
+					set_temp_variable = { _sk_m0 = max_value }
+					subtract_from_temp_variable = { _sk_m0 = max_resource_convertable }
+					divide_temp_variable = { _sk_m0 = conversion_weight_@var:resource^i }
+					set_temp_variable = { unused_resource_input@var:v = _sk_m0 }
 				}
 				
 				divide_temp_variable = { max_resource_convertable = conversion_weight_@var:resource^i }
@@ -2159,16 +1920,12 @@ update_steel_conversion = {
 						#set_temp_variable = { ct = num_conversions }
 						#subtract_from_temp_variable = { ct = t }
 						
-						set_temp_variable = {
-							ct = {
-								value = num_conversions
-								subtract = {
-									value = num_conversions
-									subtract = 0.5
-									round = yes
-								}
-							}
-						}
+						set_temp_variable = { _sk_m0 = num_conversions }
+						set_temp_variable = { _sk_m1 = num_conversions }
+						subtract_from_temp_variable = { _sk_m1 = 0.5 }
+						round_temp_variable = _sk_m1
+						subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+						set_temp_variable = { ct = _sk_m0 }
 						
 						#log = "[?ct] CT FRACTION"
 						
@@ -2389,19 +2146,14 @@ update_aluminium_conversion = {
 		#set_temp_variable = { max_output = num_refinery@var:resource }
 		#subtract_from_temp_variable = { max_output = damaged }
 		
-		set_temp_variable = {
-			max_output = {
-				value = num_refinery@var:resource
-				subtract = {
-					value = num_refinery_damaged@var:resource
-					multiply = {
-						value = 1
-						subtract = modifier@refinery_resilience
-						clamp = { min = 0.5 max = 999999 }
-					}
-				}
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_refinery@var:resource }
+		set_temp_variable = { _sk_m1 = num_refinery_damaged@var:resource }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@refinery_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 999999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		set_temp_variable = { max_output = _sk_m0 }
 		
 		if = {
 			limit = {
@@ -2434,12 +2186,9 @@ update_aluminium_conversion = {
 				#set_temp_variable = { max_resource_convertable = max_output }
 				#multiply_temp_variable = { max_resource_convertable = conversion_weight_@var:resource^i }
 			
-				set_temp_variable = {
-					max_resource_convertable = {
-						value = max_output
-						multiply = conversion_weight_@var:resource^i
-					}
-				}
+				set_temp_variable = { _sk_m0 = max_output }
+				multiply_temp_variable = { _sk_m0 = conversion_weight_@var:resource^i }
+				set_temp_variable = { max_resource_convertable = _sk_m0 }
 				
 				#set_temp_variable = { max_value = resource_produced@var:v }
 				#add_to_temp_variable = { max_value = export_offset@var:v } #TODO
@@ -2448,18 +2197,15 @@ update_aluminium_conversion = {
 				#subtract_from_temp_variable = { max_value = train_use@var:v }
 				#round_temp_variable = max_value
 				
-				set_temp_variable = {
-					max_value = {
-						value = resource_produced@var:v
-						subtract = resource_consumed@var:v
-						add = export_offset@var:v
-						subtract = resource_exported@var:v
-						add = resource_imported@var:v
-						subtract = train_use@var:v
-						clamp = { min = 0 max = 999999 }
-						round = yes
-					}
-				}
+				set_temp_variable = { _sk_m0 = resource_produced@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_consumed@var:v }
+				add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_exported@var:v }
+				add_to_temp_variable = { _sk_m0 = resource_imported@var:v }
+				subtract_from_temp_variable = { _sk_m0 = train_use@var:v }
+				clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+				round_temp_variable = _sk_m0
+				set_temp_variable = { max_value = _sk_m0 }
 				
 				if = {
 					limit = {
@@ -2472,13 +2218,10 @@ update_aluminium_conversion = {
 					#subtract_from_temp_variable = { unused_resource_input@var:v = max_resource_convertable }
 					#divide_temp_variable = { unused_resource_input@var:v = conversion_weight_@var:resource^i }
 				
-					set_temp_variable = {
-						unused_resource_input@var:v = {
-							value = max_value
-							subtract = max_resource_convertable
-							divide = conversion_weight_@var:resource^i
-						}
-					}
+					set_temp_variable = { _sk_m0 = max_value }
+					subtract_from_temp_variable = { _sk_m0 = max_resource_convertable }
+					divide_temp_variable = { _sk_m0 = conversion_weight_@var:resource^i }
+					set_temp_variable = { unused_resource_input@var:v = _sk_m0 }
 				}
 				
 				divide_temp_variable = { max_resource_convertable = conversion_weight_@var:resource^i }
@@ -2560,16 +2303,12 @@ update_aluminium_conversion = {
 						#set_temp_variable = { ct = num_conversions }
 						#subtract_from_temp_variable = { ct = t }
 						
-						set_temp_variable = {
-							ct = {
-								value = num_conversions
-								subtract = {
-									value = num_conversions
-									subtract = 0.5
-									round = yes
-								}
-							}
-						}
+						set_temp_variable = { _sk_m0 = num_conversions }
+						set_temp_variable = { _sk_m1 = num_conversions }
+						subtract_from_temp_variable = { _sk_m1 = 0.5 }
+						round_temp_variable = _sk_m1
+						subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+						set_temp_variable = { ct = _sk_m0 }
 						
 						#log = "[?ct] CT FRACTION"
 						
@@ -2779,19 +2518,14 @@ update_fuel_conversion = {
 		#set_temp_variable = { max_output = num_refinery@var:resource }
 		#subtract_from_temp_variable = { max_output = damaged }
 		
-		set_temp_variable = {
-			max_output = {
-				value = num_refinery@var:resource
-				subtract = {
-					value = num_refinery_damaged@var:resource
-					multiply = {
-						value = 1
-						subtract = modifier@refinery_resilience
-						clamp = { min = 0.5 max = 999999 }
-					}
-				}
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_refinery@var:resource }
+		set_temp_variable = { _sk_m1 = num_refinery_damaged@var:resource }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@refinery_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 999999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		set_temp_variable = { max_output = _sk_m0 }
 		
 		if = {
 			limit = {
@@ -2822,12 +2556,9 @@ update_fuel_conversion = {
 				#set_temp_variable = { max_resource_convertable = max_output }
 				#multiply_temp_variable = { max_resource_convertable = conversion_weight_@var:resource^i }
 			
-				set_temp_variable = {
-					max_resource_convertable = {
-						value = max_output
-						multiply = conversion_weight_@var:resource^i
-					}
-				}
+				set_temp_variable = { _sk_m0 = max_output }
+				multiply_temp_variable = { _sk_m0 = conversion_weight_@var:resource^i }
+				set_temp_variable = { max_resource_convertable = _sk_m0 }
 				
 				#set_temp_variable = { max_value = resource_produced@var:v }
 				#add_to_temp_variable = { max_value = export_offset@var:v } #TODO
@@ -2837,21 +2568,18 @@ update_fuel_conversion = {
 				#subtract_from_temp_variable = { max_value = conversion_use_@var:v }
 				#round_temp_variable = max_value
 				
-				set_temp_variable = {
-					max_value = {
-						value = resource_produced@var:v
-						subtract = resource_consumed@var:v
-						add = export_offset@var:v
-						subtract = resource_exported@var:v
-						add = resource_imported@var:v
-						subtract = train_use@var:v
-						subtract = conversion_use_@var:v
-						subtract = conversion_use_aluminium@var:v
-						subtract = conversion_use_rubber@var:v
-						clamp = { min = 0 max = 999999 }
-						round = yes
-					}
-				}
+				set_temp_variable = { _sk_m0 = resource_produced@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_consumed@var:v }
+				add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_exported@var:v }
+				add_to_temp_variable = { _sk_m0 = resource_imported@var:v }
+				subtract_from_temp_variable = { _sk_m0 = train_use@var:v }
+				subtract_from_temp_variable = { _sk_m0 = conversion_use_@var:v }
+				subtract_from_temp_variable = { _sk_m0 = conversion_use_aluminium@var:v }
+				subtract_from_temp_variable = { _sk_m0 = conversion_use_rubber@var:v }
+				clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+				round_temp_variable = _sk_m0
+				set_temp_variable = { max_value = _sk_m0 }
 				
 				clamp_temp_variable = { var = max_resource_convertable max = max_value }
 				
@@ -2994,19 +2722,14 @@ update_rubber_conversion = {
 		#set_temp_variable = { max_output = num_refinery@var:resource }
 		#subtract_from_temp_variable = { max_output = damaged }
 		
-		set_temp_variable = {
-			max_output = {
-				value = num_refinery@var:resource
-				subtract = {
-					value = num_refinery_damaged@var:resource
-					multiply = {
-						value = 1
-						subtract = modifier@refinery_resilience
-						clamp = { min = 0.5 max = 999999 }
-					}
-				}
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_refinery@var:resource }
+		set_temp_variable = { _sk_m1 = num_refinery_damaged@var:resource }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@refinery_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 999999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		set_temp_variable = { max_output = _sk_m0 }
 		
 		if = {
 			limit = {
@@ -3035,28 +2758,22 @@ update_rubber_conversion = {
 			for_each_loop = {
 				array = conversion_@var:resource
 				
-				set_temp_variable = {
-					max_resource_convertable = {
-						value = max_output
-						multiply = conversion_weight_@var:resource^i
-					}
-				}
+				set_temp_variable = { _sk_m0 = max_output }
+				multiply_temp_variable = { _sk_m0 = conversion_weight_@var:resource^i }
+				set_temp_variable = { max_resource_convertable = _sk_m0 }
 				
-				set_temp_variable = {
-					max_value = {
-						value = resource_produced@var:v
-						subtract = resource_consumed@var:v
-						add = export_offset@var:v
-						subtract = resource_exported@var:v
-						add = resource_imported@var:v
-						subtract = train_use@var:v
-						subtract = conversion_use_@var:v
-						subtract = conversion_use_aluminium@var:v
-						subtract = conversion_use_fuel@var:v
-						clamp = { min = 0 max = 999999 }
-						round = yes
-					}
-				}
+				set_temp_variable = { _sk_m0 = resource_produced@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_consumed@var:v }
+				add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+				subtract_from_temp_variable = { _sk_m0 = resource_exported@var:v }
+				add_to_temp_variable = { _sk_m0 = resource_imported@var:v }
+				subtract_from_temp_variable = { _sk_m0 = train_use@var:v }
+				subtract_from_temp_variable = { _sk_m0 = conversion_use_@var:v }
+				subtract_from_temp_variable = { _sk_m0 = conversion_use_aluminium@var:v }
+				subtract_from_temp_variable = { _sk_m0 = conversion_use_fuel@var:v }
+				clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+				round_temp_variable = _sk_m0
+				set_temp_variable = { max_value = _sk_m0 }
 				
 				clamp_temp_variable = { var = max_resource_convertable max = max_value }
 				divide_temp_variable = { max_resource_convertable = conversion_weight_@var:resource^i }
@@ -3125,16 +2842,12 @@ update_rubber_conversion = {
 						#set_temp_variable = { ct = num_conversions }
 						#subtract_from_temp_variable = { ct = t }
 						
-						set_temp_variable = {
-							ct = {
-								value = num_conversions
-								subtract = {
-									value = num_conversions
-									subtract = 0.5
-									round = yes
-								}
-							}
-						}
+						set_temp_variable = { _sk_m0 = num_conversions }
+						set_temp_variable = { _sk_m1 = num_conversions }
+						subtract_from_temp_variable = { _sk_m1 = 0.5 }
+						round_temp_variable = _sk_m1
+						subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+						set_temp_variable = { ct = _sk_m0 }
 						
 						#log = "[?ct] CT FRACTION"
 						
@@ -3326,16 +3039,12 @@ steel_alloy_output = {
 			#multiply_variable = { extra_output_from_alloy = alloy_extra_output }
 			#round_variable = extra_output_from_alloy
 			
-			set_variable = {
-				extra_output_from_alloy = {
-					value = num_refineries_with_alloy
-					multiply = {
-						value = constant:recipe.steel.chromium_output
-						add = modifier@alloy_steel_output
-					}
-					round = yes
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_refineries_with_alloy }
+			set_temp_variable = { _sk_m1 = constant:recipe.steel.chromium_output }
+			add_to_temp_variable = { _sk_m1 = modifier@alloy_steel_output }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			round_temp_variable = _sk_m0
+			set_variable = { extra_output_from_alloy = _sk_m0 }
 			
 			#log = "[?num_refineries_with_alloy] num_refineries_with_alloy"
 			#log = "[?extra_output_from_alloy] extra_output_from_alloy"
@@ -3377,22 +3086,26 @@ score_refinery_states_steel = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@steel
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@steel
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@steel index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@steel value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@steel value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@steel index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 }
 score_refinery_states_aluminium = {
@@ -3405,22 +3118,26 @@ score_refinery_states_aluminium = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@aluminium
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@aluminium
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@aluminium index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@aluminium value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@aluminium value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@aluminium index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 	
 }
@@ -3434,22 +3151,26 @@ score_refinery_states_fuel = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@fuel
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@fuel
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@fuel index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@fuel value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@fuel value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@fuel index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 }
 score_refinery_states_rubber = {
@@ -3462,30 +3183,35 @@ score_refinery_states_rubber = {
 		if = { limit = { is_owned_by = PREV } add_to_variable = { refinery_score = 1 } }
 		if = { limit = { is_in_home_area = yes } add_to_variable = { refinery_score = 1 } }
 
-		for_each_loop = { array = ROOT.refinery_states@rubber
+		set_temp_variable = { break = 0 }
+		set_temp_variable = { sk_insert = -1 }
+		for_each_loop = { array = PREV.refinery_states@rubber
 
 			var:v = {
 				if = { limit = { check_variable = { PREV.refinery_score > refinery_score } }
 
-					add_to_array = { array = ROOT.refinery_states@rubber index = i value = PREV.id }
+					set_temp_variable = { sk_insert = i }
 					set_temp_variable = { break = 1 }
 				}
 			}
 		}
 
-		if = { limit = { check_variable = { break = 0 } }
-			
-			add_to_array = { array = ROOT.refinery_states@rubber value = THIS.id }
+		if = { limit = { check_variable = { sk_insert < 0 } }
+			add_to_array = { array = PREV.refinery_states@rubber value = THIS.id }
 		}
-		else = { set_temp_variable = { break = 0 } }
+		else = {
+			add_to_array = { array = PREV.refinery_states@rubber index = sk_insert value = THIS.id }
+		}
+		set_temp_variable = { break = 0 }
 	}
 }
 
 update_resource_assembly = {
 
 	#Prepare
-	set_temp_variable = {production_share = 1}
-	subtract_from_temp_variable = {production_share = Root.modifier@min_export}
+	set_temp_variable = { ap = 0 }
+	set_temp_variable = { production_share = 1 }
+	subtract_from_temp_variable = { production_share = modifier@min_export }
 
 	#Air assembly
 	if = {
@@ -3504,26 +3230,20 @@ update_resource_assembly = {
 		#divide_temp_variable = { t = production_share }
 		#multiply_temp_variable = { t = -1 }
 
-		set_temp_variable = {
-			t = {
-				value = num_air_assembly
-				subtract = {
-					value = num_air_assembly_damaged
-					multiply = {
-						value = 1
-						subtract = modifier@assembly_resilience
-						clamp = { min = 0.5 max = 99999 }
-					}
-				}
-				round = yes
-				multiply = {
-					value = Root.modifier@air_production_capacity
-					clamp = { min = 0 max = 999999 }
-				}
-				divide = production_share
-				multiply = -1
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_air_assembly }
+		set_temp_variable = { _sk_m1 = num_air_assembly_damaged }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@assembly_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 99999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		round_temp_variable = _sk_m0
+		set_temp_variable = { _sk_m1 = modifier@air_production_capacity }
+		clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+		multiply_temp_variable = { _sk_m0 = _sk_m1 }
+		divide_temp_variable = { _sk_m0 = production_share }
+		multiply_temp_variable = { _sk_m0 = -1 }
+		set_temp_variable = { t = _sk_m0 }
 		
 		set_variable = { assembly_production@air_production = t }
 		add_to_temp_variable = { ap = 1 }
@@ -3551,26 +3271,20 @@ update_resource_assembly = {
 		#divide_temp_variable = { t = production_share }
 		#multiply_temp_variable = { t = -1 }
 
-		set_temp_variable = {
-			t = {
-				value = num_tank_assembly
-				subtract = {
-					value = num_tank_assembly_damaged
-					multiply = {
-						value = 1
-						subtract = modifier@assembly_resilience
-						clamp = { min = 0.5 max = 99999 }
-					}
-				}
-				round = yes
-				multiply = {
-					value = Root.modifier@tank_production_capacity
-					clamp = { min = 0 max = 999999 }
-				}
-				divide = production_share
-				multiply = -1
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_tank_assembly }
+		set_temp_variable = { _sk_m1 = num_tank_assembly_damaged }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@assembly_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 99999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		round_temp_variable = _sk_m0
+		set_temp_variable = { _sk_m1 = modifier@tank_production_capacity }
+		clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+		multiply_temp_variable = { _sk_m0 = _sk_m1 }
+		divide_temp_variable = { _sk_m0 = production_share }
+		multiply_temp_variable = { _sk_m0 = -1 }
+		set_temp_variable = { t = _sk_m0 }
 		
 		set_variable = { assembly_production@tank_production = t }
 		add_to_temp_variable = { ap = 1 }
@@ -3596,26 +3310,20 @@ update_resource_assembly = {
 		#divide_temp_variable = { t = production_share }
 		#multiply_temp_variable = { t = -1 }
 
-		set_temp_variable = {
-			t = {
-				value = num_artillery_assembly
-				subtract = {
-					value = num_artillery_assembly_damaged
-					multiply = {
-						value = 1
-						subtract = modifier@assembly_resilience
-						clamp = { min = 0.5 max = 99999 }
-					}
-				}
-				round = yes
-				multiply = {
-					value = Root.modifier@artillery_production_capacity
-					clamp = { min = 0 max = 999999 }
-				}
-				divide = production_share
-				multiply = -1
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_artillery_assembly }
+		set_temp_variable = { _sk_m1 = num_artillery_assembly_damaged }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@assembly_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 99999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		round_temp_variable = _sk_m0
+		set_temp_variable = { _sk_m1 = modifier@artillery_production_capacity }
+		clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+		multiply_temp_variable = { _sk_m0 = _sk_m1 }
+		divide_temp_variable = { _sk_m0 = production_share }
+		multiply_temp_variable = { _sk_m0 = -1 }
+		set_temp_variable = { t = _sk_m0 }
 		
 		set_variable = { assembly_production@artillery_production = t }
 		add_to_temp_variable = { ap = 1 }
@@ -3641,26 +3349,20 @@ update_resource_assembly = {
 		#divide_temp_variable = { t = production_share }
 		#multiply_temp_variable = { t = -1 }
 
-		set_temp_variable = {
-			t = {
-				value = num_engine_assembly
-				subtract = {
-					value = num_engine_assembly_damaged
-					multiply = {
-						value = 1
-						subtract = modifier@assembly_resilience
-						clamp = { min = 0.5 max = 99999 }
-					}
-				}
-				round = yes
-				multiply = {
-					value = Root.modifier@engine_production_capacity
-					clamp = { min = 0 max = 999999 }
-				}
-				divide = production_share
-				multiply = -1
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_engine_assembly }
+		set_temp_variable = { _sk_m1 = num_engine_assembly_damaged }
+		set_temp_variable = { _sk_m2 = 1 }
+		subtract_from_temp_variable = { _sk_m2 = modifier@assembly_resilience }
+		clamp_temp_variable = { var = _sk_m2 min = 0.5 max = 99999 }
+		multiply_temp_variable = { _sk_m1 = _sk_m2 }
+		subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+		round_temp_variable = _sk_m0
+		set_temp_variable = { _sk_m1 = modifier@engine_production_capacity }
+		clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+		multiply_temp_variable = { _sk_m0 = _sk_m1 }
+		divide_temp_variable = { _sk_m0 = production_share }
+		multiply_temp_variable = { _sk_m0 = -1 }
+		set_temp_variable = { t = _sk_m0 }
 		
 		set_variable = { assembly_production@engine_production = t }
 		add_to_temp_variable = { ap = 1 }
@@ -3678,18 +3380,14 @@ update_resource_assembly = {
 		#divide_temp_variable = { t = production_share }
 		#multiply_temp_variable = { t = -1 }
 
-		set_temp_variable = {
-			t = {
-				value = num_capital_shipyard
-				round = yes
-				multiply = {
-					value = Root.modifier@shipyard_capital_capacity
-					clamp = { min = 0 max = 999999 }
-				}
-				divide = production_share
-				multiply = -1
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_capital_shipyard }
+		round_temp_variable = _sk_m0
+		set_temp_variable = { _sk_m1 = modifier@shipyard_capital_capacity }
+		clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+		multiply_temp_variable = { _sk_m0 = _sk_m1 }
+		divide_temp_variable = { _sk_m0 = production_share }
+		multiply_temp_variable = { _sk_m0 = -1 }
+		set_temp_variable = { t = _sk_m0 }
 		
 		set_variable = { assembly_production@shipyard_capital = t }
 		add_to_temp_variable = { ap = 1 }
@@ -3739,23 +3437,17 @@ update_resource_production = {
 	#multiply_temp_variable = { res_prod = actual_resources_coal }
 	#round_temp_variable = res_prod
 	
-	set_temp_variable = {
-		actual_resources_coal = {
-			value = resource_produced@coal
-			add = export_offset@coal
-			subtract = resource_production@coal
-			clamp = { min = 0 max = 999999 }
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@coal }
+	add_to_temp_variable = { _sk_m0 = export_offset@coal }
+	subtract_from_temp_variable = { _sk_m0 = resource_production@coal }
+	clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+	set_temp_variable = { actual_resources_coal = _sk_m0 }
 	
-	set_temp_variable = {
-		res_prod = {
-			value = modifier@coal_resource_factor
-			add = modifier@resources_factor
-			multiply = actual_resources_coal
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = modifier@coal_resource_factor }
+	add_to_temp_variable = { _sk_m0 = modifier@resources_factor }
+	multiply_temp_variable = { _sk_m0 = actual_resources_coal }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { res_prod = _sk_m0 }
 
 	# update actual_resources_coal to include production_factor
 	add_to_temp_variable = { actual_resources_coal = res_prod }
@@ -3778,22 +3470,16 @@ update_resource_production = {
 	#multiply_temp_variable = { res_prod = actual_resources_iron }
 	#round_temp_variable = res_prod
 
-	set_temp_variable = {
-		actual_resources_iron = {
-			value = resource_produced@iron
-			add = export_offset@iron
-			subtract = resource_production@iron
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@iron }
+	add_to_temp_variable = { _sk_m0 = export_offset@iron }
+	subtract_from_temp_variable = { _sk_m0 = resource_production@iron }
+	set_temp_variable = { actual_resources_iron = _sk_m0 }
 	
-	set_temp_variable = {
-		res_prod = {
-			value = modifier@iron_resource_factor
-			add = modifier@resources_factor
-			multiply = actual_resources_iron
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = modifier@iron_resource_factor }
+	add_to_temp_variable = { _sk_m0 = modifier@resources_factor }
+	multiply_temp_variable = { _sk_m0 = actual_resources_iron }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { res_prod = _sk_m0 }
 
 	# update actual_resources_iron to include production_factor
 	add_to_temp_variable = { actual_resources_iron = res_prod }
@@ -3815,22 +3501,16 @@ update_resource_production = {
 	#multiply_temp_variable = { res_prod = actual_resources_bauxite }
 	#round_temp_variable = res_prod
 
-	set_temp_variable = {
-		actual_resources_bauxite = {
-			value = resource_produced@bauxite
-			add = export_offset@bauxite
-			subtract = resource_production@bauxite
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@bauxite }
+	add_to_temp_variable = { _sk_m0 = export_offset@bauxite }
+	subtract_from_temp_variable = { _sk_m0 = resource_production@bauxite }
+	set_temp_variable = { actual_resources_bauxite = _sk_m0 }
 	
-	set_temp_variable = {
-		res_prod = {
-			value = modifier@bauxite_resource_factor
-			add = modifier@resources_factor
-			multiply = actual_resources_bauxite
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = modifier@bauxite_resource_factor }
+	add_to_temp_variable = { _sk_m0 = modifier@resources_factor }
+	multiply_temp_variable = { _sk_m0 = actual_resources_bauxite }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { res_prod = _sk_m0 }
 
 	# update actual_resources_bauxite to include production_factor
 	add_to_temp_variable = { actual_resources_bauxite = res_prod }
@@ -3883,13 +3563,10 @@ update_resource_production = {
 			set_variable = { export_offset@iron = actual_resources_iron }
 			set_variable = { export_offset@bauxite = actual_resources_bauxite }
 			
-			add_to_temp_variable = { 
-				totale = {
-					value = actual_resources_coal
-					add = actual_resources_iron
-					add = actual_resources_bauxite
-				}
-			}
+			set_temp_variable = { _sk_m0 = actual_resources_coal }
+			add_to_temp_variable = { _sk_m0 = actual_resources_iron }
+			add_to_temp_variable = { _sk_m0 = actual_resources_bauxite }
+			add_to_temp_variable = { totale = _sk_m0 }
 		}
 		else = {
 			clear_variable = export_offset@coal
@@ -3908,17 +3585,13 @@ update_resource_production = {
 	#multiply_temp_variable = { t = m }
 	#round_temp_variable =  t
 	
-	set_temp_variable = {
-		t = {
-			value = resource_produced@tungsten
-			subtract = resource_production@tungsten
-			multiply = {
-				value = modifier@tungsten_resource_factor
-				add = modifier@resources_factor
-			}
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@tungsten }
+	subtract_from_temp_variable = { _sk_m0 = resource_production@tungsten }
+	set_temp_variable = { _sk_m1 = modifier@tungsten_resource_factor }
+	add_to_temp_variable = { _sk_m1 = modifier@resources_factor }
+	multiply_temp_variable = { _sk_m0 = _sk_m1 }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { t = _sk_m0 }
 	add_to_temp_variable = { total = t }
 
 	if = { limit = { check_variable = { t = 0 } } clear_variable = resource_production@tungsten }
@@ -3934,17 +3607,13 @@ update_resource_production = {
 	#multiply_temp_variable = { t = m }
 	#round_temp_variable =  t
 	
-	set_temp_variable = {
-		t = {
-			value = resource_produced@chromium
-			subtract = resource_production@chromium
-			multiply = {
-				value = modifier@chromium_resource_factor
-				add = modifier@resources_factor
-			}
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@chromium }
+	subtract_from_temp_variable = { _sk_m0 = resource_production@chromium }
+	set_temp_variable = { _sk_m1 = modifier@chromium_resource_factor }
+	add_to_temp_variable = { _sk_m1 = modifier@resources_factor }
+	multiply_temp_variable = { _sk_m0 = _sk_m1 }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { t = _sk_m0 }
 	add_to_temp_variable = { total = t }
 
 	if = { limit = { check_variable = { t = 0 } } clear_variable = resource_production@chromium }
@@ -3960,17 +3629,13 @@ update_resource_production = {
 	#multiply_temp_variable = { t = m }
 	#round_temp_variable =  t
 	
-	set_temp_variable = {
-		t = {
-			value = resource_produced@rubber
-			subtract = resource_production@rubber
-			multiply = {
-				value = modifier@rubber_resource_factor
-				add = modifier@resources_factor
-			}
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@rubber }
+	subtract_from_temp_variable = { _sk_m0 = resource_production@rubber }
+	set_temp_variable = { _sk_m1 = modifier@rubber_resource_factor }
+	add_to_temp_variable = { _sk_m1 = modifier@resources_factor }
+	multiply_temp_variable = { _sk_m0 = _sk_m1 }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { t = _sk_m0 }
 	add_to_temp_variable = { total = t }
 
 	if = { limit = { check_variable = { t = 0 } } clear_variable = resource_production@rubber }
@@ -3986,17 +3651,13 @@ update_resource_production = {
 	#multiply_temp_variable = { t = m }
 	#round_temp_variable =  t
 	
-	set_temp_variable = {
-		t = {
-			value = resource_produced@oil
-			subtract = resource_production@oil
-			multiply = {
-				value = modifier@oil_resource_factor
-				add = modifier@resources_factor
-			}
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = resource_produced@oil }
+	subtract_from_temp_variable = { _sk_m0 = resource_production@oil }
+	set_temp_variable = { _sk_m1 = modifier@oil_resource_factor }
+	add_to_temp_variable = { _sk_m1 = modifier@resources_factor }
+	multiply_temp_variable = { _sk_m0 = _sk_m1 }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { t = _sk_m0 }
 	add_to_temp_variable = { total = t }
 
 	if = { limit = { check_variable = { t = 0 } } clear_variable = resource_production@oil }
@@ -4133,14 +3794,11 @@ update_train_coal_use = {
 		#subtract_from_temp_variable = { available = resource_exported@coal }
 		#add_to_temp_variable = { available = resource_imported@coal }
 		
-		set_temp_variable = {
-			available = {
-				value = resource_produced@coal
-				add = export_offset@coal
-				subtract = resource_exported@coal
-				add = resource_imported@coal
-			}
-		}
+		set_temp_variable = { _sk_m0 = resource_produced@coal }
+		add_to_temp_variable = { _sk_m0 = export_offset@coal }
+		subtract_from_temp_variable = { _sk_m0 = resource_exported@coal }
+		add_to_temp_variable = { _sk_m0 = resource_imported@coal }
+		set_temp_variable = { available = _sk_m0 }
 		
 		get_supply_vehicles_temp = { 
 			var = coal_use
@@ -4167,12 +3825,9 @@ update_train_coal_use = {
 			#set_variable = { train_coal_deficit = available }
 			#divide_variable = { train_coal_deficit = coal_use }
 			
-			set_variable = {
-				train_coal_deficit = {
-					value = available
-					divide = coal_use
-				}
-			}
+			set_temp_variable = { _sk_m0 = available }
+			divide_temp_variable = { _sk_m0 = coal_use }
+			set_variable = { train_coal_deficit = _sk_m0 }
 		}
 		else = {
 			set_variable = { train_use@coal = coal_use }
@@ -4202,14 +3857,11 @@ update_resource_storage = {
 			#subtract_from_temp_variable = { t = storage_output@var:v }
 			#multiply_temp_variable = { t = update_frequency?1 }
 			
-			set_temp_variable = {
-				t = {
-					value = resource@var:v
-					clamp = { min = 0 max = 999999 }
-					subtract = storage_output@var:v
-					multiply = update_frequency?1
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource@var:v }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			subtract_from_temp_variable = { _sk_m0 = storage_output@var:v }
+			multiply_temp_variable = { _sk_m0 = update_frequency?1 }
+			set_temp_variable = { t = _sk_m0 }
 			
 			add_to_variable = { storage@var:v = t }
 			add_to_temp_variable = { ui_d = t }
@@ -4264,23 +3916,20 @@ update_resource_storage = {
 			#multiply_temp_variable = { t = update_frequency?1 }
 			#round_temp_variable = t
 			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@var:v
-					add = export_offset@var:v
-					subtract = resource_exported@var:v
-					add = resource_imported@var:v
-					subtract = conversion_use_@var:v
-					subtract = conversion_use_aluminium@var:v
-					subtract = conversion_use_fuel@var:v
-					subtract = conversion_use_rubber@var:v
-					subtract = train_use@var:v
-					clamp = { min = 0 max = 999999 }
-					subtract = storage_output@var:v
-					multiply = update_frequency?1
-					round = yes
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@var:v }
+			add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@var:v }
+			add_to_temp_variable = { _sk_m0 = resource_imported@var:v }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_@var:v }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_aluminium@var:v }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_fuel@var:v }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_rubber@var:v }
+			subtract_from_temp_variable = { _sk_m0 = train_use@var:v }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			subtract_from_temp_variable = { _sk_m0 = storage_output@var:v }
+			multiply_temp_variable = { _sk_m0 = update_frequency?1 }
+			round_temp_variable = _sk_m0
+			set_temp_variable = { t = _sk_m0 }
 			
 			add_to_variable = { storage@var:v = t }
 			add_to_temp_variable = { ui_d = t }
@@ -4326,15 +3975,12 @@ update_resource_storage = {
 		#subtract_from_temp_variable = { t = storage_output@chromium }
 		#multiply_temp_variable = { t = update_frequency?1 }
 		
-		set_temp_variable = {
-			t = {
-				value = resource@chromium
-				subtract = alloy_input_actual
-				clamp = { min = 0 max = 999999 }
-				subtract = storage_output@chromium
-				multiply = update_frequency?1
-			}
-		}
+		set_temp_variable = { _sk_m0 = resource@chromium }
+		subtract_from_temp_variable = { _sk_m0 = alloy_input_actual }
+		clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+		subtract_from_temp_variable = { _sk_m0 = storage_output@chromium }
+		multiply_temp_variable = { _sk_m0 = update_frequency?1 }
+		set_temp_variable = { t = _sk_m0 }
 		
 		add_to_variable = { storage@chromium = t }
 		add_to_temp_variable = { ui_d = t }
@@ -4388,15 +4034,11 @@ update_storage_building_output = {
 			#set_variable = { storage_output@var:v = global.resource_cost@var:v }
 			#multiply_variable = { storage_output@var:v = factor }
 			
-			set_variable = {
-				storage_output@var:v = {
-					value = global.resource_cost@var:v
-					multiply = {
-						value = modifier@storage_output_factor
-						add = 1
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = global.resource_cost@var:v }
+			set_temp_variable = { _sk_m1 = modifier@storage_output_factor }
+			add_to_temp_variable = { _sk_m1 = 1 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_variable = { storage_output@var:v = _sk_m0 }
 			set_temp_variable = { t = storage_output@var:v }
 			multiply_variable = { storage_output@var:v = num_storage@var:v }
 			add_to_variable = { storage_output@var:v = t }
@@ -4416,16 +4058,16 @@ update_storage_building_output = {
 state_count_population = {
 	if = { 
 		limit = {
-			is_core_of = ROOT
+			is_core_of = PREV
 		}
-		add_to_variable = { Root.num_controlled_core_states = 1 }
+		add_to_variable = { PREV.num_controlled_core_states = 1 }
 		if = {
 			limit = {
-				is_owned_by = ROOT
+				is_owned_by = PREV
 			}
-			add_to_variable = { Root.num_owned_core_states = 1 }
+			add_to_variable = { PREV.num_owned_core_states = 1 }
 		}
-		add_to_variable = { Root.core_population_k = state_population_k }
+		add_to_variable = { PREV.core_population_k = state_population_k }
 	}			
 }
 
@@ -4439,7 +4081,7 @@ state_count_storage_buildings = {
 		for_each_loop = {
 			array = global.storage
 			 
-			add_to_variable = { ROOT.num_storage@var:v = storage@var:v }
+			add_to_variable = { PREV.num_storage@var:v = storage@var:v }
 			add_to_temp_variable = { check = storage@var:v }
 		}
 		
@@ -4450,9 +4092,9 @@ state_count_storage_buildings = {
 			set_variable = { assign_storage = building_level@storage }
 			subtract_from_variable = { assign_storage = check }
 			
-			add_to_array = { ROOT.assign_storage_state = THIS }
+			add_to_array = { PREV.assign_storage_state = THIS }
 			
-			add_to_variable = { ROOT.assign_storage = assign_storage }
+			add_to_variable = { PREV.assign_storage = assign_storage }
 		}
 		else = {
 			log = "Warning! There is more assigned storage than actual storage in [This.GetName]"
@@ -4461,40 +4103,30 @@ state_count_storage_buildings = {
 }
 
 state_check_civilian_fuel_use = {
-	add_to_variable = { 
-		PREV.civilian_fuel_use = {
-			value = state_population_k
-			multiply = @CIV_FUEL_USE_PER_K_POP
-			multiply = {
-				value = building_level@industrial_complex
-				multiply = 0.4
-				multiply = {
-					value = modifier@local_factories
-					add = 1
-				}
-				divide = {
-					value = state_population_k
-					divide = @CIV_FUEL_POP_SCALE_DIV
-				}
-			}
-			divide = @CIV_FUEL_USE_SCALE_DIV
-			multiply = {
-				value = modifier@local_fuel_use
-				add = 1
-			}
-			clamp = { min = 0 max = 999999 }
-		}
-	}
+	set_temp_variable = { _sk_m0 = state_population_k }
+	multiply_temp_variable = { _sk_m0 = @CIV_FUEL_USE_PER_K_POP }
+	set_temp_variable = { _sk_m1 = building_level@industrial_complex }
+	multiply_temp_variable = { _sk_m1 = 0.4 }
+	set_temp_variable = { _sk_m2 = modifier@local_factories }
+	add_to_temp_variable = { _sk_m2 = 1 }
+	multiply_temp_variable = { _sk_m1 = _sk_m2 }
+	set_temp_variable = { _sk_m2 = state_population_k }
+	divide_temp_variable = { _sk_m2 = @CIV_FUEL_POP_SCALE_DIV }
+	divide_temp_variable = { _sk_m1 = _sk_m2 }
+	multiply_temp_variable = { _sk_m0 = _sk_m1 }
+	divide_temp_variable = { _sk_m0 = @CIV_FUEL_USE_SCALE_DIV }
+	set_temp_variable = { _sk_m1 = modifier@local_fuel_use }
+	add_to_temp_variable = { _sk_m1 = 1 }
+	multiply_temp_variable = { _sk_m0 = _sk_m1 }
+	clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+	add_to_variable = { PREV.civilian_fuel_use = _sk_m0 }
 }
 
 adjust_civilian_fuel_use = {
 	add_to_variable = { civilian_fuel_use = modifier@civilian_fuel_use }
-	multiply_variable = {
-		civilian_fuel_use = {
-			value = modifier@civilian_fuel_use_factor
-			add = 1
-		}
-	}
+	set_temp_variable = { _sk_m0 = modifier@civilian_fuel_use_factor }
+	add_to_temp_variable = { _sk_m0 = 1 }
+	multiply_variable = { civilian_fuel_use = _sk_m0 }
 	
 	#get_supply_vehicles_temp = { 
 	#	var = num_supply_trucks #variable to set
@@ -4535,18 +4167,15 @@ set_storage_flags = {
 	#multiply_temp_variable = { base_storage = constant:resource_storage.storage_per_civ }
 	#round_temp_variable = base_storage 
 	
-	set_temp_variable = {
-		base_storage = {
-			value = num_owned_civilian_factories
-			multiply = constant:resource_storage.storage_per_civ
-			round = yes
-		}
-	}
+	set_temp_variable = { _sk_m0 = num_owned_civilian_factories }
+	multiply_temp_variable = { _sk_m0 = constant:resource_storage.storage_per_civ }
+	round_temp_variable = _sk_m0
+	set_temp_variable = { base_storage = _sk_m0 }
 	
 	if = {
 		limit = {
 			capital_scope = {
-				is_controlled_by = ROOT
+				is_controlled_by = PREV
 			}
 		}
 		add_to_temp_variable = { base_storage = 250 }
@@ -4559,17 +4188,13 @@ set_storage_flags = {
 	for_each_loop = {
 		array = global.storage
 			
-		set_variable = {
-			max_storage@var:v = {
-				value = num_storage@var:v
-				multiply = {
-					value = ROOT.modifier@max_resource_storage_factor
-					add = 1
-					multiply = global.storage_capacity_mult@var:v
-				}
-				add = base_storage
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_storage@var:v }
+		set_temp_variable = { _sk_m1 = modifier@max_resource_storage_factor }
+		add_to_temp_variable = { _sk_m1 = 1 }
+		multiply_temp_variable = { _sk_m1 = global.storage_capacity_mult@var:v }
+		multiply_temp_variable = { _sk_m0 = _sk_m1 }
+		add_to_temp_variable = { _sk_m0 = base_storage }
+		set_variable = { max_storage@var:v = _sk_m0 }
 		
 		#set_temp_variable = { max_storage_resource@var:v = resource_produced@var:v }
 		#subtract_from_temp_variable = { max_storage_resource@var:v = storage_output@var:v }
@@ -4577,28 +4202,21 @@ set_storage_flags = {
 		#multiply_temp_variable = { max_storage_resource@var:v = 3 }
 		#add_to_variable = { max_storage@var:v = max_storage_resource@var:v }
 		
-		add_to_variable = {
-			max_storage@var:v = {
-				value = resource_produced@var:v
-				subtract = storage_output@var:v
-				add = export_offset@var:v
-				multiply = 3
-			}
-		}
+		set_temp_variable = { _sk_m0 = resource_produced@var:v }
+		subtract_from_temp_variable = { _sk_m0 = storage_output@var:v }
+		add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+		multiply_temp_variable = { _sk_m0 = 3 }
+		add_to_variable = { max_storage@var:v = _sk_m0 }
 		
 		if = {
 			limit = {
 				check_variable = { storage_output@var:v > 0 }
 			}
-			set_variable = {
-				storage_output@var:v = {
-					value = global.storage_output_mult@var:v
-					multiply = {
-						value = modifier@storage_output_factor
-						add = 1
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = global.storage_output_mult@var:v }
+			set_temp_variable = { _sk_m1 = modifier@storage_output_factor }
+			add_to_temp_variable = { _sk_m1 = 1 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_variable = { storage_output@var:v = _sk_m0 }
 			
 			set_temp_variable = { t = storage_output@var:v }
 			multiply_variable = { storage_output@var:v = num_storage@var:v }
@@ -4619,14 +4237,11 @@ update_ship_subyard = {
 	subtract_from_variable = { num_shipyard = num_shipyard_damaged }
 	round_variable = num_shipyard
 
-	set_temp_variable = {
-		max_level = {
-			value = 5
-			add = modifier@max_shipyard
-			round = yes
-			clamp = { min = 0 max = 20 }
-		}
-	}
+	set_temp_variable = { _sk_m0 = 5 }
+	add_to_temp_variable = { _sk_m0 = modifier@max_shipyard }
+	round_temp_variable = _sk_m0
+	clamp_temp_variable = { var = _sk_m0 min = 0 max = 20 }
+	set_temp_variable = { max_level = _sk_m0 }
 	
 	clamp_variable = { var = num_shipyard min = 0 max = max_level }
 		
@@ -4643,14 +4258,11 @@ update_ship_subyard = {
 	subtract_from_variable = { num_subyard = num_subyard_damaged }
 	round_variable = num_subyard 
 
-	set_temp_variable = {
-		max_level = {
-			value = 5
-			add = modifier@max_shipyard
-			round = yes
-			clamp = { min = 0 max = 20 }
-		}
-	}
+	set_temp_variable = { _sk_m0 = 5 }
+	add_to_temp_variable = { _sk_m0 = modifier@max_shipyard }
+	round_temp_variable = _sk_m0
+	clamp_temp_variable = { var = _sk_m0 min = 0 max = 20 }
+	set_temp_variable = { max_level = _sk_m0 }
 	
 	clamp_variable = { var = num_subyard min = 0 max = max_level }
 	

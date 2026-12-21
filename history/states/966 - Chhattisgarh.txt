@@ -20,7 +20,7 @@ state = {
 	}
 
 	resources = {
-		coal = 35
+		coal = 37
 	}
 
 	provinces = {

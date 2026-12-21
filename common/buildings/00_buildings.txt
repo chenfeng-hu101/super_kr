@@ -1133,11 +1133,6 @@ buildings = {
 			land_bunker_effectiveness_factor = 0.25
 			coastal_bunker_effectiveness_factor = 0.25
 		}
-		country_modifiers = {
-			modifiers = {
-				cas_damage_reduction = 0.15
-			}
-		}		
 	}
 	rocket_site = {
 		show_on_map = 1

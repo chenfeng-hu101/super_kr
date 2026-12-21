@@ -7,7 +7,9 @@ on_actions = {
 	on_startup = {
 		effect = {
 			# Detect whether krai (3743040566) is active alongside Super KR
-			zz_sk_detect_krai = yes
+			random_country = {
+				zz_sk_detect_krai = yes
+			}
 
 			log = "SK startup: enter"
 			if = {
@@ -62,6 +64,7 @@ on_actions = {
 						update_state_mechanics = yes
 					}
 					zz_sk_default_refinery_assignment = yes
+					update_resource_conversion_daily = yes
 				}
 
 				if = {
@@ -69,6 +72,7 @@ on_actions = {
 					set_country_flag = player
 					set_country_flag = ui_show_main_menu
 					set_variable = { ui_topbar_update = 0 }
+					add_to_variable = { ui_refinery = 1 }
 				}
 			}
 			log = "SK startup: done"
@@ -132,6 +136,10 @@ on_actions = {
 					update_state_mechanics = yes
 				}
 				zz_sk_default_refinery_assignment = yes
+				if = {
+					limit = { is_ai = no }
+					add_to_variable = { ui_refinery = 1 }
+				}
 			}
 
 			if = {

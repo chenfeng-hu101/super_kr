@@ -4,7 +4,7 @@ state = { #Xiangyang
 	manpower = 19617000
 	state_category = four
 	resources = {
-		iron = 540
+		iron = 108
 	}
 
 	local_supplies = 2.0

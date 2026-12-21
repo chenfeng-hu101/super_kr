@@ -6,8 +6,8 @@ state = {
 
 	resources = {
 		tungsten = 32
-		bauxite = 40
-		iron = 5
+		bauxite = 8
+		iron = 1
 	}
 
 	history = {

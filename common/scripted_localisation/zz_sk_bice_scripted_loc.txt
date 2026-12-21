@@ -667,12 +667,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@agrarianism = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@agrarianism
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@agrarianism }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_agrarianism_num
 	}
@@ -683,12 +680,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor_apolitical = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor_apolitical
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor_apolitical }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_apolitical_num
 	}
@@ -699,12 +693,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@communism = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@communism
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@communism }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_communism_num
 	}
@@ -715,12 +706,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@conservatism = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@conservatism
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@conservatism }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_conservatism_num
 	}
@@ -731,12 +719,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@fascism = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@fascism
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@fascism }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_fascism_num
 	}
@@ -765,12 +750,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@liberalism = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@liberalism
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@liberalism }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_liberalism_num
 	}
@@ -781,12 +763,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@monarchism = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@monarchism
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@monarchism }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_monarchism_num
 	}
@@ -797,12 +776,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@neutrality = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@neutrality
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@neutrality }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_neutrality_num
 	}
@@ -813,12 +789,9 @@ defined_text = {
 	text = {
 		trigger = {
 			NOT = { check_variable = { num_advisor@socialism = 0 } }
-			set_temp_variable = {
-				t = {
-					value = num_advisor@socialism
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_advisor@socialism }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = ideology_icon_socialism_num
 	}
@@ -947,20 +920,14 @@ defined_text = {
 		trigger = {
 			set_temp_variable = { upgrade = current_upgrade_array^0 }
 		
-			set_temp_variable = {
-				progress = {
-					value = agency_progress@var:upgrade
-					divide = agency_target_progress@var:upgrade
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = agency_progress@var:upgrade }
+			divide_temp_variable = { _sk_m0 = agency_target_progress@var:upgrade }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { progress = _sk_m0 }
 			
-			set_temp_variable = {
-				days_remaining = {
-					value = agency_target_progress@var:upgrade
-					subtract = agency_progress@var:upgrade
-				}
-			}
+			set_temp_variable = { _sk_m0 = agency_target_progress@var:upgrade }
+			subtract_from_temp_variable = { _sk_m0 = agency_progress@var:upgrade }
+			set_temp_variable = { days_remaining = _sk_m0 }
 		}
 		localization_key = AGENCY_UPGRADE_TAB_TOOLTIP
 	}
@@ -1195,12 +1162,9 @@ defined_text = {
 	name = GetAirAssetChance
 	text = {
 		trigger = {
-			set_temp_variable = {
-				asset_chance = {
-					value = 1
-					subtract = modifier@operation_air_keep_asset_chance
-				}
-			}
+			set_temp_variable = { _sk_m0 = 1 }
+			subtract_from_temp_variable = { _sk_m0 = modifier@operation_air_keep_asset_chance }
+			set_temp_variable = { asset_chance = _sk_m0 }
 			check_variable = { asset_chance = 1 }
 		}
 		localization_key = keep_asset_chance_bad
@@ -1221,12 +1185,9 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = resource_consumed@air_production
-					multiply = -1
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_consumed@air_production }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			set_temp_variable = { t = _sk_m0 }
 			check_variable = { resource@air_production < 0 }
 			add_to_temp_variable = { t = resource@air_production }
 		}
@@ -1328,12 +1289,9 @@ defined_text = {
 	name = GetArmyAssetChance
 	text = {
 		trigger = {
-			set_temp_variable = {
-				asset_chance = {
-					value = 1
-					subtract = modifier@operation_army_keep_asset_chance
-				}
-			}
+			set_temp_variable = { _sk_m0 = 1 }
+			subtract_from_temp_variable = { _sk_m0 = modifier@operation_army_keep_asset_chance }
+			set_temp_variable = { asset_chance = _sk_m0 }
 			check_variable = { asset_chance = 1 }
 		}
 		localization_key = keep_asset_chance_bad
@@ -1388,12 +1346,9 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = resource_consumed@artillery_production
-					multiply = -1
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_consumed@artillery_production }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			set_temp_variable = { t = _sk_m0 }
 			check_variable = { resource@artillery_production < 0 }
 			add_to_temp_variable = { t = resource@artillery_production }
 		}
@@ -1430,14 +1385,11 @@ defined_text = { # Country
 			#subtract_from_temp_variable = { t = resource_exported@bauxite }
 			#add_to_temp_variable = { t = resource_imported@bauxite }
 			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@bauxite
-					add = export_offset@bauxite
-					subtract = resource_exported@bauxite
-					add = resource_imported@bauxite
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@bauxite }
+			add_to_temp_variable = { _sk_m0 = export_offset@bauxite }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@bauxite }
+			add_to_temp_variable = { _sk_m0 = resource_imported@bauxite }
+			set_temp_variable = { t = _sk_m0 }
 			
 			set_temp_variable = { avb_bauxite = t }
 			subtract_from_temp_variable = { t = conversion_actual_use_aluminium@bauxite }
@@ -1458,12 +1410,9 @@ defined_text = {
 			set_temp_variable = { bauxite_input = constant:recipe.aluminium.bauxite }
 			add_to_temp_variable = { bauxite_input = modifier@conversion_bauxite_input }
 			
-			set_temp_variable = {
-				deficit = {
-					value = conversion_actual_use_aluminium@bauxite
-					subtract = conversion_use_aluminium@bauxite
-				}
-			}
+			set_temp_variable = { _sk_m0 = conversion_actual_use_aluminium@bauxite }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_aluminium@bauxite }
+			set_temp_variable = { deficit = _sk_m0 }
 			#set_temp_variable = { deficit = conversion_actual_use_@bauxite }
 			#subtract_from_temp_variable = { deficit = conversion_use_@bauxite }
 			
@@ -1599,12 +1548,9 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = resource_consumed@shipyard_capital
-					multiply = -1
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_consumed@shipyard_capital }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			set_temp_variable = { t = _sk_m0 }
 			check_variable = { resource@shipyard_capital < 0 }
 			add_to_temp_variable = { t = resource@shipyard_capital }
 		}
@@ -1628,14 +1574,11 @@ defined_text = {
 					compare = not_equals
 				}
 			}
-			set_temp_variable = {
-				num_capital_shipyard_free = {
-					value = resource@shipyard_capital
-					round = yes
-					divide = 15
-					clamp = { min = 0 max = 999999 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource@shipyard_capital }
+			round_temp_variable = _sk_m0
+			divide_temp_variable = { _sk_m0 = 15 }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { num_capital_shipyard_free = _sk_m0 }
 		}
 		localization_key = "CAPITAL_SHIPYARD_PRODUCTION_FREE"
     }
@@ -1780,12 +1723,9 @@ defined_text = { # Country
 	name = GetChromiumCurrent
 	text = { 
 		trigger = {
-			set_temp_variable = {
-				t = {
-					value = resource@chromium
-					subtract = alloy_input_actual
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource@chromium }
+			subtract_from_temp_variable = { _sk_m0 = alloy_input_actual }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = t07996
 	}
@@ -1801,12 +1741,9 @@ defined_text = {
 			#set_temp_variable = { chromium_input = constant:recipe.steel.chromium }
 			#add_to_temp_variable = { chromium_input = modifier@alloy_steel_input }
 			  
-			set_temp_variable = {
-				chromium_deficit = {
-					value = alloy_input_target
-					subtract = alloy_input_actual
-				}
-			}
+			set_temp_variable = { _sk_m0 = alloy_input_target }
+			subtract_from_temp_variable = { _sk_m0 = alloy_input_actual }
+			set_temp_variable = { chromium_deficit = _sk_m0 }
 			
 			#set_temp_variable = { chromium_deficit = alloy_input_target }
 			#subtract_from_temp_variable = { chromium_deficit = alloy_input_actual }
@@ -1824,12 +1761,9 @@ defined_text = {
 	name = GetCivilianAssetChance
 	text = {
 		trigger = {
-			set_temp_variable = {
-				asset_chance = {
-					value = 1
-					subtract = modifier@operation_economy_keep_asset_chance
-				}
-			}
+			set_temp_variable = { _sk_m0 = 1 }
+			subtract_from_temp_variable = { _sk_m0 = modifier@operation_economy_keep_asset_chance }
+			set_temp_variable = { asset_chance = _sk_m0 }
 			check_variable = { asset_chance = 1 }
 		}
 		localization_key = keep_asset_chance_bad
@@ -1850,12 +1784,9 @@ defined_text = {
 	text = {
 		trigger = {   
 			check_variable = { num_civilian_factories_damaged > 0 }
-			set_temp_variable = {
-				cic = {
-					value = num_civilian_factories_damaged
-					divide = num_of_civilian_factories
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_civilian_factories_damaged }
+			divide_temp_variable = { _sk_m0 = num_of_civilian_factories }
+			set_temp_variable = { cic = _sk_m0 }
 		}
 		localization_key = DAMAGE_CIC_RATIO
 	}
@@ -1873,14 +1804,11 @@ defined_text = { # Country
 			#subtract_from_temp_variable = { t = resource_exported@coal }
 			#add_to_temp_variable = { t = resource_imported@coal }
 			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@coal
-					add = export_offset@coal
-					subtract = resource_exported@coal
-					add = resource_imported@coal
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@coal }
+			add_to_temp_variable = { _sk_m0 = export_offset@coal }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@coal }
+			add_to_temp_variable = { _sk_m0 = resource_imported@coal }
+			set_temp_variable = { t = _sk_m0 }
 			
 			#set_temp_variable = { coal_deficit = conversion_actual_use_@coal }
 			#add_to_temp_variable = { coal_deficit = conversion_actual_use_fuel@coal }
@@ -1898,26 +1826,19 @@ defined_text = { # Country
 			#
 			#subtract_from_temp_variable = { coal_deficit = used_and_avb }
 			
-			set_temp_variable = {
-				used_and_avb = {
-					value = resource_produced@coal
-					add = export_offset@coal
-					subtract = resource_exported@coal
-					add = resource_imported@coal
-					#subtract = conversion_use_@coal
-					subtract = train_use@coal
-					#add = conversion_use_@coal
-					add = conversion_use_@fuel
-				}
-			}
-			set_temp_variable = {
-				coal_deficit = {
-					value = conversion_actual_use_@coal
-					add = conversion_actual_use_fuel@coal
-					add = conversion_actual_use_aluminium@coal
-					subtract = used_and_avb
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@coal }
+			add_to_temp_variable = { _sk_m0 = export_offset@coal }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@coal }
+			add_to_temp_variable = { _sk_m0 = resource_imported@coal }
+			subtract_from_temp_variable = { _sk_m0 = resource_consumed@coal }
+			subtract_from_temp_variable = { _sk_m0 = train_use@coal }
+			set_temp_variable = { used_and_avb = _sk_m0 }
+			set_temp_variable = { _sk_m0 = conversion_actual_use_@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_actual_use_fuel@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_actual_use_aluminium@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_use_rubber@coal }
+			subtract_from_temp_variable = { _sk_m0 = used_and_avb }
+			set_temp_variable = { coal_deficit = _sk_m0 }
 			
 			set_temp_variable = { avb_coal = t }
 			if = {
@@ -1925,35 +1846,21 @@ defined_text = { # Country
 					check_variable = { coal_deficit > 0 }
 				}
 				
-				subtract_from_temp_variable = {
-					t = {
-						value = conversion_actual_use_@coal
-						add = conversion_actual_use_fuel@coal
-						add = conversion_actual_use_aluminium@coal
-					}
-				}
+				set_temp_variable = { _sk_m0 = conversion_actual_use_@coal }
+				add_to_temp_variable = { _sk_m0 = conversion_actual_use_fuel@coal }
+				add_to_temp_variable = { _sk_m0 = conversion_actual_use_aluminium@coal }
+				add_to_temp_variable = { _sk_m0 = conversion_use_rubber@coal }
+				subtract_from_temp_variable = { t = _sk_m0 }
 			}
 			else = {
-				subtract_from_temp_variable = {
-					t = {
-						value = conversion_use_@coal
-						add = conversion_use_fuel@coal
-						add = conversion_use_aluminium@coal
-					}
-				}
+				set_temp_variable = { _sk_m0 = conversion_use_@coal }
+				add_to_temp_variable = { _sk_m0 = conversion_use_fuel@coal }
+				add_to_temp_variable = { _sk_m0 = conversion_use_aluminium@coal }
+				add_to_temp_variable = { _sk_m0 = conversion_use_rubber@coal }
+				subtract_from_temp_variable = { t = _sk_m0 }
 			}
 			subtract_from_temp_variable = { t = train_use@coal }
-			#clamp_temp_variable = { var = t min = 0 }
-			
-			#set_temp_variable = { p = energy_input@coal }
-			#subtract_from_temp_variable = { p = energy_input_real@coal }
-			set_temp_variable = {
-				p = {
-					value = energy_input@coal
-					subtract = energy_input_real@coal
-				}
-			}
-			add_to_temp_variable = { t = p }
+			subtract_from_temp_variable = { t = resource_consumed@coal }
 		}
 		localization_key = t07996
 	}
@@ -1971,29 +1878,23 @@ defined_text = {
 			
 			set_temp_variable = { coal_deficit = conversion_actual_use_@coal }
 			add_to_temp_variable = { coal_deficit = conversion_actual_use_aluminium@coal }
+			add_to_temp_variable = { coal_deficit = conversion_use_rubber@coal }
 			
-			#set_temp_variable = { t = resource_produced@coal }
-			#add_to_temp_variable = { t = export_offset@coal }
-			#subtract_from_temp_variable = { t = resource_exported@coal }
-			#add_to_temp_variable = { t = resource_imported@coal }
-			#subtract_from_temp_variable = { t = conversion_use_@coal }
-			#subtract_from_temp_variable = { t = train_use@coal }
-			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@coal
-					add = export_offset@coal
-					subtract = resource_exported@coal
-					add = resource_imported@coal
-					subtract = conversion_use_@coal
-					subtract = conversion_use_aluminium@coal
-					subtract = train_use@coal
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@coal }
+			add_to_temp_variable = { _sk_m0 = export_offset@coal }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@coal }
+			add_to_temp_variable = { _sk_m0 = resource_imported@coal }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_@coal }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_aluminium@coal }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_rubber@coal }
+			subtract_from_temp_variable = { _sk_m0 = train_use@coal }
+			subtract_from_temp_variable = { _sk_m0 = resource_consumed@coal }
+			set_temp_variable = { t = _sk_m0 }
 			
 			set_temp_variable = { used_and_avb = t }
 			add_to_temp_variable = { used_and_avb = conversion_use_@coal }
 			add_to_temp_variable = { used_and_avb = conversion_use_aluminium@coal }
+			add_to_temp_variable = { used_and_avb = conversion_use_rubber@coal }
 			
 			#set_temp_variable = { used_and_avb = t }
 			#add_to_temp_variable = { used_and_avb = conversion_use_@coal }
@@ -2016,29 +1917,23 @@ defined_text = { # Country
 			#add_to_temp_variable = { t = train_use@coal }
 			#add_to_temp_variable = { t = conversion_use_fuel@coal }
 			
-			set_temp_variable = {
-				t = {
-					value = conversion_use_@coal
-					add = train_use@coal
-					add = conversion_use_fuel@coal
-					add = conversion_use_aluminium@coal
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_consumed@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_use_@coal }
+			add_to_temp_variable = { _sk_m0 = train_use@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_use_fuel@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_use_aluminium@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_use_rubber@coal }
+			set_temp_variable = { t = _sk_m0 }
 			set_temp_variable = { coal_need = t }
 			multiply_temp_variable = { t = -1 }
 			
-			#set_temp_variable = { coal_need_max = conversion_actual_use_@coal }
-			#add_to_temp_variable = { coal_need_max = conversion_actual_use_fuel@coal }
-			#add_to_temp_variable = { coal_need_max = train_use_target@coal }
-			
-			set_temp_variable = {
-				coal_need_max = {
-					value = conversion_actual_use_@coal
-					add = conversion_actual_use_fuel@coal
-					add = train_use_target@coal
-					add = conversion_actual_use_aluminium@coal
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_consumed@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_actual_use_@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_actual_use_fuel@coal }
+			add_to_temp_variable = { _sk_m0 = train_use_target@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_actual_use_aluminium@coal }
+			add_to_temp_variable = { _sk_m0 = conversion_use_rubber@coal }
+			set_temp_variable = { coal_need_max = _sk_m0 }
 			set_temp_variable = { coal_need_max_t = coal_need_max }
 			multiply_temp_variable = { coal_need_max = -1 }
 		}
@@ -2050,13 +1945,10 @@ defined_text = { # Country
 	name = GetCoalProduced
 	text = { 
 		trigger = {
-			set_temp_variable = {
-				tt = {
-					value = resource_produced@coal
-					add = export_offset@coal
-					clamp = { min = 0 max = 999999 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@coal }
+			add_to_temp_variable = { _sk_m0 = export_offset@coal }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { tt = _sk_m0 }
 		}
 		localization_key = tt09997
 	}
@@ -2504,14 +2396,11 @@ defined_text = { # Country
 			#multiply_temp_variable = { deficit = -1 }
 			#clamp_temp_variable = { var = deficit min = 0 }
 			
-			set_temp_variable = {
-				deficit = {
-					value = energy_produced
-					subtract = energy_cost
-					multiply = -1
-					clamp = { min = 0 max = 999999 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = energy_produced }
+			subtract_from_temp_variable = { _sk_m0 = energy_cost }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { deficit = _sk_m0 }
 			
 			set_temp_variable = { t = energy_produced }
 			if = {
@@ -2521,13 +2410,10 @@ defined_text = { # Country
 				divide_temp_variable = { t = energy_cost }
 			}
 			
-			set_temp_variable = {
-				deficit_factor = {
-					value = 1
-					subtract = t
-					clamp = { min = 0 max = 999999 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = 1 }
+			subtract_from_temp_variable = { _sk_m0 = t }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { deficit_factor = _sk_m0 }
 			#set_temp_variable = { deficit_factor = 1 }
 			#subtract_from_temp_variable = { deficit_factor = t }
 			#clamp_temp_variable = { var = deficit_factor min = 0 }
@@ -2540,13 +2426,10 @@ defined_text = {
 	name = GetEnergyDemand
 	text = { 
 		trigger = {
-			set_temp_variable = {
-				x = {
-					value = energy_cost
-					divide = max_energy_production?1
-					clamp = { min = 0 max = 2 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = energy_cost }
+			divide_temp_variable = { _sk_m0 = max_energy_production?1 }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 2 }
+			set_temp_variable = { x = _sk_m0 }
 			
 			#set_temp_variable = { x = energy_cost }
 			#divide_temp_variable = { x = max_energy_production?1 }
@@ -2592,12 +2475,9 @@ defined_text = { # Country
 		trigger = {
 			set_temp_variable = { production = energy_produced }
 			
-			set_temp_variable = {
-				production_factor = {
-					value = energy_produced
-					divide = max_energy_production
-				}
-			}
+			set_temp_variable = { _sk_m0 = energy_produced }
+			divide_temp_variable = { _sk_m0 = max_energy_production }
+			set_temp_variable = { production_factor = _sk_m0 }
 			#set_temp_variable = { production_factor = energy_produced }
 			#divide_temp_variable = { production_factor = max_energy_production }
 			
@@ -2623,12 +2503,9 @@ defined_text = {
 	name = GetEnergyRealFuelInput
 	text = { 
 		trigger = {  
-			set_temp_variable = {
-				fuel_input = {
-					value = energy_input@fuel
-					multiply = 24
-				}
-			}
+			set_temp_variable = { _sk_m0 = energy_input@fuel }
+			multiply_temp_variable = { _sk_m0 = 24 }
+			set_temp_variable = { fuel_input = _sk_m0 }
 			OR = {
 				fuel_ratio > 0.05
 				check_variable = { energy_ratio_fuel = 0 }
@@ -2648,14 +2525,11 @@ defined_text = { # Country
 	name = GetEnergySurplus
 	text = { 
 		trigger = {
-			set_temp_variable = {
-				surplus = {
-					value = energy_produced
-					subtract = max_energy_production
-					multiply = -1
-					clamp = { min = 0 max = 999999 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = energy_produced }
+			subtract_from_temp_variable = { _sk_m0 = max_energy_production }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { surplus = _sk_m0 }
 			
 			#set_temp_variable = { surplus = energy_produced }
 			#subtract_from_temp_variable = { surplus = max_energy_production }
@@ -2668,15 +2542,11 @@ defined_text = { # Country
 			#set_temp_variable = { surplus_factor = 1 }
 			#subtract_from_temp_variable = { surplus_factor = t }
 			
-			set_temp_variable = {
-				surplus_factor = {
-					value = 1
-					subtract = {
-						value = energy_produced
-						divide = max_energy_production
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = 1 }
+			set_temp_variable = { _sk_m1 = energy_produced }
+			divide_temp_variable = { _sk_m1 = max_energy_production }
+			subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { surplus_factor = _sk_m0 }
 		}
 		localization_key = surplus0surplusfactor06691
 	}
@@ -2687,12 +2557,9 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = resource_consumed@engine_production
-					multiply = -1
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_consumed@engine_production }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			set_temp_variable = { t = _sk_m0 }
 			check_variable = { resource@engine_production < 0 }
 			add_to_temp_variable = { t = resource@engine_production }
 		}
@@ -3810,28 +3677,19 @@ defined_text = { # Country
 			#add_to_temp_variable = { factor = 1 }
 			#multiply_temp_variable = { food_need_pop_occ = factor }
 
-			set_temp_variable = {
-				food_need_pop_occ = {
-					value = food_need_population_occupied
-					multiply = {
-						value = modifier@food_need_occupied
-						add = 1
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = food_need_population_occupied }
+			set_temp_variable = { _sk_m1 = modifier@food_need_occupied }
+			add_to_temp_variable = { _sk_m1 = 1 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { food_need_pop_occ = _sk_m0 }
 			
-			set_temp_variable = {
-				food_need_pop = {
-					value = food_need_population
-					multiply = {
-						value = modifier@base_food_need_civilian
-						multiply = {
-							value = modifier@food_need_civilian
-							add = 1
-						}
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = food_need_population }
+			set_temp_variable = { _sk_m1 = modifier@base_food_need_civilian }
+			set_temp_variable = { _sk_m2 = modifier@food_need_civilian }
+			add_to_temp_variable = { _sk_m2 = 1 }
+			multiply_temp_variable = { _sk_m1 = _sk_m2 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { food_need_pop = _sk_m0 }
 			
 			set_temp_variable = { food_need_total = food_need_pop }
 			add_to_temp_variable = { food_need_total = food_need_pop_occ }
@@ -3850,14 +3708,11 @@ defined_text = { # Country
 			#subtract_from_temp_variable = { t = resource_exported@food }
 			#add_to_temp_variable = { t = resource_imported@food }
 			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@food
-					add = export_offset@food
-					subtract = resource_exported@food
-					add = resource_imported@food
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@food }
+			add_to_temp_variable = { _sk_m0 = export_offset@food }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@food }
+			add_to_temp_variable = { _sk_m0 = resource_imported@food }
+			set_temp_variable = { t = _sk_m0 }
 			
 			set_temp_variable = { food_avb = t }
 		}
@@ -3912,49 +3767,7 @@ defined_text = {
 	}
 }
 
-defined_text = { # Country
-	name = GetFoodNeed
-	text = { 
-		trigger = {
-			#set_temp_variable = { t = food_needed }
-			##add_to_temp_variable = { t = food_decay_flat }
-			#
-			#set_temp_variable = { food_rations = constant:food.gain.base }
-			#set_temp_variable = { factor = modifier@food_gain_factor }
-			#add_to_temp_variable = { factor = 1 }
-			#multiply_temp_variable = { food_rations = factor }
-			#multiply_temp_variable = { food_rations = 0.001 }
-			#
-			#divide_temp_variable = { t = food_rations }
-			##round_temp_variable = t
-			#multiply_temp_variable = { t = -1 }
-			
-			set_temp_variable = {
-				t = {
-					value = food_needed
-					divide = {
-						value = constant:food.gain.base
-						multiply = {
-							value = modifier@food_gain_factor
-							add = 1
-						}
-						multiply = 0.001
-					}
-					multiply = -1
-				}
-			}
-			
-			set_temp_variable = {
-				food_need_now = {
-					value = t
-					multiply = -1
-				}
-			}
-			
-		}
-		localization_key = tR02254
-	}
-}
+# Removed unused BICE GetFoodNeed (referenced dropped food constants)
 
 defined_text = { # Country
 	name = GetFoodProduced
@@ -3989,12 +3802,9 @@ defined_text = {
 			#set_temp_variable = { fuel_coal_input = constant:recipe.fuel.coal } 
 			#add_to_temp_variable = { fuel_coal_input = modifier@conversion_fuel_coal_input }
 			
-			set_temp_variable = {
-				fuel_coal_deficit = {
-					value = conversion_actual_use_fuel@coal
-					subtract = conversion_use_fuel@coal
-				}
-			}
+			set_temp_variable = { _sk_m0 = conversion_actual_use_fuel@coal }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_fuel@coal }
+			set_temp_variable = { fuel_coal_deficit = _sk_m0 }
 			#set_temp_variable = { fuel_coal_deficit = conversion_actual_use_fuel@coal }
 			#subtract_from_temp_variable = { fuel_coal_deficit = conversion_use_fuel@coal }
 			
@@ -4224,45 +4034,7 @@ defined_text = {
     }
 }
 
-defined_text = {
-	name = GetHydroPlantDamaged
-	text = { 
-		trigger = {
-			check_variable = { num_hydro_power_damaged > 0 }
-			
-			#set_temp_variable = { damaged = num_hydro_power_damaged }
-			#set_temp_variable = { resilience = 1 }
-			#subtract_from_temp_variable = { resilience = modifier@power_plant_resilience }
-			#clamp_temp_variable = { var = resilience min = 0.5 }
-			#multiply_temp_variable = { damaged = resilience }
-			#
-			#multiply_temp_variable = { damaged = constant:energy.gain.hydro }
-			#
-			#set_temp_variable = { factor = modifier@energy_hydro_factor }
-			#add_to_temp_variable = { factor = 1 }
-			#multiply_temp_variable = { damaged = factor }
-			
-			set_temp_variable = {
-				damaged = {
-					value = num_hydro_power_damaged
-					multiply = {
-						value = 1
-						subtract = modifier@power_plant_resilience
-						clamp = { min = 0.5 max = 999999 }
-					}
-					multiply = {
-						value = constant:energy.gain.hydro
-						multiply = {
-							value = modifier@energy_hydro_factor
-							add = 1
-						}
-					}
-				}
-			}
-		}
-		localization_key = "ENERGY_HYDRO_PLANT_DAMAGED"
-	}
-}
+# Removed unused BICE GetHydroPlantDamaged (referenced dropped energy constants)
 
 defined_text = {
 	name = GetIgnoreValue
@@ -4325,14 +4097,11 @@ defined_text = { # Country
 			#subtract_from_temp_variable = { t = resource_exported@iron }
 			#add_to_temp_variable = { t = resource_imported@iron }
 			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@iron
-					add = export_offset@iron
-					subtract = resource_exported@iron
-					add = resource_imported@iron
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@iron }
+			add_to_temp_variable = { _sk_m0 = export_offset@iron }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@iron }
+			add_to_temp_variable = { _sk_m0 = resource_imported@iron }
+			set_temp_variable = { t = _sk_m0 }
 			
 			set_temp_variable = { iron_deficit = conversion_actual_use_@iron }
 			
@@ -4345,16 +4114,11 @@ defined_text = { # Country
 			#set_temp_variable = { used_and_avb = x }
 			#add_to_temp_variable = { used_and_avb = conversion_use_@iron }
 			
-			set_temp_variable = {
-				used_and_avb = {
-					value = resource_produced@iron
-					add = export_offset@iron
-					subtract = resource_exported@iron
-					add = resource_imported@iron
-					#subtract = conversion_use_@iron
-					#add = conversion_use_@iron
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@iron }
+			add_to_temp_variable = { _sk_m0 = export_offset@iron }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@iron }
+			add_to_temp_variable = { _sk_m0 = resource_imported@iron }
+			set_temp_variable = { used_and_avb = _sk_m0 }
 			
 			subtract_from_temp_variable = { iron_deficit = used_and_avb }
 			
@@ -4405,15 +4169,12 @@ defined_text = {
 			#add_to_temp_variable = { t = resource_imported@iron }
 			#subtract_from_temp_variable = { t = conversion_use_@iron }
 			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@iron
-					add = export_offset@iron
-					subtract = resource_exported@iron
-					add = resource_imported@iron
-					subtract = conversion_use_@iron
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@iron }
+			add_to_temp_variable = { _sk_m0 = export_offset@iron }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@iron }
+			add_to_temp_variable = { _sk_m0 = resource_imported@iron }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_@iron }
+			set_temp_variable = { t = _sk_m0 }
 			
 			set_temp_variable = { used_and_avb = t }
 			add_to_temp_variable = { used_and_avb = conversion_use_@iron }
@@ -4564,14 +4325,11 @@ defined_text = { # Country
 	name = GetMaxShipyardNumber
 	text = {
 		trigger = {
-			set_temp_variable = {
-				max_level = {
-					value = 5
-					add = Root.modifier@max_shipyard
-					round = yes
-					clamp = { min = 0 max = 20 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = 5 }
+			add_to_temp_variable = { _sk_m0 = Root.modifier@max_shipyard }
+			round_temp_variable = _sk_m0
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 20 }
+			set_temp_variable = { max_level = _sk_m0 }
 		}
 		localization_key = maxlevel9991
 	}
@@ -4581,14 +4339,11 @@ defined_text = { # Country
 	name = GetMaxSubyardNumber
 	text = {
 		trigger = {
-			set_temp_variable = {
-				max_level = {
-					value = 5
-					add = Root.modifier@max_subyard
-					round = yes
-					clamp = { min = 0 max = 20 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = 5 }
+			add_to_temp_variable = { _sk_m0 = Root.modifier@max_subyard }
+			round_temp_variable = _sk_m0
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 20 }
+			set_temp_variable = { max_level = _sk_m0 }
 		}
 		localization_key = maxlevel9991
 	}
@@ -4599,12 +4354,9 @@ defined_text = {
 	text = {
 		trigger = {   
 			check_variable = { num_military_factories_damaged > 0 }
-			set_temp_variable = {
-				mic = {
-					value = num_military_factories_damaged
-					divide = num_of_military_factories
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_military_factories_damaged }
+			divide_temp_variable = { _sk_m0 = num_of_military_factories }
+			set_temp_variable = { mic = _sk_m0 }
 		}
 		localization_key = DAMAGE_MIC_RATIO
 	}
@@ -4654,12 +4406,9 @@ defined_text = {
 	text = {
 		trigger = {
 			check_variable = { num_naval_factories_damaged > 0 }
-			set_temp_variable = {
-				nics = {
-					value = num_naval_factories_damaged
-					divide = num_of_naval_factories
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_naval_factories_damaged }
+			divide_temp_variable = { _sk_m0 = num_of_naval_factories }
+			set_temp_variable = { nics = _sk_m0 }
 		}
 		localization_key = DAMAGE_NIC_RATIO
 	}
@@ -4672,12 +4421,9 @@ defined_text = {
 	name = GetNavyAssetChance
 	text = {
 		trigger = {
-			set_temp_variable = {
-				asset_chance = {
-					value = 1
-					subtract = modifier@operation_navy_keep_asset_chance
-				}
-			}
+			set_temp_variable = { _sk_m0 = 1 }
+			subtract_from_temp_variable = { _sk_m0 = modifier@operation_navy_keep_asset_chance }
+			set_temp_variable = { asset_chance = _sk_m0 }
 			check_variable = { asset_chance = 1 }
 		}
 		localization_key = keep_asset_chance_bad
@@ -4934,23 +4680,16 @@ defined_text = {
 	
 	text = {
 		trigger = {
-			set_temp_variable = {
-				min_eq = {
-					value = num_equipment@garrison_equipment
-					subtract = {
-						value = garrison_manpower_need
-						divide = 750
-						multiply = 80
-						multiply = garrison_share_buffer?0.25
-					}
-				}
-			}
-			set_temp_variable = {
-				reserve = {
-					value = num_equipment@garrison_equipment
-					subtract = min_eq
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_equipment@garrison_equipment }
+			set_temp_variable = { _sk_m1 = garrison_manpower_need }
+			divide_temp_variable = { _sk_m1 = 750 }
+			multiply_temp_variable = { _sk_m1 = 80 }
+			multiply_temp_variable = { _sk_m1 = garrison_share_buffer?0.25 }
+			subtract_from_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { min_eq = _sk_m0 }
+			set_temp_variable = { _sk_m0 = num_equipment@garrison_equipment }
+			subtract_from_temp_variable = { _sk_m0 = min_eq }
+			set_temp_variable = { reserve = _sk_m0 }
 			clamp_temp_variable = { var = min_eq min = 0 }
 		}
 		localization_key = SUBJECT_GARRISON_OVERLORD_EQUIPMENT
@@ -5131,12 +4870,9 @@ defined_text = { # Total
 	text = { 
 		trigger = {
 			check_variable = { max_manpower_k > 1000 }
-			set_temp_variable = {
-				temp = {
-					value = max_manpower_k
-					divide = 1000
-				}
-			}
+			set_temp_variable = { _sk_m0 = max_manpower_k }
+			divide_temp_variable = { _sk_m0 = 1000 }
+			set_temp_variable = { temp = _sk_m0 }
 		}
 		localization_key = temp2M695
 	}
@@ -5153,12 +4889,9 @@ defined_text = { # Core
 	text = { 
 		trigger = {
 			check_variable = { core_population_k > 1000 }
-			set_temp_variable = {
-				temp = {
-					value = core_population_k
-					divide = 1000
-				}
-			}
+			set_temp_variable = { _sk_m0 = core_population_k }
+			divide_temp_variable = { _sk_m0 = 1000 }
+			set_temp_variable = { temp = _sk_m0 }
 		}
 		localization_key = temp2M695
 	}
@@ -5178,68 +4911,7 @@ defined_text = {
     }
 }
 
-defined_text = { # Country
-	name = GetPowerPlantCapacity
-	text = { 
-		trigger = {
-			#set_temp_variable = { t = constant:energy.gain.plant }
-			#set_temp_variable = { factor = modifier@energy_production_factor }
-			#add_to_temp_variable = { factor = 1 }
-			#multiply_temp_variable = { t = factor }
-			
-			set_temp_variable = {
-				t = {
-					value = constant:energy.gain.plant
-					multiply = {
-						value = modifier@energy_production_factor
-						add = 1
-					}
-				}
-			}
-		}
-		localization_key = t0Y7400
-	}
-}
-
-defined_text = {
-	name = GetPowerPlantDamaged
-	text = { 
-		trigger = {
-			check_variable = { num_power_plant_damaged > 0 }
-			
-			#set_temp_variable = { damaged = num_power_plant_damaged }
-			#set_temp_variable = { resilience = 1 }
-			#subtract_from_temp_variable = { resilience = modifier@power_plant_resilience }
-			#clamp_temp_variable = { var = resilience min = 0.5 }
-			#multiply_temp_variable = { damaged = resilience }
-			#
-			#multiply_temp_variable = { damaged = constant:energy.gain.plant }
-			#
-			#set_temp_variable = { factor = modifier@energy_production_factor }
-			#add_to_temp_variable = { factor = 1 }
-			#multiply_temp_variable = { damaged = factor }
-			
-			set_temp_variable = {
-				damaged = {
-					value = num_power_plant_damaged
-					multiply = {
-						value = 1
-						subtract = modifier@power_plant_resilience
-						clamp = { min = 0.5 max = 999999 }
-					}
-					multiply = {
-						value = constant:energy.gain.plant
-						multiply = {
-							value = modifier@energy_production_factor
-							add = 1
-						}
-					}
-				}
-			}
-		}
-		localization_key = "ENERGY_POWER_PLANT_DAMAGED"
-	}
-}
+# Removed unused BICE GetPowerPlantCapacity / GetPowerPlantDamaged (referenced dropped energy constants)
 
 defined_text = {
 	name = GetProductionEfficiencyCap
@@ -5333,49 +5005,7 @@ defined_text = {
 	}
 }
 
-defined_text = {
-	name = GetRecipeEnergyAluminium
-	text = {
-		trigger = {              
-			set_temp_variable = { input = constant:recipe.aluminium.energy }
-			add_to_temp_variable = { input = modifier@aluminium_energy_cost }
-		}
-		localization_key = "ALUMINIUM_ENERGY_BASE"
-	}
-}
-
-defined_text = {
-	name = GetRecipeEnergyFuel
-	text = {
-		trigger = {                 
-			set_temp_variable = { input = constant:recipe.fuel.energy }
-			add_to_temp_variable = { input = modifier@fuel_energy_cost }
-		}
-		localization_key = "FUEL_ENERGY_BASE"
-	}
-}
-
-defined_text = {
-	name = GetRecipeEnergyRubber
-	text = {
-		trigger = {                    
-			set_temp_variable = { input = constant:recipe.rubber.energy }
-			add_to_temp_variable = { input = modifier@rubber_energy_cost }
-		}
-		localization_key = "RUBBER_ENERGY_BASE"
-	}
-}
-
-defined_text = {
-	name = GetRecipeEnergySteel
-	text = {
-		trigger = {             
-			set_temp_variable = { input = constant:recipe.steel.energy }
-			add_to_temp_variable = { input = modifier@steel_energy_cost }
-		}
-		localization_key = "STEEL_ENERGY_BASE"
-	}
-}
+# Removed unused BICE GetRecipeEnergy* (referenced dropped recipe.*.energy constants)
 
 defined_text = {
 	name = GetRecipeFuel
@@ -5409,15 +5039,11 @@ defined_text = {
 			#add_to_temp_variable = { factor = 1 }
 			#multiply_temp_variable = { output = factor } 
 			
-			set_temp_variable = {
-				output = {
-					value = constant:recipe.fuel.output
-					multiply = {
-						value = modifier@fuel_gain_factor_from_states
-						add = 1
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = constant:recipe.fuel.output }
+			set_temp_variable = { _sk_m1 = modifier@fuel_gain_factor_from_states }
+			add_to_temp_variable = { _sk_m1 = 1 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { output = _sk_m0 }
 		}
 		localization_key = "FUEL_OUTPUT_BASE"
 	}
@@ -5766,37 +5392,25 @@ defined_text = {
     text = {
         trigger = {	
 			set_temp_variable = { tech = current_research@ROOT }
-			set_temp_variable = {
-				research_remaining_cost = {
-					value = global.tech_cost@var:tech
-					subtract = current_research_progress@ROOT
-					clamp = { min = 0 max = 999999 }
-				}
-			}
-			set_temp_variable = {
-				research_aot_year_factor = {
-					value = 365
-					divide = ROOT.ahead_of_time_penalty
-				}
-			}
-			set_temp_variable = {
-				research_effective_speed = {
-					value = current_research_speed@ROOT
-					add = current_research_speed_factor@ROOT
-					clamp = { min = 0 max = 99999 }
-				}
-			}
-			set_temp_variable = {
-				research_aot_multiplier = {
-					value = global.tech_date@var:tech
-					subtract = global.year
-					subtract = global.year_ratio
-					subtract = current_research_aot@ROOT
-					clamp = { min = 0 max = 100 }
-					multiply = ROOT.ahead_of_time_penalty
-					add = 1
-				}
-			}
+			set_temp_variable = { _sk_m0 = global.tech_cost@var:tech }
+			subtract_from_temp_variable = { _sk_m0 = current_research_progress@ROOT }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { research_remaining_cost = _sk_m0 }
+			set_temp_variable = { _sk_m0 = 365 }
+			divide_temp_variable = { _sk_m0 = ROOT.ahead_of_time_penalty }
+			set_temp_variable = { research_aot_year_factor = _sk_m0 }
+			set_temp_variable = { _sk_m0 = current_research_speed@ROOT }
+			add_to_temp_variable = { _sk_m0 = current_research_speed_factor@ROOT }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 99999 }
+			set_temp_variable = { research_effective_speed = _sk_m0 }
+			set_temp_variable = { _sk_m0 = global.tech_date@var:tech }
+			subtract_from_temp_variable = { _sk_m0 = global.year }
+			subtract_from_temp_variable = { _sk_m0 = global.year_ratio }
+			subtract_from_temp_variable = { _sk_m0 = current_research_aot@ROOT }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 100 }
+			multiply_temp_variable = { _sk_m0 = ROOT.ahead_of_time_penalty }
+			add_to_temp_variable = { _sk_m0 = 1 }
+			set_temp_variable = { research_aot_multiplier = _sk_m0 }
 			set_temp_variable = {
 				research_aot_threshold = {
 					value = research_aot_multiplier
@@ -5845,35 +5459,23 @@ defined_text = {
     text = {
         trigger = {
             check_variable = { global.tech_unlocks@var:v^num > 0 }
-			set_temp_variable = {
-				ox = {
-					value = global.tech_x@var:v
-					subtract = 171
-				}
-			}
-			set_temp_variable = {
-				oy = {
-					value = global.tech_y@var:v
-					subtract = 78
-				}
-			}
+			set_temp_variable = { _sk_m0 = global.tech_x@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 171 }
+			set_temp_variable = { ox = _sk_m0 }
+			set_temp_variable = { _sk_m0 = global.tech_y@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 78 }
+			set_temp_variable = { oy = _sk_m0 }
         }
         localization_key = GFX_technology_available_item_bg_overlay
     }
     text = {
 		trigger = {
-			set_temp_variable = {
-				ox = {
-					value = global.tech_x@var:v
-					subtract = 40
-				}
-			}
-			set_temp_variable = {
-				oy = {
-					value = global.tech_y@var:v
-					subtract = 67
-				}
-			}
+			set_temp_variable = { _sk_m0 = global.tech_x@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 40 }
+			set_temp_variable = { ox = _sk_m0 }
+			set_temp_variable = { _sk_m0 = global.tech_y@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 67 }
+			set_temp_variable = { oy = _sk_m0 }
 		}
         localization_key = GFX_technology_small_available_item_bg
     }
@@ -5884,35 +5486,23 @@ defined_text = {
 	text = {
 		trigger = {
             check_variable = { global.tech_unlocks@var:v^num > 0 }
-			set_temp_variable = {
-				ox = {
-					value = global.tech_x@var:v
-					subtract = 300
-				}
-			}
-			set_temp_variable = {
-				oy = {
-					value = global.tech_y@var:v
-					subtract = 78
-				}
-			}
+			set_temp_variable = { _sk_m0 = global.tech_x@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 300 }
+			set_temp_variable = { ox = _sk_m0 }
+			set_temp_variable = { _sk_m0 = global.tech_y@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 78 }
+			set_temp_variable = { oy = _sk_m0 }
 		}
 		localization_key = GFX_technology_naval_available_item_bg_overlay
 	}
     text = {
 		trigger = {
-			set_temp_variable = {
-				ox = {
-					value = global.tech_x@var:v
-					subtract = 40
-				}
-			}
-			set_temp_variable = {
-				oy = {
-					value = global.tech_y@var:v
-					subtract = 67
-				}
-			}
+			set_temp_variable = { _sk_m0 = global.tech_x@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 40 }
+			set_temp_variable = { ox = _sk_m0 }
+			set_temp_variable = { _sk_m0 = global.tech_y@var:v }
+			subtract_from_temp_variable = { _sk_m0 = 67 }
+			set_temp_variable = { oy = _sk_m0 }
 		}
         localization_key = GFX_technology_small_available_item_bg
     }
@@ -6029,14 +5619,11 @@ defined_text = {
 				
 				not_equals = 0
 			}
-			set_temp_variable = {
-				t = {
-					value = current_research_speed@ROOT
-					add = current_research_speed_factor@ROOT
-					subtract = ROOT.modifier@research_speed_factor
-					subtract = 1
-				}
-			}
+			set_temp_variable = { _sk_m0 = current_research_speed@ROOT }
+			add_to_temp_variable = { _sk_m0 = current_research_speed_factor@ROOT }
+			subtract_from_temp_variable = { _sk_m0 = ROOT.modifier@research_speed_factor }
+			subtract_from_temp_variable = { _sk_m0 = 1 }
+			set_temp_variable = { t = _sk_m0 }
 		}
         localization_key = TECH_SLOT_SPECIFIC_RESEARCH_SPEED
     }
@@ -6139,19 +5726,13 @@ defined_text = {
 	name = GetSOVTractorPlantConversion
 	text = {
 		trigger = {   
-			set_temp_variable = {
-				mic = {
-					value = tractor_plants
-					multiply = 3
-				}
-			}
-			set_temp_variable = {
-				mit = {
-					value = tractor_plants
-					divide = 2
-					round = yes
-				}
-			}
+			set_temp_variable = { _sk_m0 = tractor_plants }
+			multiply_temp_variable = { _sk_m0 = 3 }
+			set_temp_variable = { mic = _sk_m0 }
+			set_temp_variable = { _sk_m0 = tractor_plants }
+			divide_temp_variable = { _sk_m0 = 2 }
+			round_temp_variable = _sk_m0
+			set_temp_variable = { mit = _sk_m0 }
 		}
 		localization_key = SOV_tank_tractors_tt
 	}
@@ -6200,12 +5781,9 @@ defined_text = { # Country
 	name = GetShipyardBonus
 	text = { 
 		trigger = {
-			set_temp_variable = {
-				bonus = {
-					value = num_shipyard
-					multiply = 0.02
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_shipyard }
+			multiply_temp_variable = { _sk_m0 = 0.02 }
+			set_temp_variable = { bonus = _sk_m0 }
 		}
 		localization_key = bonusG24850
 	}
@@ -6215,19 +5793,13 @@ defined_text = {
 	name = GetSpecialForcesLimitRatio
 	text = {
 		trigger = {
-			set_temp_variable = {
-				ratio = {
-					value = num_specialised
-					divide = special_forces_cap
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_specialised }
+			divide_temp_variable = { _sk_m0 = special_forces_cap }
+			set_temp_variable = { ratio = _sk_m0 }
 			
-			set_temp_variable = {
-				sof_frame = {
-					value = ratio
-					multiply = 100
-				}
-			}
+			set_temp_variable = { _sk_m0 = ratio }
+			multiply_temp_variable = { _sk_m0 = 100 }
+			set_temp_variable = { sof_frame = _sk_m0 }
 			check_variable = { ratio > 1 }
 			set_temp_variable = { sof_icon = 1 }
 		}
@@ -6432,31 +6004,24 @@ defined_text = { #make sure to update this only daily...
 		trigger = {
 			is_controlled_by_ROOT_or_ally = yes 
 			
-			set_temp_variable = { 
-				state_fuel_use = {
-					value = state_population_k
-					multiply = @CIV_FUEL_USE_PER_K_POP
-					multiply = {
-						value = building_level@industrial_complex
-						multiply = 0.4
-						multiply = {
-							value = modifier@local_factories
-							add = 1
-						}
-						divide = {
-							value = state_population_k
-							divide = @CIV_FUEL_POP_SCALE_DIV
-						}
-					}
-					divide = @CIV_FUEL_USE_SCALE_DIV
-					multiply = {
-						value = modifier@local_fuel_use
-						add = 1
-					}
-					clamp = { min = 0 max = 999999 }
-					multiply = 24
-				}
-			}
+			set_temp_variable = { _sk_m0 = state_population_k }
+			multiply_temp_variable = { _sk_m0 = @CIV_FUEL_USE_PER_K_POP }
+			set_temp_variable = { _sk_m1 = building_level@industrial_complex }
+			multiply_temp_variable = { _sk_m1 = 0.4 }
+			set_temp_variable = { _sk_m2 = modifier@local_factories }
+			add_to_temp_variable = { _sk_m2 = 1 }
+			multiply_temp_variable = { _sk_m1 = _sk_m2 }
+			set_temp_variable = { _sk_m2 = state_population_k }
+			divide_temp_variable = { _sk_m2 = @CIV_FUEL_POP_SCALE_DIV }
+			divide_temp_variable = { _sk_m1 = _sk_m2 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			divide_temp_variable = { _sk_m0 = @CIV_FUEL_USE_SCALE_DIV }
+			set_temp_variable = { _sk_m1 = modifier@local_fuel_use }
+			add_to_temp_variable = { _sk_m1 = 1 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			multiply_temp_variable = { _sk_m0 = 24 }
+			set_temp_variable = { state_fuel_use = _sk_m0 }
 			check_variable = { state_fuel_use > 0.01 }
 	
 		}
@@ -6484,16 +6049,12 @@ defined_text = {
 	name = GetStorageBuildingMax
 	text = {
 		trigger = {
-			set_temp_variable = {
-				t = {
-					value = num_storage@var:v
-					multiply = {
-						value = ROOT.modifier@max_resource_storage_factor
-						add = 1
-						multiply = global.storage_capacity_mult@var:v
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_storage@var:v }
+			set_temp_variable = { _sk_m1 = ROOT.modifier@max_resource_storage_factor }
+			add_to_temp_variable = { _sk_m1 = 1 }
+			multiply_temp_variable = { _sk_m1 = global.storage_capacity_mult@var:v }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { t = _sk_m0 }
 		} 
 		localization_key = t0Y5987
 	}
@@ -6503,12 +6064,9 @@ defined_text = {
 	name = GetStorageCivilian
 	text = {
 		trigger = {
-			set_temp_variable = {
-				t = {
-					value = num_owned_civilian_factories
-					multiply = constant:resource_storage.storage_per_civ
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_owned_civilian_factories }
+			multiply_temp_variable = { _sk_m0 = constant:resource_storage.storage_per_civ }
+			set_temp_variable = { t = _sk_m0 }
 		} 
 		localization_key = t0Y5987
 	}
@@ -6525,13 +6083,10 @@ defined_text = {
 				#set_temp_variable = { x = resource@var:v }
 				#clamp_temp_variable = { var = x min = 0 }
 					
-				set_temp_variable = {
-					x = {
-						value = resource@var:v
-						clamp = { min = 0 max = 999999 }
-						subtract = storage_output@var:v
-					}
-				}
+				set_temp_variable = { _sk_m0 = resource@var:v }
+				clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+				subtract_from_temp_variable = { _sk_m0 = storage_output@var:v }
+				set_temp_variable = { x = _sk_m0 }
 			}
 			else = {
 				#set_temp_variable = { x = resource_produced@var:v }	
@@ -6546,21 +6101,17 @@ defined_text = {
 				#clamp_temp_variable = { var = x min = 0 }
 				
 				
-				set_temp_variable = {
-					x = {
-						value = resource_produced@var:v
-						add = export_offset@var:v
-						multiply = {
-							value = 1
-							subtract = modifier@min_export
-						}
-						round = yes
-						add = resource_imported@var:v
-						subtract = conversion_use_@var:v
-						clamp = { min = 0 max = 999999 }
-						subtract = storage_output@var:v
-					}
-				}
+				set_temp_variable = { _sk_m0 = resource_produced@var:v }
+				add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+				set_temp_variable = { _sk_m1 = 1 }
+				subtract_from_temp_variable = { _sk_m1 = modifier@min_export }
+				multiply_temp_variable = { _sk_m0 = _sk_m1 }
+				round_temp_variable = _sk_m0
+				add_to_temp_variable = { _sk_m0 = resource_imported@var:v }
+				subtract_from_temp_variable = { _sk_m0 = conversion_use_@var:v }
+				clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+				subtract_from_temp_variable = { _sk_m0 = storage_output@var:v }
+				set_temp_variable = { x = _sk_m0 }
 			}
 		
 			#subtract_from_temp_variable = { x = storage_output@var:v }
@@ -6572,13 +6123,10 @@ defined_text = {
 			#
 			#divide_temp_variable = { m = x }
 			
-			set_temp_variable = {
-				m = {
-					value = max_storage@var:v
-					subtract = storage@var:v
-					divide = x
-				}
-			}
+			set_temp_variable = { _sk_m0 = max_storage@var:v }
+			subtract_from_temp_variable = { _sk_m0 = storage@var:v }
+			divide_temp_variable = { _sk_m0 = x }
+			set_temp_variable = { m = _sk_m0 }
 					
 			check_variable = { m > 0 }
 		}
@@ -6591,13 +6139,10 @@ defined_text = {
 			#divide_temp_variable = { m = x }
 			#multiply_temp_variable = { m = -1 }
 			
-			set_temp_variable = {
-				m = {
-					value = storage@var:v
-					divide = x
-					multiply = -1
-				}
-			}
+			set_temp_variable = { _sk_m0 = storage@var:v }
+			divide_temp_variable = { _sk_m0 = x }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			set_temp_variable = { m = _sk_m0 }
 			check_variable = { m > 0 }
 		}
 		localization_key = "STORAGE_ESTIMATE_EMPTY_TEXT" #DEPLETING
@@ -6608,14 +6153,11 @@ defined_text = {
 	name = GetStorageFromResource
 	text = {
 		trigger = {
-			set_temp_variable = {
-				r = {
-					value = resource_produced@var:v
-					add = export_offset@var:v
-					multiply = 3
-					round = yes
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@var:v }
+			add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+			multiply_temp_variable = { _sk_m0 = 3 }
+			round_temp_variable = _sk_m0
+			set_temp_variable = { r = _sk_m0 }
 		}
 		localization_key = "[?r]"
 	}
@@ -6685,13 +6227,10 @@ defined_text = {
 	text = {
 		trigger = {
 			check_variable = { v = token:chromium }
-			set_temp_variable = {
-				x = {
-					value = resource@var:v
-					subtract = alloy_input_actual
-					clamp = { min = 0 max = 999999 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource@var:v }
+			subtract_from_temp_variable = { _sk_m0 = alloy_input_actual }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { x = _sk_m0 }
 			check_variable = { x > 0 }
  		} 
 		localization_key = xG03021
@@ -6700,18 +6239,15 @@ defined_text = {
 		trigger = { 
 			check_variable = { i > 4 }
 			
-			set_temp_variable = {
-				t = {
-					value = resource_produced@var:v
-					add = export_offset@var:v
-					subtract = resource_exported@var:v
-					add = resource_imported@var:v
-					subtract = conversion_use_@var:v
-					subtract = conversion_use_fuel@var:v
-					subtract = train_use@var:v
-					clamp = { min = 0 max = 999999 }
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_produced@var:v }
+			add_to_temp_variable = { _sk_m0 = export_offset@var:v }
+			subtract_from_temp_variable = { _sk_m0 = resource_exported@var:v }
+			add_to_temp_variable = { _sk_m0 = resource_imported@var:v }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_@var:v }
+			subtract_from_temp_variable = { _sk_m0 = conversion_use_fuel@var:v }
+			subtract_from_temp_variable = { _sk_m0 = train_use@var:v }
+			clamp_temp_variable = { var = _sk_m0 min = 0 max = 999999 }
+			set_temp_variable = { t = _sk_m0 }
  		} 
 		localization_key = tG0530
 	}
@@ -6743,12 +6279,9 @@ defined_text = { # Country
 	name = GetSubyardBonus
 	text = { 
 		trigger = {
-			set_temp_variable = {
-				bonus = {
-					value = num_subyard
-					multiply = 0.015
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_subyard }
+			multiply_temp_variable = { _sk_m0 = 0.015 }
+			set_temp_variable = { bonus = _sk_m0 }
 		}
 		localization_key = bonusG1995
 	}
@@ -6798,12 +6331,9 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = resource_consumed@tank_production
-					multiply = -1
-				}
-			}
+			set_temp_variable = { _sk_m0 = resource_consumed@tank_production }
+			multiply_temp_variable = { _sk_m0 = -1 }
+			set_temp_variable = { t = _sk_m0 }
 			check_variable = { resource@tank_production < 0 }
 			add_to_temp_variable = { t = resource@tank_production }
 		}
@@ -6818,15 +6348,11 @@ defined_text = {
 	name = GetTargetConscription
 	text = {
 		trigger = {
-			set_temp_variable = {
-				target_cons = {
-					value = modifier@conscription
-					multiply = {
-						value = modifier@conscription_factor
-						add = 1
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = modifier@conscription }
+			set_temp_variable = { _sk_m1 = modifier@conscription_factor }
+			add_to_temp_variable = { _sk_m1 = 1 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { target_cons = _sk_m0 }
 			check_variable = { previous_conscription_target < target_cons }
 		}
 		localization_key = TOPBAR_INCREASE
@@ -6843,21 +6369,15 @@ defined_text = {
 	name = GetTextForRatio
 	text = { 
 		trigger = {
-			set_temp_variable = {
-				d = {
-					value = 1
-					subtract = x
-				}
-			}
+			set_temp_variable = { _sk_m0 = 1 }
+			subtract_from_temp_variable = { _sk_m0 = x }
+			set_temp_variable = { d = _sk_m0 }
 			#set_temp_variable = { d = 1 }
 			#subtract_from_temp_variable = { d = x }
 			
-			set_temp_variable = {
-				t = {
-					value = max_energy_production
-					subtract = energy_cost
-				}
-			}
+			set_temp_variable = { _sk_m0 = max_energy_production }
+			subtract_from_temp_variable = { _sk_m0 = energy_cost }
+			set_temp_variable = { t = _sk_m0 }
 			#set_temp_variable = { t = max_energy_production }
 			#subtract_from_temp_variable = { t = energy_cost }
 			check_variable = { x > 1 }
@@ -6899,24 +6419,18 @@ defined_text = {
 	text = {
 		trigger = {
 			check_variable = { manpower_k > 10000 }
-			set_temp_variable = {
-				manpower_k_k = {
-					value = manpower_k
-					divide = 1000
-				}
-			}
+			set_temp_variable = { _sk_m0 = manpower_k }
+			divide_temp_variable = { _sk_m0 = 1000 }
+			set_temp_variable = { manpower_k_k = _sk_m0 }
 		}
 		localization_key = manpowerkk2M7408
 	}	
 	text = {
 		trigger = {
 			check_variable = { manpower_k > 1000 }
-			set_temp_variable = {
-				manpower_k_k = {
-					value = manpower_k
-					divide = 1000
-				}
-			}
+			set_temp_variable = { _sk_m0 = manpower_k }
+			divide_temp_variable = { _sk_m0 = 1000 }
+			set_temp_variable = { manpower_k_k = _sk_m0 }
 		}
 		localization_key = manpowerkk3M567
 	}	
@@ -7016,15 +6530,11 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = num_air_assembly
-					multiply = {
-						value = modifier@air_production_capacity
-						clamp = { min = 0 max = 999999 }
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_air_assembly }
+			set_temp_variable = { _sk_m1 = modifier@air_production_capacity }
+			clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = tG06235
     }
@@ -7035,15 +6545,11 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = num_artillery_assembly
-					multiply = {
-						value = modifier@artillery_production_capacity
-						clamp = { min = 0 max = 999999 }
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_artillery_assembly }
+			set_temp_variable = { _sk_m1 = modifier@artillery_production_capacity }
+			clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = tG06235
     }
@@ -7054,15 +6560,11 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = num_capital_shipyard
-					multiply = {
-						value = modifier@shipyard_capital_capacity
-						clamp = { min = 0 max = 999999 }
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_capital_shipyard }
+			set_temp_variable = { _sk_m1 = modifier@shipyard_capital_capacity }
+			clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = tG06235
     }
@@ -7073,15 +6575,11 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = num_engine_assembly
-					multiply = {
-						value = modifier@engine_production_capacity
-						clamp = { min = 0 max = 999999 }
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_engine_assembly }
+			set_temp_variable = { _sk_m1 = modifier@engine_production_capacity }
+			clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = tG06235
     }
@@ -7092,15 +6590,11 @@ defined_text = {
 
     text = { 
         trigger = {
-			set_temp_variable = {
-				t = {
-					value = num_tank_assembly
-					multiply = {
-						value = modifier@tank_production_capacity
-						clamp = { min = 0 max = 999999 }
-					}
-				}
-			}
+			set_temp_variable = { _sk_m0 = num_tank_assembly }
+			set_temp_variable = { _sk_m1 = modifier@tank_production_capacity }
+			clamp_temp_variable = { var = _sk_m1 min = 0 max = 999999 }
+			multiply_temp_variable = { _sk_m0 = _sk_m1 }
+			set_temp_variable = { t = _sk_m0 }
 		}
 		localization_key = tG06235
     }

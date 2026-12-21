@@ -8,8 +8,8 @@ state = {
 		tungsten = 3
 		steel = 15
 		chromium = 3
-		coal = 40
-		iron = 230
+		coal = 35
+		iron = 46
 	}
 
 	history = {

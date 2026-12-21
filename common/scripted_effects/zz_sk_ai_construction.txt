@@ -175,33 +175,25 @@ zz_sk_ai_construction_progress = {
 
 			if = {
 				limit = { check_variable = { max_ic_entries > i } }
-				add_to_variable = {
-					ai_queue_progress^i = {
-						value = 3.2
-						multiply = 7
-						multiply = 24
-						multiply = {
-							value = 1
-							add = modifier@production_speed_buildings_factor
-						}
-						add = ai_queue_overflow
-					}
-				}
+				set_temp_variable = { _sk_m0 = 3.2 }
+				multiply_temp_variable = { _sk_m0 = 7 }
+				multiply_temp_variable = { _sk_m0 = 24 }
+				set_temp_variable = { _sk_m1 = 1 }
+				add_to_temp_variable = { _sk_m1 = modifier@production_speed_buildings_factor }
+				multiply_temp_variable = { _sk_m0 = _sk_m1 }
+				add_to_temp_variable = { _sk_m0 = ai_queue_overflow }
+				add_to_variable = { ai_queue_progress^i = _sk_m0 }
 			}
 			else_if = {
 				limit = { check_variable = { max_ic_entries = i } }
-				add_to_variable = {
-					ai_queue_progress^i = {
-						value = 3.2
-						multiply = 7
-						multiply = rest_ic_entry
-						multiply = {
-							value = 1
-							add = modifier@production_speed_buildings_factor
-						}
-						add = ai_queue_overflow
-					}
-				}
+				set_temp_variable = { _sk_m0 = 3.2 }
+				multiply_temp_variable = { _sk_m0 = 7 }
+				multiply_temp_variable = { _sk_m0 = rest_ic_entry }
+				set_temp_variable = { _sk_m1 = 1 }
+				add_to_temp_variable = { _sk_m1 = modifier@production_speed_buildings_factor }
+				multiply_temp_variable = { _sk_m0 = _sk_m1 }
+				add_to_temp_variable = { _sk_m0 = ai_queue_overflow }
+				add_to_variable = { ai_queue_progress^i = _sk_m0 }
 			}
 			else = {
 				set_temp_variable = { break = 1 }
@@ -214,12 +206,9 @@ zz_sk_ai_construction_progress = {
 					check_variable = { ai_queue_progress^i > ai_queue_cost^i }
 				}
 
-				set_variable = {
-					ai_queue_overflow = {
-						value = ai_queue_progress^i
-						subtract = ai_queue_cost^i
-					}
-				}
+				set_temp_variable = { _sk_m0 = ai_queue_progress^i }
+				subtract_from_temp_variable = { _sk_m0 = ai_queue_cost^i }
+				set_variable = { ai_queue_overflow = _sk_m0 }
 
 				var:ai_queue_location^i = {
 					if = {
@@ -352,15 +341,12 @@ zz_sk_ai_compute_refinery_budget = {
 		limit = {
 			check_variable = { zz_sk_queue_ratio > 0 }
 		}
-		set_temp_variable = {
-			max_queue = {
-				value = num_ic
-				multiply = zz_sk_queue_ratio
-				divide = 24
-				add = 0.5
-				round = yes
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_ic }
+		multiply_temp_variable = { _sk_m0 = zz_sk_queue_ratio }
+		divide_temp_variable = { _sk_m0 = 24 }
+		add_to_temp_variable = { _sk_m0 = 0.5 }
+		round_temp_variable = _sk_m0
+		set_temp_variable = { max_queue = _sk_m0 }
 		if = {
 			limit = {
 				check_variable = { ai_queued@var:zz_sk_queue_building < max_queue }
@@ -390,15 +376,12 @@ zz_sk_ai_compute_asm_budget = {
 			check_variable = { zz_sk_queue_ratio > 0 }
 			zz_sk_ai_can_build_assembly = yes
 		}
-		set_temp_variable = {
-			max_queue = {
-				value = num_ic
-				multiply = zz_sk_queue_ratio
-				divide = 24
-				add = 0.5
-				round = yes
-			}
-		}
+		set_temp_variable = { _sk_m0 = num_ic }
+		multiply_temp_variable = { _sk_m0 = zz_sk_queue_ratio }
+		divide_temp_variable = { _sk_m0 = 24 }
+		add_to_temp_variable = { _sk_m0 = 0.5 }
+		round_temp_variable = _sk_m0
+		set_temp_variable = { max_queue = _sk_m0 }
 		if = {
 			limit = { check_variable = { ai_queued@var:zz_sk_queue_building < max_queue } }
 			set_temp_variable = { queue_limit = max_queue }
